@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ d.code }} — Handbook Builder{% endblock %}
+{% block subtitle %}<a href="/">← all states</a>{% endblock %}
+{% block content %}
+<div class="state-head" data-code="{{ d.code }}" data-version="{{ d.log_version }}">
+  <h1>{{ d.code }} · {{ d.name }}</h1>
+  <div class="badges">
+    <span class="badge {{ 'registered' if d.registered else 'held' }}">
+      {{ 'registered' if d.registered else 'not registered' }}</span>
+    <span class="badge {{ 'ok' if d.gate_ok else 'bad' }}">gate {{ '✓' if d.gate_ok else '✗' }}</span>
+    <span class="badge {{ 'ok' if d.preservation else ('bad' if d.preservation is false else 'na') }}">
+      preservation {{ '✓' if d.preservation else ('✗' if d.preservation is false else '—') }}</span>
+    <span class="badge">{{ d.pending }} pending sign-off</span>
+  </div>
+  {% if d.manifest_note %}<p class="note">{{ d.manifest_note }}</p>{% endif %}
+  {% if d.gate_problems %}<ul class="problems">{% for p in d.gate_problems[:6] %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+  <div class="actions">
+    <button id="save-btn" onclick="saveSignoff()">Save sign-off</button>
+    <button id="reg-btn" class="primary" onclick="doAction('register')"
+            {{ 'disabled' if d.registered else '' }}>Register</button>
+    {% if not d.registered %}<button onclick="doAction('recompile')">Recompile</button>{% endif %}
+    <span id="msg" class="msg"></span>
+  </div>
+</div>
+
+<div class="split">
+  <section class="proposals">
+    <h2>Proposals ({{ d.proposals|length }})</h2>
+    <table class="ptable">
+      <thead><tr><th></th><th>Proposed / gates</th><th>Infobrief</th>
+        <th>Suggestion</th><th>Final name</th><th>Class</th><th>Default</th></tr></thead>
+      <tbody>
+      {% for p in d.proposals %}
+        <tr class="prow {{ 'signed' if p.signed else 'unsigned' }}" data-idx="{{ p.idx }}">
+          <td class="sig">{{ '✓' if p.signed else '' }}</td>
+          <td class="gates">
+            <code class="pname">{{ p.name }}</code>
+            <span class="kind">{{ p.proposed_kind or p.kind }}</span>
+            <div class="gtext">{{ p.gates }}</div>
+            {% if p.assumed_extent %}<div class="extent">extent: {{ p.assumed_extent }}</div>{% endif %}
+          </td>
+          <td class="req">
+            {% if p.requirement %}<b>{{ p.requirement.status or '—' }}</b>
+              {% if p.requirement.ees %}<br><small>{{ p.requirement.ees }}</small>{% endif %}
+              <br><small class="pol">{{ p.requirement.policy }}</small>
+            {% else %}<span class="dim">—</span>{% endif %}
+          </td>
+          <td class="sug">{{ p.suggest }}</td>
+          <td><input class="fname" value="{{ p.final_name }}"></td>
+          <td>
+            <select class="fclass">
+              <option value="" {{ '' if p.final_class else 'selected' }}>—</option>
+              <option value="cosmetic" {{ 'selected' if p.final_class=='cosmetic' else '' }}>cosmetic</option>
+              <option value="substantive" {{ 'selected' if p.final_class=='substantive' else '' }}>substantive</option>
+            </select>
+          </td>
+          <td><input class="fdefault" value="{{ p.default }}" placeholder="off / INTAKE …"></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="draft">
+    <h2>Compiled draft</h2>
+    <pre class="draftpre">{{ d.draft_html|safe }}</pre>
+  </section>
+</div>
+{% endblock %}

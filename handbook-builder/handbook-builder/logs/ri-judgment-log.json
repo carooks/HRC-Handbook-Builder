@@ -1,0 +1,300 @@
+{
+  "state": "Rhode Island",
+  "code": "RI",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "RI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details of appropriate company representative",
+      "source": "[insert name/contact details of appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "RI_SPECIFIC_REPORTING_MECHANISMS_SUCH_HOTLINE",
+      "default_class": "cosmetic",
+      "desc": "company-specific employee reporting mechanisms, such as hotline, mailing address",
+      "source": "[insert company-specific employee reporting mechanisms, such as hotline, mailing address, "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_PRIOR_TAKING_LEAVE_PROVIDE_PORTION",
+      "proposed_kind": "asked",
+      "gates": "**Prior to taking leave, an employee must provide the Company with their portion of the pr",
+      "source": "[OPTIONAL: **Prior to taking leave, an employee must provide the Company with their portio"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_INSERT_EMPLOYERS_50_WHERE_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": ", insert for employers with 50 employees:** Where applicable, leave taken under this polic",
+      "source": "[OPTIONAL, insert for employers with 50 employees:** Where applicable, leave taken under t"
+    },
+    {
+      "kind": "section_choice",
+      "name": "RI_SECTION_51",
+      "proposed_kind": "section_select",
+      "label": "51+ Employees",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[51+ Employees]",
+      "assumed_extent": "heading \"Family Military Leave\" through the block before \"Military Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "RI_UNNAMED",
+      "default_class": "cosmetic",
+      "desc": "** may **or** must**",
+      "source": "[insert** may **or** must**]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "RI_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick and Safe Leave\" through the block before \"Sick and Safe Leave\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_CANNOT_USE_SICK_SAFE_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick and safe leave as an excuse to be late for work without an au",
+      "source": "[OPTIONAL:** Employees cannot use sick and safe leave as an excuse to be late for work wit"
+    },
+    {
+      "kind": "variable",
+      "name": "RI_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "the company's preferred regular and consecutive 12-month period, e.g., calendar ",
+      "source": "[insert the company's preferred regular and consecutive 12-month period, e.g., calendar ye"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_OPTION_1_NEW_NOT_USE_ACCRUED_PAID",
+      "proposed_kind": "choose_one",
+      "gates": "** New employees may not use accrued paid sick and safe leave until their 91st day of empl",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 -** New employees may not use accrued paid sick and safe leave until their 91st "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_OPTION_2_NEW_USE_PAID_SICK_SAFE",
+      "proposed_kind": "choose_one",
+      "gates": "** New employees may use paid sick and safe leave as it accrues.",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 -** New employees may use paid sick and safe leave as it accrues.**]"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_RI_NEW_NOT_USE_ACCRUED_PAID",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_RI_OPTION_1_NEW_NOT_USE_ACCRUED_PAID}} ** New employees may not use accrued pai",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements as applicable:** **{{#IF_RI_OPTION_1_NEW_NOT_USE_A"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Temporary employees (i.e., those working for or obtaining employment by agreement with ",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Temporary employees (i.e., those working for or obtaining employm"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Seasonal employees (i.e., those hired into a position for which the customary employmen",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Seasonal employees (i.e., those hired into a position for which t"
+    },
+    {
+      "kind": "variable",
+      "name": "RI_INCREMENT_TIME_NOT_EXCEED_FOUR",
+      "default_class": "substantive",
+      "desc": "increment of time, not to exceed four hours, provided that the minimum increment",
+      "source": "[insert increment of time, not to exceed four hours, provided that the minimum increment i"
+    },
+    {
+      "kind": "variable",
+      "name": "RI_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "the company's preferred regular and consecutive 12-month period of time, e.g., c",
+      "source": "[insert the company's preferred regular and consecutive 12-month period of time, e.g., cal"
+    },
+    {
+      "kind": "variable",
+      "name": "RI_METHOD_CONTACT_E_G_CALL",
+      "default_class": "substantive",
+      "desc": "method of contact, e.g., call-in procedure, calling a designated phone number",
+      "source": "[insert method of contact, e.g., call-in procedure, calling a designated phone number]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "Upon receiving notice of a food employee's intent to use paid sick and safe leave, the Com",
+      "condition": "applicable**",
+      "source": "[Insert if applicable**: Upon receiving notice of a food employee's intent to use paid sic"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Employees who are paid on a commission basis will be paid their hourly base wage or the",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Employees who are paid on a commission basis will be paid their h"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Employees paid on a piece work or fee-for-service basis will be paid based upon a reaso",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Employees paid on a piece work or fee-for-service basis will be p"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Tipped employees who ordinarily receive the tipped minimum wage or minimum wage for emp",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Tipped employees who ordinarily receive the tipped minimum wage o"
+    },
+    {
+      "kind": "section_choice",
+      "name": "RI_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Sick and Safe Leave\" through the block before \"Pay Practices\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_CANNOT_USE_SICK_SAFE_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick and safe leave as an excuse to be late for work without an au",
+      "source": "[OPTIONAL:** Employees cannot use sick and safe leave as an excuse to be late for work wit"
+    },
+    {
+      "kind": "variable",
+      "name": "RI_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "the company's preferred regular and consecutive 12-month period of time, e.g., c",
+      "source": "[insert the company's preferred regular and consecutive 12-month period of time, e.g., cal"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_OPTION_1_NEW_NOT_USE_ACCRUED_SICK",
+      "proposed_kind": "choose_one",
+      "gates": "** New employees may not use accrued sick and safe leave until their 91st day of employmen",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 -** New employees may not use accrued sick and safe leave until their 91st day o"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_OPTION_2_USE_SICK_SAFE_LEAVE_ACCRUES",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees may use sick and safe leave as it accrues.",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 -** Employees may use sick and safe leave as it accrues.**]"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_RI_NEW_NOT_USE_ACCRUED_SICK",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_RI_OPTION_1_NEW_NOT_USE_ACCRUED_SICK}} ** New employees may not use accrued sic",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following as applicable:** **{{#IF_RI_OPTION_1_NEW_NOT_USE_ACCRUED_SICK"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Temporary employees (i.e., those working for or obtaining employment by agreement with ",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Temporary employees (i.e., those working for or obtaining employm"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Seasonal employees (i.e., those hired into a position for which the customary employmen",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Seasonal employees (i.e., those hired into a position for which t"
+    },
+    {
+      "kind": "variable",
+      "name": "RI_INCREMENT_TIME_NOT_EXCEED_FOUR",
+      "default_class": "substantive",
+      "desc": "increment of time, not to exceed four hours, provided that the minimum increment",
+      "source": "[insert increment of time, not to exceed four hours, provided that the minimum increment i"
+    },
+    {
+      "kind": "variable",
+      "name": "RI_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "the company's preferred regular and consecutive 12-month period of time, e.g., c",
+      "source": "[insert the company's preferred regular and consecutive 12-month period of time, e.g., cal"
+    },
+    {
+      "kind": "variable",
+      "name": "RI_METHOD_CONTACT_E_G_CALL",
+      "default_class": "substantive",
+      "desc": "method of contact, e.g., call-in procedure, calling a designated phone number",
+      "source": "[insert method of contact, e.g., call-in procedure, calling a designated phone number]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "Upon receiving notice of a food employee's intent to use sick and safe leave, the Company ",
+      "condition": "applicable**",
+      "source": "[Insert if applicable**: Upon receiving notice of a food employee's intent to use sick and"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_EMPLOYERS_EXCEPT_MANUFACTURERS_OPERATE_SEVEN",
+      "proposed_kind": "asked",
+      "gates": "** Employees may refuse to work on a Sunday or one of the above listed holidays and will n",
+      "condition": "for all employers, except manufacturers that operate seven c",
+      "source": "[Include for all employers, except manufacturers that operate seven continuous days per we"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_RETAIL_EMPLOYERS",
+      "proposed_kind": "asked",
+      "gates": "** For certain nonexempt retail employees, the Sunday and holiday hours paid at one and on",
+      "condition": "for retail employers",
+      "source": "[Include for retail employers:** For certain nonexempt retail employees, the Sunday and ho"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_RHODE_ISLAND_LAW_ALSO_PROHIBITS",
+      "proposed_kind": "asked",
+      "gates": "** Rhode Island law also prohibits drivers of commercial motor vehicles from using a hand-",
+      "source": "[OPTIONAL:** Rhode Island law also prohibits drivers of commercial motor vehicles from usi"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_RI_RHODE_ISLAND_LAW_ALSO_PROHIBITS",
+      "proposed_kind": "asked",
+      "gates": "** Rhode Island law also prohibits minors and school bus drivers from using a personal wir",
+      "source": "[OPTIONAL:** Rhode Island law also prohibits minors and school bus drivers from using a pe"
+    }
+  ],
+  "unresolved": []
+}

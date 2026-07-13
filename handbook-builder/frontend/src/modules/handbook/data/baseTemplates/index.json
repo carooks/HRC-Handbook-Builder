@@ -1,0 +1,47 @@
+{
+  "CT": {
+    "file": "CT.md",
+    "title": "Connecticut Handbook",
+    "source": "Connecticut Handbook (rev. 02.26).docx"
+  },
+  "MD": {
+    "file": "MD.md",
+    "title": "Maryland Handbook",
+    "source": "Maryland Handbook (rev 06.26).docx"
+  },
+  "MA": {
+    "file": "MA.md",
+    "title": "Massachusetts Handbook",
+    "source": "Massachusetts Handbook (rev. 06.26).docx"
+  },
+  "NH": {
+    "file": "NH.md",
+    "title": "New Hampshire Handbook",
+    "source": "New Hampshire Handbook (rev 01.26).docx"
+  },
+  "NJ": {
+    "file": "NJ.md",
+    "title": "New Jersey Handbook",
+    "source": "New Jersey Handbook (rev 06.2026).docx"
+  },
+  "NY": {
+    "file": "NY.md",
+    "title": "New York Handbook",
+    "source": "New York Handbook (rev. 02.26).docx"
+  },
+  "VT": {
+    "file": "VT.md",
+    "title": "Vermont Handbook",
+    "source": "Vermont Handbook Template (rev 12.25).docx"
+  },
+  "VA": {
+    "file": "VA.md",
+    "title": "Virginia Handbook",
+    "source": "Virginia Handbook Template (rev 07.26).docx"
+  },
+  "WA": {
+    "file": "WA.md",
+    "title": "Washington Handbook",
+    "source": "Washington Handbook Template (rev. 06.26).docx"
+  }
+}

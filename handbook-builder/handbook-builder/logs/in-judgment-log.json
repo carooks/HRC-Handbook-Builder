@@ -1,0 +1,36 @@
+{
+  "state": "Indiana",
+  "code": "IN",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_IN_ELIGIBLE_REQUIRED_EXHAUST_ACCRUED_PAID",
+      "proposed_kind": "asked",
+      "gates": "** Eligible employees are required to exhaust any accrued paid leave (i.e. vacation or PTO",
+      "source": "[OPTIONAL:** Eligible employees are required to exhaust any accrued paid leave (i.e. vacat",
+      "signoff": {
+        "final_name": "IF_IN_ELIGIBLE_REQUIRED_EXHAUST_ACCRUED_PAID",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IN_EMPLOYERS_COVERED_UNDER_FEDERAL_FMLA",
+      "proposed_kind": "asked",
+      "gates": "** Where applicable, time off under this policy will run concurrently with time off under ",
+      "condition": "FOR EMPLOYERS COVERED UNDER THE FEDERAL FMLA",
+      "source": "[OPTIONAL FOR EMPLOYERS COVERED UNDER THE FEDERAL FMLA:** Where applicable, time off under",
+      "signoff": {
+        "final_name": "IF_IN_EMPLOYERS_COVERED_UNDER_FEDERAL_FMLA",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,51 @@
+{
+  "state": "Georgia",
+  "code": "GA",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "GA_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "**paid **or** unpaid**",
+      "source": "[insert: **paid **or** unpaid**]",
+      "signoff": {
+        "final_name": "GA_PAID_UNPAID",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_GA_LEAVE_PAID",
+      "proposed_kind": "asked",
+      "gates": "** Any additional time off will be without pay for nonexempt employees.**",
+      "condition": "leave is paid",
+      "source": "[Insert if leave is paid:** Any additional time off will be without pay for nonexempt empl",
+      "signoff": {
+        "final_name": "IF_GA_LEAVE_PAID",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_GA_DESIGNATED_SMOKING_AREAS",
+      "proposed_kind": "asked",
+      "gates": "** except in areas specifically designated as smoking areas. The Company has posted signs ",
+      "note": "MERGED smoking-area decision \u2014 was split into IF_GA_EXCEPT_AREAS_SPECIFICALLY_DESIGNATED_SMOKING + IF_GA_DESIGNATED_SMOKING_AREAS (two fragments of one sentence); collapsed per human decision 2026-07-09. Prose unchanged.",
+      "source": "[OPTIONAL:** except in areas specifically designated as smoking areas. The Company has pos",
+      "signoff": {
+        "final_name": "IF_GA_DESIGNATED_SMOKING_AREAS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

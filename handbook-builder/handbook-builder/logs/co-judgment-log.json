@@ -1,0 +1,398 @@
+{
+  "state": "Colorado",
+  "code": "CO",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_CO_EMPLOYERS_MORE_25",
+      "proposed_kind": "asked",
+      "gates": "** The Company generally does not discriminate against employees or applicants for employm",
+      "condition": "FOR EMPLOYERS WITH MORE THAN 25 EMPLOYEES",
+      "source": "[INCLUDE FOR EMPLOYERS WITH MORE THAN 25 EMPLOYEES:** The Company generally does not discr",
+      "signoff": {
+        "final_name": "IF_CO_EMPLOYERS_MORE_25",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_OTHER_METHODS_NOTIFICATION",
+      "default_class": "cosmetic",
+      "desc": "any other methods for notification",
+      "source": "[or insert any other methods for notification]",
+      "signoff": {
+        "final_name": "CO_OTHER_METHODS_NOTIFICATION",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "paid or unpaid",
+      "source": "[insert paid or unpaid]",
+      "signoff": {
+        "final_name": "CO_PAID_UNPAID",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CO_BEFORE_TAKING_UNPAID_LEAVE_UNDER",
+      "proposed_kind": "asked",
+      "gates": "** Before taking unpaid leave under this policy, employees must exhaust any available annu",
+      "source": "[OPTIONAL:** Before taking unpaid leave under this policy, employees must exhaust any avai",
+      "signoff": {
+        "final_name": "IF_CO_BEFORE_TAKING_UNPAID_LEAVE_UNDER",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CO_ADDITIONALLY_WHO_SERVES_VOLUNTEER_FIREFIGHTE",
+      "proposed_kind": "asked",
+      "gates": "** Additionally, if an employee who serves as a volunteer firefighter is called to a disas",
+      "source": "[OPTIONAL:** Additionally, if an employee who serves as a volunteer firefighter is called ",
+      "signoff": {
+        "final_name": "IF_CO_ADDITIONALLY_WHO_SERVES_VOLUNTEER_FIREFIGHTE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "CO_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick and Safe Leave and Public Health Emergen\" through the block before \"Family and Medical Leave Insurance\"",
+      "signoff": {
+        "final_name": "IF_CO_SECTION_ACCRUAL_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick and Safe Leave and Public Health Emergen\" through the block before \"Family and Medical Leave Insurance\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_PREFERRED_BENEFIT_YEAR_I_E",
+      "default_class": "substantive",
+      "desc": "preferred benefit year (i.e., calendar year or another consecutive 12-month peri",
+      "source": "[insert preferred benefit year (i.e., calendar year or another consecutive 12-month period",
+      "signoff": {
+        "final_name": "CO_PREFERRED_BENEFIT_YEAR_I_E",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_MINIMUM_INCREMENT_TIME_NO_MORE",
+      "default_class": "substantive",
+      "desc": "a minimum increment of time that is no more than one hour",
+      "source": "[insert a minimum increment of time that is no more than one hour]",
+      "signoff": {
+        "final_name": "CO_MINIMUM_INCREMENT_TIME_NO_MORE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_NUMBER_NOT_LOWER_SEVEN",
+      "default_class": "substantive",
+      "desc": "number not lower than seven",
+      "source": "[insert number not lower than seven]",
+      "signoff": {
+        "final_name": "CO_NUMBER_NOT_LOWER_SEVEN",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CO_10_ANYWHERE",
+      "proposed_kind": "derived",
+      "gates": "**a Company contribution and**",
+      "condition": "employers with 10+ employees (anywhere)",
+      "source": "[insert for employers with 10+ employees (anywhere): **a Company contribution and**]",
+      "signoff": {
+        "final_name": "IF_CO_10_ANYWHERE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_INCREMENT_USES_ACCOUNT_USE_OTHER",
+      "default_class": "substantive",
+      "desc": "increment the Company uses to account for use of other forms of leave, up to one",
+      "source": "[insert increment the Company uses to account for use of other forms of leave, up to one h",
+      "signoff": {
+        "final_name": "CO_INCREMENT_USES_ACCOUNT_USE_OTHER",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "method and contact details for providing written notice",
+      "source": "[insert method and contact details for providing written notice]",
+      "signoff": {
+        "final_name": "CO_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]",
+      "signoff": {
+        "final_name": "CO_E_G_VACATION_SICK_LEAVE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]",
+      "signoff": {
+        "final_name": "CO_E_G_VACATION_SICK_LEAVE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]",
+      "signoff": {
+        "final_name": "CO_E_G_VACATION_SICK_LEAVE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CO_OPTION_1_HOWEVER_PROVIDED_PAID_TIME_OFF",
+      "proposed_kind": "choose_one",
+      "gates": "** However, Company-provided paid time off, including **{{CO_E_G_VACATION_SICK_LEAVE}}**, ",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 -** However, Company-provided paid time off, including **{{CO_E_G_VACATION_SICK_",
+      "signoff": {
+        "final_name": "IF_CO_OPTION_1_HOWEVER_PROVIDED_PAID_TIME_OFF",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]",
+      "signoff": {
+        "final_name": "CO_E_G_VACATION_SICK_LEAVE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CO_OPTION_2_ALSO_CHOOSE_USE_PROVIDED_PAID",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees may also choose to use Company-provided paid time off, including **{{CO_E_G_V",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 -** Employees may also choose to use Company-provided paid time off, including *",
+      "signoff": {
+        "final_name": "IF_CO_OPTION_2_ALSO_CHOOSE_USE_PROVIDED_PAID",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_CO_HOWEVER_PROVIDED_PAID_TIME_OFF",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_CO_OPTION_1_HOWEVER_PROVIDED_PAID_TIME_OFF}} ** However, Company-provided paid ",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_CO_OPTION_1_HOWEVER_PROV",
+      "signoff": {
+        "final_name": "CHOOSE_ONE_CO_HOWEVER_PROVIDED_PAID_TIME_OFF",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CO_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+      "proposed_kind": "derived",
+      "gates": "** the federal Family and Medical Leave Act, the Colorado Family Care Act,**",
+      "condition": "employers with covered by the federal Family and Medical Leave Ac",
+      "source": "[insert for employers covered by the federal Family and Medical Leave Act (Fed-FMLA):** th",
+      "signoff": {
+        "final_name": "IF_CO_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_E_G_SHORT_TERM_DISABILITY",
+      "default_class": "substantive",
+      "desc": ", e.g., short-term disability insurance, paid parental leave, paid family caregi",
+      "source": "[insert, e.g., short-term disability insurance, paid parental leave, paid family caregiver",
+      "signoff": {
+        "final_name": "CO_E_G_SHORT_TERM_DISABILITY",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CO_EMPLOYERS_OFFER_SHORT_TERM_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided disability plan or paid family and medical leave progra",
+      "condition": "for employers that offer short-term disability, paid parenta",
+      "source": "[OPTIONAL for employers that offer short-term disability, paid parental, etc.:** The use o",
+      "signoff": {
+        "final_name": "IF_CO_EMPLOYERS_OFFER_SHORT_TERM_DISABILITY",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "CO_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "CO_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CO_ADDITIONAL_INFORMATION_COLORADO_OVERTIME_MIN",
+      "proposed_kind": "asked",
+      "gates": "** For additional information, a Colorado Overtime and Minimum Pay Standards Order (COMPS ",
+      "source": "[OPTIONAL:** For additional information, a Colorado Overtime and Minimum Pay Standards Ord",
+      "signoff": {
+        "final_name": "IF_CO_ADDITIONAL_INFORMATION_COLORADO_OVERTIME_MIN",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CO_ADDITIONAL_INFORMATION_COLORADO_OVERTIME_MIN",
+      "proposed_kind": "asked",
+      "gates": "** For additional information, a Colorado Overtime and Minimum Pay Standards Order (COMPS ",
+      "source": "[OPTIONAL:** For additional information, a Colorado Overtime and Minimum Pay Standards Ord",
+      "signoff": {
+        "final_name": "IF_CO_ADDITIONAL_INFORMATION_COLORADO_OVERTIME_MIN",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "CO_COMPS_ORDER_POSTER",
+      "default_class": "cosmetic",
+      "desc": "COMPS Order Poster",
+      "source": "[insert COMPS Order Poster]",
+      "signoff": {
+        "final_name": "CO_COMPS_ORDER_POSTER",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    }
+  ],
+  "unresolved": []
+}

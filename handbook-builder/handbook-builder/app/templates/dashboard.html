@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block subtitle %}manifest draft{{ draft_version }} · {{ registered }}/51 registered{% endblock %}
+{% block content %}
+<div class="chips">
+  {% for s in ['registered','ready','held'] %}
+  <a class="chip {{ s }}{{ ' on' if status==s else '' }}" href="/?status={{ '' if status==s else s }}">
+    {{ counts.get(s, 0) }} {{ s }}
+  </a>
+  {% endfor %}
+  <a class="chip{{ ' on' if not status else '' }}" href="/">all 51</a>
+  <form class="search" method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="filter by code or name…">
+  </form>
+</div>
+
+<table class="grid">
+  <thead>
+    <tr><th>Code</th><th>State</th><th>Status</th><th>Gate</th><th>Unres.</th>
+        <th>Proposals</th><th>Pending</th><th>Blocker</th></tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr class="row {{ r.status }}" onclick="location='/state/{{ r.code }}'">
+      <td class="code">{{ r.code }}</td>
+      <td>{{ r.name }}</td>
+      <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+      <td>{{ '✓' if r.gate_ok else '✗' }}</td>
+      <td>{{ r.unresolved or '' }}</td>
+      <td>{{ r.proposals or '' }}</td>
+      <td>{{ r.pending or '' }}</td>
+      <td class="blocker">{{ r.blocker }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if not rows %}<p class="empty">No states match.</p>{% endif %}
+{% endblock %}

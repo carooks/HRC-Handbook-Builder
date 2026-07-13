@@ -1,0 +1,35 @@
+{
+  "state": "Montana",
+  "code": "MT",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "MT_PERIOD_TIME",
+      "default_class": "substantive",
+      "desc": "period of time",
+      "source": "[insert period of time]",
+      "signoff": {
+        "final_name": "MT_PERIOD_TIME",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MT_DURING_PERIOD_MILITARY_LEAVE_CONTINUE",
+      "proposed_kind": "asked",
+      "gates": "During the period of military leave, employees will continue to accrue sick leave, annual ",
+      "source": "[OPTIONAL**: During the period of military leave, employees will continue to accrue sick l",
+      "signoff": {
+        "final_name": "IF_MT_DURING_PERIOD_MILITARY_LEAVE_CONTINUE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

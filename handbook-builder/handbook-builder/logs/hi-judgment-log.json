@@ -1,0 +1,253 @@
+{
+  "state": "Hawaii",
+  "code": "HI",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "HI_METHOD_DETERMINING_12_MONTH_PERIOD",
+      "default_class": "substantive",
+      "desc": "method for determining 12-month period, i.e., the calendar year; a fixed 12-mont",
+      "source": "[insert method for determining 12-month period, i.e., the calendar year; a fixed 12-month ",
+      "signoff": {
+        "final_name": "HI_METHOD_DETERMINING_12_MONTH_PERIOD",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "HI_INCREMENT_TIME_NO_MORE_ONE",
+      "default_class": "substantive",
+      "desc": "increment of time that is no more than one hour",
+      "source": "[insert increment of time that is no more than one hour]",
+      "signoff": {
+        "final_name": "HI_INCREMENT_TIME_NO_MORE_ONE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "HI_UNNAMED",
+      "default_class": "cosmetic",
+      "desc": "**may **or **must**",
+      "source": "[insert **may **or **must**]",
+      "signoff": {
+        "final_name": "HI_UNNAMED",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "HI_APPLY_VACATION_PERSONAL_PAID_FAMILY",
+      "default_class": "substantive",
+      "desc": "all that apply: vacation, personal or paid family leave",
+      "source": "[insert all that apply: vacation, personal or paid family leave]",
+      "signoff": {
+        "final_name": "HI_APPLY_VACATION_PERSONAL_PAID_FAMILY",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_HI_EMPLOYERS_PROVIDE_PAID_SICK_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "** Eligible employees may use up to 10 days of accrued and available sick leave during the",
+      "condition": "for employers that provide paid sick leave",
+      "source": "[Optional for employers that provide paid sick leave:** Eligible employees may use up to 1",
+      "signoff": {
+        "final_name": "IF_HI_EMPLOYERS_PROVIDE_PAID_SICK_LEAVE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_HI_NOT_ACCRUE_BENEFITS_DURING_PERIOD",
+      "proposed_kind": "asked",
+      "gates": "** Employees will not accrue benefits during the period of leave**.",
+      "source": "[OPTIONAL:** Employees will not accrue benefits during the period of leave**.]",
+      "signoff": {
+        "final_name": "IF_HI_NOT_ACCRUE_BENEFITS_DURING_PERIOD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_HI_NOT_ACCRUE_BENEFITS_DURING_PERIOD",
+      "proposed_kind": "asked",
+      "gates": "** Employees will not accrue benefits during the period of leave**.",
+      "source": "[**Optional:** Employees will not accrue benefits during the period of leave**.]",
+      "signoff": {
+        "final_name": "IF_HI_NOT_ACCRUE_BENEFITS_DURING_PERIOD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_HI_REQUIRE_USE_UP_THREE_DAYS",
+      "proposed_kind": "asked",
+      "gates": "The Company will require that an employee use up to three days of earned but unused sick l",
+      "source": "[OPTIONAL**: The Company will require that an employee use up to three days of earned but ",
+      "signoff": {
+        "final_name": "IF_HI_REQUIRE_USE_UP_THREE_DAYS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_HI_FEWER_20",
+      "proposed_kind": "derived",
+      "gates": "The Company reserves the right not to provide the accommodations described in this policy,",
+      "condition": "employers with fewer than 20 employees**",
+      "source": "[Insert for employers with fewer than 20 employees**: The Company reserves the right not t",
+      "signoff": {
+        "final_name": "IF_HI_FEWER_20",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_HI_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "**All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL: **All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_HI_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_HI_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**and employee**",
+      "condition": "applicable",
+      "source": "[insert if applicable: **and employee**]",
+      "signoff": {
+        "final_name": "IF_HI_APPLICABLE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "HI_NAME_ADDRESS_INSURANCE_CARRIER_APPLICABLE",
+      "default_class": "cosmetic",
+      "desc": "name and address of insurance carrier if applicable",
+      "source": "[name and address of insurance carrier if applicable]",
+      "signoff": {
+        "final_name": "HI_NAME_ADDRESS_INSURANCE_CARRIER_APPLICABLE",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_HI_OPTION_1_HI_NAME_ADDRESS_INSURANCE_CARRIER",
+      "proposed_kind": "choose_one",
+      "gates": "- {{HI_NAME_ADDRESS_INSURANCE_CARRIER_APPLICABLE}},** the Company\u2019s TDI company.",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 -- {{HI_NAME_ADDRESS_INSURANCE_CARRIER_APPLICABLE}},** the Company\u2019s TDI company",
+      "signoff": {
+        "final_name": "IF_HI_OPTION_1_HI_NAME_ADDRESS_INSURANCE_CARRIER",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "HI_NAME_APPROPRIATE_REPRESENTATIVE_EMPLOYER_SEL",
+      "default_class": "cosmetic",
+      "desc": "name of appropriate company representative if the employer is self-insured",
+      "source": "[name of appropriate company representative if the employer is self-insured]",
+      "signoff": {
+        "final_name": "HI_NAME_APPROPRIATE_REPRESENTATIVE_EMPLOYER_SEL",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_HI_OPTION_2_HI_NAME_APPROPRIATE_REPRESENTATIVE_EMPLOYER",
+      "proposed_kind": "choose_one",
+      "gates": "-** {{HI_NAME_APPROPRIATE_REPRESENTATIVE_EMPLOYER_SEL}}**.",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 --** {{HI_NAME_APPROPRIATE_REPRESENTATIVE_EMPLOYER_SEL}}**.]",
+      "signoff": {
+        "final_name": "IF_HI_OPTION_2_HI_NAME_APPROPRIATE_REPRESENTATIVE_EMPLOYER",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_HI_S_TDI",
+      "proposed_kind": "choose_one_group",
+      "gates": "** {{#IF_HI_OPTION_1_HI_NAME_ADDRESS_INSURANCE_CARRIER}} - {{HI_NAME_ADDRESS_INSURANCE_CAR",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[insert one of the following statements/paragraphs, as applicable:** {{#IF_HI_OPTION_1_HI_",
+      "signoff": {
+        "final_name": "CHOOSE_ONE_HI_S_TDI",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_HI_UNNAMED",
+      "proposed_kind": "asked",
+      "gates": "or Company",
+      "source": "[or Company]",
+      "signoff": {
+        "final_name": "IF_HI_UNNAMED",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,3122 @@
+{
+  "render_manifest_version": "1.0",
+  "generated": "2026-07-13",
+  "purpose": "Everything a deterministic renderer needs to turn a compiled handbook template ({{VAR}} / {{#IF_X}}) plus an Intake Contract into a finished handbook. Written to correct a pipeline that compiled templates but never rendered them.",
+  "known_failure_being_corrected": {
+    "symptom": "Output handbook contained 741 unresolved {{tokens}} and 401 unevaluated {{#IF_}} blocks; zero client values substituted.",
+    "root_cause": "The compile step ran but the RENDER step never did. Conditionals were never evaluated; variables never substituted.",
+    "secondary_issue": "The upstream compiler auto-named tokens from directive prose (e.g. CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT), producing 85 variables and 98 flags not present in this manifest. Renderer MUST fail loudly on unknown tokens, never silently pass them through.",
+    "hard_rule": "A handbook containing ANY unresolved {{...}} must NEVER be exported. This is a blocking gate."
+  },
+  "render_algorithm": [
+    {
+      "step": 1,
+      "name": "load",
+      "detail": "Load the compiled template file WHOLE (never via search/retrieval). Extract each policy block by its manifest anchor: the exact heading line through the line before the next same-or-higher heading."
+    },
+    {
+      "step": 2,
+      "name": "resolve_flags",
+      "detail": "Build the flag map. EVERY flag used by the template must be explicitly true or false. An absent flag is a FATAL ERROR \u2014 never treat undefined as false (that silently deletes policy content)."
+    },
+    {
+      "step": 3,
+      "name": "evaluate_conditionals",
+      "detail": "Evaluate {{#IF_X}}...{{/IF_X}} INNERMOST-FIRST. True -> keep inner content verbatim, drop the markers. False -> drop the entire block including markers. Nesting is supported."
+    },
+    {
+      "step": 4,
+      "name": "substitute_variables",
+      "detail": "Replace {{VAR}} with variable_map[VAR], inserted VERBATIM (no trimming, casing, or cleanup). If no value: insert [MISSING: VAR] and add to unresolved_variables."
+    },
+    {
+      "step": 5,
+      "name": "fragments",
+      "detail": "Render structured variables (see fragment_renderers) from intake arrays: contact table, vacation tiers, holiday list, appearance guidelines."
+    },
+    {
+      "step": 6,
+      "name": "combine_states",
+      "detail": "Apply the combining strategy for the 7 multi-jurisdictional policies (see combining_strategies)."
+    },
+    {
+      "step": 7,
+      "name": "order",
+      "detail": "Sort: section_order -> pinned_position (nulls last) -> title (case-insensitive). Acknowledgement last. Required forms appended."
+    },
+    {
+      "step": 8,
+      "name": "VERIFY",
+      "detail": "MANDATORY GATE. See output_gates. Refuse to export if any gate fails."
+    }
+  ],
+  "output_gates": {
+    "description": "Every gate must PASS before a handbook may be exported. A failure blocks export \u2014 it is not a warning.",
+    "gates": [
+      {
+        "id": "G1_no_unresolved_tokens",
+        "check": "regex '{{' finds ZERO matches in the rendered output",
+        "on_fail": "BLOCK EXPORT. This is the gate that the bad Summit Ridge output would have failed (741 matches)."
+      },
+      {
+        "id": "G2_no_open_conditionals",
+        "check": "regex '{{#IF_' and '{{/IF_' find ZERO matches",
+        "on_fail": "BLOCK EXPORT. Bad output had 401 open blocks."
+      },
+      {
+        "id": "G3_client_name_present",
+        "check": "the client's company name appears at least once in the output",
+        "on_fail": "BLOCK EXPORT. Bad output contained 'Summit Ridge' ZERO times."
+      },
+      {
+        "id": "G4_no_unknown_tokens",
+        "check": "every {{TOKEN}} encountered during render exists in this manifest",
+        "on_fail": "BLOCK RENDER and report the unknown token names. Do NOT invent a value; do NOT pass it through."
+      },
+      {
+        "id": "G5_language_preserved",
+        "check": "for each rendered policy, every LITERAL segment of the source template appears verbatim, in order, in the output",
+        "on_fail": "BLOCK EXPORT \u2014 approved legal language was altered."
+      },
+      {
+        "id": "G6_exactly_one_groups",
+        "check": "for each exactly-one group, exactly one member's content survived",
+        "on_fail": "BLOCK EXPORT \u2014 an option group rendered zero or multiple options."
+      },
+      {
+        "id": "G7_required_vars",
+        "check": "no [MISSING: X] marker for any variable whose default_class == 'required'",
+        "on_fail": "BLOCK APPROVAL (may still render a draft, watermarked)."
+      }
+    ]
+  },
+  "unknown_token_policy": "FAIL LOUDLY. If the renderer meets a {{TOKEN}} not in this manifest, it must halt and report the token name and its source file/line. It must NOT: guess a value, leave it in the output, or delete it. Unknown tokens mean the template and the manifest have drifted \u2014 that is a build error, not a data error.",
+  "variables": {
+    "CLIENT_LOGO": {
+      "source_path": "client.logo_asset",
+      "default": null,
+      "default_class": "required",
+      "type": "image_ref",
+      "note": "Resolved at export; [INSERT CLIENT LOGO] if absent"
+    },
+    "EFFECTIVE_DATE": {
+      "source_path": "project_info.effective_date",
+      "default": null,
+      "default_class": "required",
+      "type": "date",
+      "note": "Format: Month Day, Year"
+    },
+    "COMPANY_NAME": {
+      "source_path": "client.name",
+      "default": null,
+      "default_class": "required",
+      "type": "string"
+    },
+    "CONTACT_TABLE": {
+      "source_path": "__fragment__",
+      "default": null,
+      "default_class": "required",
+      "type": "fragment",
+      "note": "See fragment_renderers.contact_table"
+    },
+    "ENTITY_TERM": {
+      "source_path": "client.terminology.entity_term",
+      "default": "Company",
+      "default_class": "cosmetic",
+      "type": "string",
+      "note": "Not yet tokenized in body; reserved for global term pass"
+    },
+    "EMPLOYEE_TERM": {
+      "source_path": "client.terminology.staff_title",
+      "default": "employee",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "ETHICS_HOTLINE": {
+      "source_path": "policies.reporting_anti_retaliation.additional_fields.hotline_info",
+      "default": "",
+      "default_class": "required",
+      "type": "string",
+      "note": "Only rendered when IF_HOTLINE"
+    },
+    "FT_HOURS": {
+      "source_path": "policies.employee_classifications.additional_fields.full_time_hours",
+      "default": null,
+      "default_class": "substantive",
+      "type": "number",
+      "note": "CONFLICT: Variable Ref default 40 vs intake form FT>=30. No silent default until reconciled (judgment E2)"
+    },
+    "PT_HOURS": {
+      "source_path": "policies.employee_classifications.additional_fields.part_time_hours",
+      "default": null,
+      "default_class": "substantive",
+      "type": "number",
+      "note": "Must be internally consistent with FT_HOURS; validator rejects PT>=FT"
+    },
+    "CALL_IN_HOURS": {
+      "source_path": "policies.attendance_and_punctuality.additional_fields.call_in_hours_before",
+      "default": 2,
+      "default_class": "cosmetic",
+      "type": "number"
+    },
+    "ABANDONMENT_DAYS": {
+      "source_path": "policies.attendance_and_punctuality.additional_fields.job_abandonment_days",
+      "default": 3,
+      "default_class": "substantive",
+      "type": "number",
+      "note": "Canonical single source; feeds Attendance AND Standards of Conduct (resolves duplicate-path defect)"
+    },
+    "MEDIA_CONTACT": {
+      "source_path": "policies.contact_with_the_media.additional_fields.media_contact_person",
+      "default": "CEO_CONTACT",
+      "default_class": "cosmetic",
+      "type": "string",
+      "note": "Indirection: defaults to CEO_CONTACT value"
+    },
+    "LEAVE_PERMISSION_FROM": {
+      "source_path": "policies.standards_of_conduct.additional_fields.leave_permission_from",
+      "default": "your manager",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "ADDITIONAL_CONDUCT_POLICIES": {
+      "source_path": "policies.standards_of_conduct.additional_fields.additional_policy_names",
+      "default": "",
+      "default_class": "cosmetic",
+      "type": "string",
+      "note": "Optional appendage; IF_ADDITIONAL_CONDUCT_POLICIES"
+    },
+    "APPEARANCE_GUIDELINES": {
+      "source_path": "policies.personal_appearance.additional_fields.guidelines",
+      "default": null,
+      "default_class": "cosmetic",
+      "type": "fragment",
+      "note": "Bulleted fragment; recommended default list in compilation-log; IF_APPEARANCE_GUIDELINES"
+    },
+    "REPORTING_CHANNELS_ADDITIONAL": {
+      "source_path": "policies.reporting_anti_retaliation.additional_fields.extra_channels",
+      "default": null,
+      "default_class": "cosmetic",
+      "type": "fragment",
+      "note": "Optional bullet list of extra reporting channels beyond supervisor+HR"
+    },
+    "APPROVED_AI_TOOLS": {
+      "source_path": "policies.use_of_generative_ai_tools.additional_fields.approved_tools",
+      "default": null,
+      "default_class": "cosmetic",
+      "type": "fragment",
+      "note": "IF_AI_TOOLS_LISTED variant"
+    },
+    "AI_TOOL_LIST_LOCATION": {
+      "source_path": "policies.use_of_generative_ai_tools.additional_fields.tool_list_location",
+      "default": null,
+      "default_class": "cosmetic",
+      "type": "string",
+      "note": "IF_AI_TOOLS_REFERENCED variant"
+    },
+    "AI_POLICY_CONTACT": {
+      "source_path": "policies.use_of_generative_ai_tools.additional_fields.policy_contact",
+      "default": "Human Resources/IT Department",
+      "default_class": "cosmetic",
+      "type": "string",
+      "note": "Canonicalized from 4 directive sites (judgment A10)"
+    },
+    "AI_LEGAL_CONTACT": {
+      "source_path": "policies.use_of_generative_ai_tools.additional_fields.legal_contact",
+      "default": "Legal Department or legal counsel",
+      "default_class": "cosmetic",
+      "type": "string",
+      "note": "Distinct from AI_POLICY_CONTACT \u2014 IP questions route to legal"
+    },
+    "AI_ADDITIONAL_TASKS": {
+      "source_path": "policies.use_of_generative_ai_tools.additional_fields.additional_tasks",
+      "default": null,
+      "default_class": "cosmetic",
+      "type": "fragment"
+    },
+    "AI_ADDITIONAL_CONFIDENTIAL": {
+      "source_path": "policies.use_of_generative_ai_tools.additional_fields.additional_confidential",
+      "default": null,
+      "default_class": "cosmetic",
+      "type": "fragment"
+    },
+    "AI_ADDITIONAL_PROHIBITED": {
+      "source_path": "policies.use_of_generative_ai_tools.additional_fields.additional_prohibited",
+      "default": null,
+      "default_class": "cosmetic",
+      "type": "fragment"
+    },
+    "HARASSMENT_POLICY_NAME": {
+      "source_path": "client.harassment_policy_name",
+      "default": "Sexual and Other Unlawful Harassment Policy",
+      "default_class": "cosmetic",
+      "type": "enum",
+      "enum_values": [
+        "Sexual and Other Unlawful Harassment Policy",
+        "Discrimination, Harassment, and Retaliation Prevention Policy"
+      ]
+    },
+    "BEREAVEMENT_DAYS": {
+      "source_path": "policies.bereavement_leave.additional_fields.days",
+      "default": null,
+      "default_class": "substantive",
+      "type": "number",
+      "note": "'(e.g., three)' is an EXAMPLE not a default \u2014 must be affirmatively accepted (judgment T1)"
+    },
+    "FMLA_MEASUREMENT": {
+      "source_path": "policies.family_and_medical_leave.additional_fields.measurement_period",
+      "default": null,
+      "default_class": "substantive",
+      "type": "enum",
+      "enum_values": [
+        "rolling 12-month period measured backward from the date an employee first takes FMLA leave",
+        "the 12-month period beginning each January 1st and ending each December 31st",
+        "the 12-month period measured forward from the date the employee first uses any FMLA leave"
+      ]
+    },
+    "FMLA_INCREMENT": {
+      "source_path": "policies.family_and_medical_leave.additional_fields.leave_increment",
+      "default": "1 hour",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "FLOATING_HOLIDAY_FIRST_YEAR_SCHEDULE": {
+      "source_path": "policies.floating_holidays.additional_fields.first_year_schedule",
+      "default": null,
+      "default_class": "substantive",
+      "type": "fragment",
+      "note": "Prorated schedule text/fragment, NOT the Ref's single number (judgment T6)"
+    },
+    "FLOATING_HOLIDAY_DAYS_SUBSEQUENT": {
+      "source_path": "policies.floating_holidays.additional_fields.subsequent_years_days",
+      "default": 2,
+      "default_class": "substantive",
+      "type": "number"
+    },
+    "HOLIDAY_LIST": {
+      "source_path": "policies.holidays.additional_fields.observed_holidays",
+      "default": null,
+      "default_class": "substantive",
+      "type": "fragment",
+      "note": "Formatted list; substantive because holidays observed = actual benefit"
+    },
+    "MILITARY_TRAINING_DAYS": {
+      "source_path": "policies.military_leave.additional_fields.differential_comp_training_days",
+      "default": 15,
+      "default_class": "substantive",
+      "type": "number",
+      "note": "Only when IF_MILITARY_DIFFERENTIAL_COMP"
+    },
+    "MILITARY_ACTIVE_DAYS": {
+      "source_path": "policies.military_leave.additional_fields.differential_comp_active_duty_days",
+      "default": 30,
+      "default_class": "substantive",
+      "type": "number"
+    },
+    "MILITARY_COMP_PERIOD": {
+      "source_path": "policies.military_leave.additional_fields.comp_period",
+      "default": null,
+      "default_class": "substantive",
+      "type": "enum",
+      "enum_values": [
+        "per calendar year",
+        "per service period",
+        "during an employee's employment"
+      ]
+    },
+    "MILITARY_EXCEPTION_APPROVAL": {
+      "source_path": "policies.military_leave.additional_fields.exception_approval_from",
+      "default": "Chief Operating Officer",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "SICK_ACCRUAL_DAYS_PER_MONTH": {
+      "source_path": "policies.paid_sick_leave.additional_fields.accrual_days_per_month",
+      "default": null,
+      "default_class": "substantive",
+      "type": "number",
+      "note": "NEW (accrual-path); state sick-leave laws constrain \u2014 never silent (judgment T16)"
+    },
+    "SICK_ACCRUAL_ANNUAL_CAP": {
+      "source_path": "policies.paid_sick_leave.additional_fields.accrual_annual_cap",
+      "default": null,
+      "default_class": "substantive",
+      "type": "number"
+    },
+    "SICK_FRONT_LOAD_DAYS": {
+      "source_path": "policies.paid_sick_leave.additional_fields.front_load_days",
+      "default": null,
+      "default_class": "substantive",
+      "type": "number",
+      "note": "Ref default 5 is a compliance determination in mandatory states \u2014 never silent (judgment T17)"
+    },
+    "SICK_FRONT_LOAD_PERIOD": {
+      "source_path": "policies.paid_sick_leave.additional_fields.front_load_period",
+      "default": "the calendar year",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "SICK_DOCTORS_NOTE_DAYS": {
+      "source_path": "policies.paid_sick_leave.additional_fields.doctors_note_days",
+      "default": 3,
+      "default_class": "cosmetic",
+      "type": "number"
+    },
+    "PERSONAL_LEAVE_DAYS": {
+      "source_path": "policies.personal_leave.additional_fields.days",
+      "default": null,
+      "default_class": "substantive",
+      "type": "number",
+      "note": "NEW"
+    },
+    "PERSONAL_LEAVE_ELIGIBILITY": {
+      "source_path": "policies.personal_leave.additional_fields.eligibility",
+      "default": null,
+      "default_class": "substantive",
+      "type": "string",
+      "note": "NEW"
+    },
+    "VACATION_APPLIES_TO": {
+      "source_path": "policies.vacation.additional_fields.applies_to",
+      "default": "regular full-time",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "VACATION_TIERS": {
+      "source_path": "policies.vacation.additional_fields.tiers",
+      "default": null,
+      "default_class": "substantive",
+      "type": "fragment",
+      "note": "Loop fragment; see fragment_renderers.vacation_tiers"
+    },
+    "VACATION_REQUEST_PROCEDURE": {
+      "source_path": "policies.vacation.additional_fields.request_procedure",
+      "default": "contact their supervisor or Human Resources",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "VACATION_INCREMENT": {
+      "source_path": "policies.vacation.additional_fields.increment",
+      "default": "full-day",
+      "default_class": "cosmetic",
+      "type": "string",
+      "note": "Phrase shape changed (judgment T24)"
+    },
+    "ONCALL_UNCONTROLLED_RATE": {
+      "source_path": "policies.on_call_pay.additional_fields.uncontrolled_rate",
+      "default": null,
+      "default_class": "substantive",
+      "type": "string",
+      "note": "Only when IF_ONCALL_UNCONTROLLED_PAID"
+    },
+    "WORKDAY_START": {
+      "source_path": "policies.overtime.additional_fields.workday_start",
+      "default": "12:00 AM",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "WORKDAY_END": {
+      "source_path": "policies.overtime.additional_fields.workday_end",
+      "default": "11:59 PM",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "WORKWEEK_START": {
+      "source_path": "policies.overtime.additional_fields.workweek_start",
+      "default": "Sunday 12:00 AM",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "WORKWEEK_END": {
+      "source_path": "policies.overtime.additional_fields.workweek_end",
+      "default": "Saturday 11:59 PM",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "PAY_FREQUENCY": {
+      "source_path": "policies.payment_of_wages.additional_fields.pay_frequency",
+      "default": null,
+      "default_class": "substantive",
+      "type": "string",
+      "note": "Wage-payment frequency is state-regulated"
+    },
+    "PAY_DAYS": {
+      "source_path": "policies.payment_of_wages.additional_fields.pay_days",
+      "default": null,
+      "default_class": "substantive",
+      "type": "string"
+    },
+    "PAY_PERIOD_COVERAGE": {
+      "source_path": "policies.payment_of_wages.additional_fields.pay_period_coverage",
+      "default": null,
+      "default_class": "cosmetic",
+      "type": "string",
+      "note": "NEW"
+    },
+    "DAYS_OF_OPERATION": {
+      "source_path": "policies.work_schedules.additional_fields.days_of_operation",
+      "default": "Monday through Friday",
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "HOURS_OF_OPERATION": {
+      "source_path": "policies.work_schedules.additional_fields.hours_of_operation",
+      "default": null,
+      "default_class": "cosmetic",
+      "type": "string"
+    },
+    "EDU_REIMBURSEMENT_MAX": {
+      "source_path": "policies.educational_assistance_programs.additional_fields.reimbursement_max",
+      "default": null,
+      "default_class": "substantive",
+      "type": "string",
+      "note": "NEW dollar amount"
+    },
+    "EDU_SUBMISSION_DAYS": {
+      "source_path": "policies.educational_assistance_programs.additional_fields.submission_days",
+      "default": 30,
+      "default_class": "cosmetic",
+      "type": "number",
+      "note": "NEW"
+    },
+    "REFERRAL_BONUS_AMOUNT": {
+      "source_path": "policies.employee_referral_program.additional_fields.bonus_amount",
+      "default": null,
+      "default_class": "substantive",
+      "type": "string",
+      "note": "NEW"
+    },
+    "REFERRAL_BONUS_PAYMENT_TIME": {
+      "source_path": "policies.employee_referral_program.additional_fields.bonus_payment_time",
+      "default": "first year of employment",
+      "default_class": "cosmetic",
+      "type": "string",
+      "note": "NEW"
+    },
+    "SURVEILLANCE_DESCRIPTION": {
+      "source_path": "policies.cameras_and_video_surveillance.additional_fields.description",
+      "default": null,
+      "default_class": "required",
+      "type": "string",
+      "note": "REQUIRED location-specific legal disclosure; [MISSING] blocks approval (judgment S1)"
+    },
+    "HARASSMENT_POLICY_LOCATION": {
+      "source_path": "client.harassment_policy_location",
+      "default": "the State Supplement for the state in which I work",
+      "default_class": "cosmetic",
+      "type": "string",
+      "note": "NEW"
+    }
+  },
+  "flags": {
+    "IF_FMLA": {
+      "derivation": "client.headcount.total >= 50",
+      "kind": "derived",
+      "note": "Also forces family_and_medical_leave include + WH-1420"
+    },
+    "IF_STATE_SUPPLEMENT": {
+      "derivation": "len(generated_state_supplements) >= 1",
+      "kind": "derived",
+      "note": "Set by renderer after supplement assembly"
+    },
+    "IF_HOTLINE": {
+      "derivation": "variable_map.ETHICS_HOTLINE is non-empty",
+      "kind": "derived"
+    },
+    "IF_POLICY_BUSINESS_TRAVEL": {
+      "derivation": "'business_travel_and_reimbursement' in included_policy_keys",
+      "kind": "derived",
+      "note": "Cross-policy dependency"
+    },
+    "IF_APPEARANCE_GUIDELINES": {
+      "derivation": "policies.personal_appearance.additional_fields.guidelines is non-empty",
+      "kind": "derived"
+    },
+    "IF_REPORTING_CHANNELS_ADDITIONAL": {
+      "derivation": "extra_channels provided",
+      "kind": "derived"
+    },
+    "IF_ADDITIONAL_CONDUCT_POLICIES": {
+      "derivation": "additional_policy_names provided",
+      "kind": "derived"
+    },
+    "IF_AI_TOOLS_LISTED": {
+      "derivation": "ai_tool_disclosure == 'list_inline'",
+      "kind": "asked",
+      "note": "Mutually exclusive with IF_AI_TOOLS_REFERENCED"
+    },
+    "IF_AI_TOOLS_REFERENCED": {
+      "derivation": "ai_tool_disclosure == 'reference_location'",
+      "kind": "asked"
+    },
+    "IF_AI_PROHIBITED_LIST": {
+      "derivation": "tool list includes prohibited tools",
+      "kind": "asked"
+    },
+    "IF_AI_WORK_ONLY": {
+      "derivation": "ai_work_hours_restriction == true",
+      "kind": "asked"
+    },
+    "IF_AI_ADDITIONAL_TASKS": {
+      "derivation": "additional_tasks provided",
+      "kind": "derived"
+    },
+    "IF_AI_ADDITIONAL_CONFIDENTIAL": {
+      "derivation": "additional_confidential provided",
+      "kind": "derived"
+    },
+    "IF_AI_ADDITIONAL_PROHIBITED": {
+      "derivation": "additional_prohibited provided",
+      "kind": "derived"
+    },
+    "IF_HOLIDAY_WAITING_PERIOD": {
+      "derivation": "holiday_waiting_period == true",
+      "kind": "asked"
+    },
+    "IF_MILITARY_DIFFERENTIAL_COMP": {
+      "derivation": "offers_military_differential_comp == true",
+      "kind": "asked",
+      "note": "Gates all MILITARY_*_DAYS/COMP variables"
+    },
+    "IF_SICK_ACCRUAL": {
+      "derivation": "paid_sick_leave.accrual_method == 'accrual'",
+      "kind": "asked",
+      "note": "Exactly-one with IF_SICK_FRONTLOAD"
+    },
+    "IF_SICK_FRONTLOAD": {
+      "derivation": "paid_sick_leave.accrual_method == 'front_loading'",
+      "kind": "asked"
+    },
+    "IF_VACATION_NO_PAYOUT": {
+      "derivation": "vacation.payout_on_termination == false",
+      "kind": "asked",
+      "note": "Exactly-one with IF_VACATION_PAYOUT; CA etc. force payout"
+    },
+    "IF_VACATION_PAYOUT": {
+      "derivation": "vacation.payout_on_termination == true",
+      "kind": "asked"
+    },
+    "IF_ONCALL_UNCONTROLLED_PAID": {
+      "derivation": "on_call.compensate_uncontrolled == true",
+      "kind": "asked",
+      "note": "Relates to intake IF_OC"
+    },
+    "IF_PT_BENEFIT_EXCLUSIONS": {
+      "derivation": "benefits.pt_has_exclusions == true",
+      "kind": "asked"
+    },
+    "IF_TEMP_HOLIDAY_PAY": {
+      "derivation": "benefits.temp_gets_holiday_pay == true",
+      "kind": "asked"
+    },
+    "IF_VIRUS_FILTERING": {
+      "derivation": "it_maintains_email_virus_filtering == true",
+      "kind": "asked",
+      "note": "Uncatalogued block found during compilation"
+    },
+    "IF_COMPANY_VEHICLES": {
+      "derivation": "has_company_owned_vehicles == true",
+      "kind": "asked",
+      "note": "Relates to intake IF_DFB"
+    },
+    "IF_TOBACCO_PROHIBITION": {
+      "derivation": "smoke_free.includes_all_tobacco == true",
+      "kind": "asked"
+    }
+  },
+  "shared_state_variables": {
+    "ATWILL_ALTER_AUTHORITY": {
+      "source_path": "client.contacts.atwill_alter_authority",
+      "default": "President/Owner of the Company",
+      "default_class": "cosmetic",
+      "note": "Appears in every state's 'About This Supplement' preamble"
+    },
+    "HR_CONTACT_OVERRIDE": {
+      "source_path": "client.contacts.hr_department_override",
+      "default": null,
+      "default_class": "cosmetic",
+      "note": "Optional department/rep name rendered after 'Human Resources' via IF_HR_CONTACT_OVERRIDE"
+    }
+  },
+  "shared_state_flags": {
+    "IF_CDL_DRIVERS": {
+      "derivation": "client.has_cdl_drivers == true",
+      "kind": "asked",
+      "note": "ONE intake question feeds all states; recurs in most supplements"
+    },
+    "IF_HR_CONTACT_OVERRIDE": {
+      "derivation": "client.contacts.hr_department_override is non-empty",
+      "kind": "derived"
+    },
+    "IF_FMLA": {
+      "derivation": "client.headcount.total >= 50",
+      "kind": "derived",
+      "note": "Shared with national manifest"
+    }
+  },
+  "exactly_one_groups": {
+    "sick_leave_method": {
+      "flags": [
+        "IF_SICK_ACCRUAL",
+        "IF_SICK_FRONTLOAD"
+      ],
+      "source": "paid_sick_leave.accrual_method"
+    },
+    "vacation_payout": {
+      "flags": [
+        "IF_VACATION_NO_PAYOUT",
+        "IF_VACATION_PAYOUT"
+      ],
+      "source": "vacation.payout_on_termination"
+    },
+    "ai_tool_disclosure": {
+      "flags": [
+        "IF_AI_TOOLS_LISTED",
+        "IF_AI_TOOLS_REFERENCED"
+      ],
+      "source": "ai_tool_disclosure",
+      "optional": true,
+      "note": "Both-false allowed (no tool disclosure); both-true forbidden"
+    }
+  },
+  "fragment_renderers": {
+    "contact_table": {
+      "required_rows": [
+        {
+          "label": "Company Name",
+          "address": "client.locations[is_headquarters].address",
+          "email": "client.contacts.company.email",
+          "phone": "client.contacts.company.phone"
+        },
+        {
+          "label": "CEO/President/Owner",
+          "name": "client.contacts.ceo.name",
+          "email": "client.contacts.ceo.email",
+          "phone": "client.contacts.ceo.phone"
+        },
+        {
+          "label": "Human Resources",
+          "name": "client.contacts.hr.name",
+          "email": "client.contacts.hr.email",
+          "phone": "client.contacts.hr.phone"
+        }
+      ],
+      "optional_rows": [
+        "General Counsel/Legal",
+        "Accounting Department",
+        "Benefits Representative",
+        "Employee Assistance Program (EAP)",
+        "Hotline",
+        "Media Contact",
+        "Receptionist",
+        "Security",
+        "Travel Department"
+      ],
+      "note": "Emit required rows always (blank cell -> [MISSING: ...]); optional rows only when intake supplies a value. Preserve 4-column header Contact/Address/Email/Telephone."
+    },
+    "vacation_tiers": {
+      "row_schema": {
+        "service_from_months": "int",
+        "service_to_months": "int|'+'",
+        "days_per_year": "number",
+        "accrual_rate_hours_per_pay_period": "number"
+      },
+      "first_row_note": "Accrued vacation may not be used until after 90 days of employment.",
+      "note": "Render as the original 2-col table (Amount of Service | Amount of Paid Time Off). Verifier whitelists generated rows."
+    },
+    "holiday_list": {
+      "note": "Comma-joined observed holidays; substantive."
+    },
+    "appearance_guidelines": {
+      "note": "Bulleted list; default in compilation-log if IF_APPEARANCE_GUIDELINES and none provided."
+    }
+  },
+  "combining_strategies": {
+    "source": "Multi-Jurisdictional Combining Rules.md (consistent with assembly engine table)",
+    "strategy_definitions": {
+      "A": "Most-Generous Universal \u2014 one unified policy at the highest standard across states",
+      "B": "State-Specific Sections \u2014 federal baseline + labeled per-state subsections",
+      "C": "Separate Supplements \u2014 federal-only in national handbook; state content in state supplement"
+    },
+    "policy_strategies": {
+      "sexual_and_other_unlawful_harassment": {
+        "default": "B",
+        "note": "CA/NY/IL extensive adds; consider C if 3+ complex states"
+      },
+      "paid_sick_leave": {
+        "default": "A",
+        "note": "Compare accrual/caps/uses/carryover; use highest. Flag non-universalizable eligibility"
+      },
+      "meal_and_rest_breaks": {
+        "default": "B_if_CA_else_C_if_3plus",
+        "note": "CA highly prescriptive; B with CA subsection, or C if 3+ detailed states"
+      },
+      "overtime": {
+        "default": "B",
+        "note": "CA daily OT (8+/12+) cannot universalize with federal weekly"
+      },
+      "drug_free_workplace": {
+        "default": "B",
+        "note": "State marijuana off-duty protections vary; per-state subsections"
+      },
+      "weapons_in_the_workplace": {
+        "default": "C",
+        "note": "Too divergent (locked-vehicle firearm laws) to combine"
+      },
+      "family_and_medical_leave": {
+        "default": "B",
+        "note": "Federal FMLA baseline + state programs (CFRA/PFL/FLI) as subsections"
+      }
+    },
+    "fallback": "C (safest) when policy not in table or no guidance",
+    "red_flags": [
+      "4+ states with substantive differences",
+      "contradictory (not just more-generous) state requirements",
+      "Montana (no at-will)",
+      "federal contractor + marijuana-protective state",
+      "consultant notes contain review/check/confirm/not sure"
+    ]
+  },
+  "organization_rules": {
+    "source": "Handbook Organization Rules.md",
+    "section_order": [
+      "General Information",
+      "Commitment to Diversity",
+      "General Employment Practices",
+      "Workplace Conduct",
+      "Time Off and Leaves of Absence",
+      "Pay Practices",
+      "Employee Benefits",
+      "Safety and Security",
+      "Acknowledgement and Receipt"
+    ],
+    "pinned_first": {
+      "General Information": [
+        "welcome",
+        "purpose_of_employee_handbook",
+        "employment_at_will"
+      ],
+      "Commitment to Diversity": [
+        "equal_employment_opportunity"
+      ],
+      "General Employment Practices": [
+        "employee_classifications"
+      ]
+    },
+    "remaining": "alphabetical after pinned",
+    "state_supplements": "SEPARATE documents; same section order; only sections where state has content; cover + intro paragraph",
+    "document_structure": [
+      "Cover Page (logo/name/effective date)",
+      "Table of Contents",
+      "Sections 1-8",
+      "Acknowledgement (last)",
+      "Required Forms appended (e.g. WH-1420)"
+    ],
+    "formatting": {
+      "highlights_resolved_to_plain_text": true,
+      "unresolved_MISSING_markers": "highlight yellow for consultant",
+      "toc": "auto-generated; H1 sections, H2 policies, H3 sub-policies, right-aligned page numbers with dot leaders"
+    }
+  },
+  "policies": {
+    "welcome": {
+      "policy_key": "welcome",
+      "title": "Welcome",
+      "section": "general_information",
+      "section_order": 1,
+      "pinned_position": 1,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Welcome",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "COMPANY_NAME"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "about_our_company": {
+      "policy_key": "about_our_company",
+      "title": "About Our Company",
+      "section": "general_information",
+      "section_order": 1,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## About Our Company",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "contact_information": {
+      "policy_key": "contact_information",
+      "title": "Contact Information",
+      "section": "general_information",
+      "section_order": 1,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Contact Information",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "CONTACT_TABLE"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "purpose_of_employee_handbook": {
+      "policy_key": "purpose_of_employee_handbook",
+      "title": "Purpose of Employee Handbook",
+      "section": "general_information",
+      "section_order": 1,
+      "pinned_position": 2,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Purpose of Employee Handbook",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "employment_at_will": {
+      "policy_key": "employment_at_will",
+      "title": "Employment At-Will",
+      "section": "general_information",
+      "section_order": 1,
+      "pinned_position": 3,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Employment At-Will",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "MT-exception",
+      "metadata_source": "Policy Master Index"
+    },
+    "equal_employment_opportunity": {
+      "policy_key": "equal_employment_opportunity",
+      "title": "Equal Employment Opportunity",
+      "section": "commitment_to_diversity",
+      "section_order": 2,
+      "pinned_position": 1,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Equal Employment Opportunity",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "15+",
+      "metadata_source": "Policy Master Index"
+    },
+    "disability_accommodation": {
+      "policy_key": "disability_accommodation",
+      "title": "Disability Accommodation",
+      "section": "commitment_to_diversity",
+      "section_order": 2,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Disability Accommodation",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "15+",
+      "metadata_source": "Policy Master Index"
+    },
+    "pregnancy_accommodation": {
+      "policy_key": "pregnancy_accommodation",
+      "title": "Pregnancy Accommodation",
+      "section": "commitment_to_diversity",
+      "section_order": 2,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Pregnancy Accommodation",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "15+",
+      "metadata_source": "Policy Master Index"
+    },
+    "religious_accommodation": {
+      "policy_key": "religious_accommodation",
+      "title": "Religious Accommodation",
+      "section": "commitment_to_diversity",
+      "section_order": 2,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Religious Accommodation",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "15+",
+      "metadata_source": "Policy Master Index"
+    },
+    "sexual_and_other_unlawful_harassment": {
+      "policy_key": "sexual_and_other_unlawful_harassment",
+      "title": "Sexual and Other Unlawful Harassment",
+      "section": "commitment_to_diversity",
+      "section_order": 2,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Sexual and Other Unlawful Harassment",
+      "requirement_level": "required",
+      "multi_jurisdictional": true,
+      "default_strategy": null,
+      "variables": [
+        "ETHICS_HOTLINE"
+      ],
+      "flags": [
+        "IF_HOTLINE"
+      ],
+      "required_forms": [],
+      "conditions": "15+",
+      "metadata_source": "Policy Master Index"
+    },
+    "employee_classifications": {
+      "policy_key": "employee_classifications",
+      "title": "Employee Classifications",
+      "section": "general_employment_practices",
+      "section_order": 3,
+      "pinned_position": 1,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Employee Classifications",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "FT_HOURS",
+        "PT_HOURS"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "access_to_personnel_files": {
+      "policy_key": "access_to_personnel_files",
+      "title": "Access to Personnel Files",
+      "section": "general_employment_practices",
+      "section_order": 3,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Access to Personnel Files",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "background_checks": {
+      "policy_key": "background_checks",
+      "title": "Background Checks",
+      "section": "general_employment_practices",
+      "section_order": 3,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Background Checks",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "BC",
+      "metadata_source": "Policy Master Index"
+    },
+    "employment_eligibility_and_work_authorization": {
+      "policy_key": "employment_eligibility_and_work_authorization",
+      "title": "Employment Eligibility and Work Authorization",
+      "section": "general_employment_practices",
+      "section_order": 3,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Employment Eligibility and Work Authorization",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "performance_reviews": {
+      "policy_key": "performance_reviews",
+      "title": "Performance Reviews",
+      "section": "general_employment_practices",
+      "section_order": 3,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Performance Reviews",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "personal_data_changes": {
+      "policy_key": "personal_data_changes",
+      "title": "Personal Data Changes",
+      "section": "general_employment_practices",
+      "section_order": 3,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Personal Data Changes",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "reference_checks": {
+      "policy_key": "reference_checks",
+      "title": "Reference Checks",
+      "section": "general_employment_practices",
+      "section_order": 3,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Reference Checks",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "romantic_and_family_relationships_at_work": {
+      "policy_key": "romantic_and_family_relationships_at_work",
+      "title": "Romantic and Family Relationships at Work",
+      "section": "general_employment_practices",
+      "section_order": 3,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Romantic and Family Relationships at Work",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "voluntary_open_door_policy": {
+      "policy_key": "voluntary_open_door_policy",
+      "title": "Voluntary Open-Door Policy",
+      "section": "general_employment_practices",
+      "section_order": 3,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Voluntary Open-Door Policy",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "attendance_and_punctuality": {
+      "policy_key": "attendance_and_punctuality",
+      "title": "Attendance and Punctuality",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Attendance and Punctuality",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "ABANDONMENT_DAYS",
+        "CALL_IN_HOURS"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "confidential_company_information": {
+      "policy_key": "confidential_company_information",
+      "title": "Confidential Company Information",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Confidential Company Information",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "conflicts_of_interest": {
+      "policy_key": "conflicts_of_interest",
+      "title": "Conflicts of Interest",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Conflicts of Interest",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "contact_with_the_media": {
+      "policy_key": "contact_with_the_media",
+      "title": "Contact With the Media",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Contact With the Media",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "MEDIA_CONTACT"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "outside_employment": {
+      "policy_key": "outside_employment",
+      "title": "Outside Employment",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Outside Employment",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "personal_appearance": {
+      "policy_key": "personal_appearance",
+      "title": "Personal Appearance",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Personal Appearance",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "APPEARANCE_GUIDELINES"
+      ],
+      "flags": [
+        "IF_APPEARANCE_GUIDELINES"
+      ],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "personal_calls": {
+      "policy_key": "personal_calls",
+      "title": "Personal Calls",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Personal Calls",
+      "requirement_level": "TODO_CONSULTANT",
+      "multi_jurisdictional": "TODO_CONSULTANT",
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "TODO_CONSULTANT",
+      "metadata_source": "NOT IN Policy Master Index \u2014 consultant must assign"
+    },
+    "personal_electronic_devices": {
+      "policy_key": "personal_electronic_devices",
+      "title": "Personal Electronic Devices",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Personal Electronic Devices",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "reporting_and_anti_retaliation_policy": {
+      "policy_key": "reporting_and_anti_retaliation_policy",
+      "title": "Reporting and Anti-Retaliation Policy",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Reporting and Anti-Retaliation Policy",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "REPORTING_CHANNELS_ADDITIONAL"
+      ],
+      "flags": [
+        "IF_HOTLINE",
+        "IF_REPORTING_CHANNELS_ADDITIONAL"
+      ],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "social_media": {
+      "policy_key": "social_media",
+      "title": "Social Media",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Social Media",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "standards_of_conduct": {
+      "policy_key": "standards_of_conduct",
+      "title": "Standards of Conduct",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Standards of Conduct",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "ABANDONMENT_DAYS",
+        "ADDITIONAL_CONDUCT_POLICIES",
+        "LEAVE_PERMISSION_FROM"
+      ],
+      "flags": [
+        "IF_ADDITIONAL_CONDUCT_POLICIES"
+      ],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "use_of_generative_ai_tools": {
+      "policy_key": "use_of_generative_ai_tools",
+      "title": "Use of Generative AI Tools",
+      "section": "workplace_conduct",
+      "section_order": 4,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Use of Generative AI Tools",
+      "requirement_level": "TODO_CONSULTANT",
+      "multi_jurisdictional": "TODO_CONSULTANT",
+      "default_strategy": null,
+      "variables": [
+        "AI_ADDITIONAL_CONFIDENTIAL",
+        "AI_ADDITIONAL_PROHIBITED",
+        "AI_ADDITIONAL_TASKS",
+        "AI_LEGAL_CONTACT",
+        "AI_POLICY_CONTACT",
+        "AI_TOOL_LIST_LOCATION",
+        "APPROVED_AI_TOOLS",
+        "HARASSMENT_POLICY_NAME"
+      ],
+      "flags": [
+        "IF_AI_ADDITIONAL_CONFIDENTIAL",
+        "IF_AI_ADDITIONAL_PROHIBITED",
+        "IF_AI_ADDITIONAL_TASKS",
+        "IF_AI_PROHIBITED_LIST",
+        "IF_AI_TOOLS_LISTED",
+        "IF_AI_TOOLS_REFERENCED",
+        "IF_AI_WORK_ONLY"
+      ],
+      "required_forms": [],
+      "conditions": "TODO_CONSULTANT",
+      "metadata_source": "NOT IN Policy Master Index \u2014 consultant must assign"
+    },
+    "bereavement_leave": {
+      "policy_key": "bereavement_leave",
+      "title": "Bereavement Leave",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Bereavement Leave",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "BEREAVEMENT_DAYS"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "family_and_medical_leave": {
+      "policy_key": "family_and_medical_leave",
+      "title": "Family and Medical Leave",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Family and Medical Leave",
+      "requirement_level": "required",
+      "multi_jurisdictional": true,
+      "default_strategy": null,
+      "variables": [
+        "FMLA_INCREMENT",
+        "FMLA_MEASUREMENT"
+      ],
+      "flags": [
+        "IF_FMLA"
+      ],
+      "required_forms": [
+        "WH-1420"
+      ],
+      "conditions": "50+",
+      "metadata_source": "Policy Master Index (multi_juris CORRECTED per Combining Rules + compiled CA CFRA/PFL content)",
+      "multi_juris_correction_note": "PMI listed this as non-multi-juris; Combining Rules doc and compiled CA (CFRA) + VT (paid family leave) supplements confirm it IS multi-jurisdictional. Corrected to True."
+    },
+    "floating_holidays": {
+      "policy_key": "floating_holidays",
+      "title": "Floating Holidays",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Floating Holidays",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "FLOATING_HOLIDAY_DAYS_SUBSEQUENT",
+        "FLOATING_HOLIDAY_FIRST_YEAR_SCHEDULE"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "holidays": {
+      "policy_key": "holidays",
+      "title": "Holidays",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Holidays",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "HOLIDAY_LIST"
+      ],
+      "flags": [
+        "IF_HOLIDAY_WAITING_PERIOD"
+      ],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "jury_and_witness_duty_leave": {
+      "policy_key": "jury_and_witness_duty_leave",
+      "title": "Jury and Witness Duty Leave",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Jury and Witness Duty Leave",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "military_leave": {
+      "policy_key": "military_leave",
+      "title": "Military Leave",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Military Leave",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "MILITARY_ACTIVE_DAYS",
+        "MILITARY_COMP_PERIOD",
+        "MILITARY_EXCEPTION_APPROVAL",
+        "MILITARY_TRAINING_DAYS"
+      ],
+      "flags": [
+        "IF_MILITARY_DIFFERENTIAL_COMP"
+      ],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "other_leaves_of_absence": {
+      "policy_key": "other_leaves_of_absence",
+      "title": "Other Leaves of Absence",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Other Leaves of Absence",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "paid_sick_leave": {
+      "policy_key": "paid_sick_leave",
+      "title": "Paid Sick Leave",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Paid Sick Leave",
+      "requirement_level": "optional",
+      "multi_jurisdictional": true,
+      "default_strategy": null,
+      "variables": [
+        "SICK_ACCRUAL_ANNUAL_CAP",
+        "SICK_ACCRUAL_DAYS_PER_MONTH",
+        "SICK_DOCTORS_NOTE_DAYS",
+        "SICK_FRONT_LOAD_DAYS",
+        "SICK_FRONT_LOAD_PERIOD"
+      ],
+      "flags": [
+        "IF_SICK_ACCRUAL",
+        "IF_SICK_FRONTLOAD"
+      ],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "personal_leave": {
+      "policy_key": "personal_leave",
+      "title": "Personal Leave",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Personal Leave",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "PERSONAL_LEAVE_DAYS",
+        "PERSONAL_LEAVE_ELIGIBILITY"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "time_off_to_vote": {
+      "policy_key": "time_off_to_vote",
+      "title": "Time Off to Vote",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Time Off to Vote",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "vacation": {
+      "policy_key": "vacation",
+      "title": "Vacation",
+      "section": "time_off_and_leaves_of_absence",
+      "section_order": 5,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Vacation",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "VACATION_APPLIES_TO",
+        "VACATION_INCREMENT",
+        "VACATION_REQUEST_PROCEDURE",
+        "VACATION_TIERS"
+      ],
+      "flags": [
+        "IF_VACATION_NO_PAYOUT",
+        "IF_VACATION_PAYOUT"
+      ],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "business_travel_and_reimbursement": {
+      "policy_key": "business_travel_and_reimbursement",
+      "title": "Business Travel and Reimbursement",
+      "section": "pay_practices",
+      "section_order": 6,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Business Travel and Reimbursement",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "lactation_accommodation": {
+      "policy_key": "lactation_accommodation",
+      "title": "Lactation Accommodation",
+      "section": "pay_practices",
+      "section_order": 6,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Lactation Accommodation",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "meal_and_rest_breaks": {
+      "policy_key": "meal_and_rest_breaks",
+      "title": "Meal and Rest Breaks",
+      "section": "pay_practices",
+      "section_order": 6,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Meal and Rest Breaks",
+      "requirement_level": "required",
+      "multi_jurisdictional": true,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "on_call_pay": {
+      "policy_key": "on_call_pay",
+      "title": "On-Call Pay",
+      "section": "pay_practices",
+      "section_order": 6,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## On-Call Pay",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "ONCALL_UNCONTROLLED_RATE"
+      ],
+      "flags": [
+        "IF_ONCALL_UNCONTROLLED_PAID"
+      ],
+      "required_forms": [],
+      "conditions": "OC",
+      "metadata_source": "Policy Master Index"
+    },
+    "overtime": {
+      "policy_key": "overtime",
+      "title": "Overtime",
+      "section": "pay_practices",
+      "section_order": 6,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Overtime",
+      "requirement_level": "required",
+      "multi_jurisdictional": true,
+      "default_strategy": null,
+      "variables": [
+        "WORKDAY_END",
+        "WORKDAY_START",
+        "WORKWEEK_END",
+        "WORKWEEK_START"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "payment_of_wages": {
+      "policy_key": "payment_of_wages",
+      "title": "Payment of Wages",
+      "section": "pay_practices",
+      "section_order": 6,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Payment of Wages",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "PAY_DAYS",
+        "PAY_FREQUENCY",
+        "PAY_PERIOD_COVERAGE"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "timekeeping": {
+      "policy_key": "timekeeping",
+      "title": "Timekeeping",
+      "section": "pay_practices",
+      "section_order": 6,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Timekeeping",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "work_schedules": {
+      "policy_key": "work_schedules",
+      "title": "Work Schedules",
+      "section": "pay_practices",
+      "section_order": 6,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Work Schedules",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "DAYS_OF_OPERATION",
+        "HOURS_OF_OPERATION"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "benefits_overview": {
+      "policy_key": "benefits_overview",
+      "title": "Benefits Overview",
+      "section": "employee_benefits",
+      "section_order": 7,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Benefits Overview",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [
+        "IF_PT_BENEFIT_EXCLUSIONS",
+        "IF_TEMP_HOLIDAY_PAY"
+      ],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "educational_assistance_programs": {
+      "policy_key": "educational_assistance_programs",
+      "title": "Educational Assistance Programs",
+      "section": "employee_benefits",
+      "section_order": 7,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Educational Assistance Programs",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "EDU_REIMBURSEMENT_MAX",
+        "EDU_SUBMISSION_DAYS"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "employee_referral_program": {
+      "policy_key": "employee_referral_program",
+      "title": "Employee Referral Program",
+      "section": "employee_benefits",
+      "section_order": 7,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Employee Referral Program",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "REFERRAL_BONUS_AMOUNT",
+        "REFERRAL_BONUS_PAYMENT_TIME"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "same_sex_marriages_civil_unions_and_domestic_partnerships": {
+      "policy_key": "same_sex_marriages_civil_unions_and_domestic_partnerships",
+      "title": "Same-Sex Marriages, Civil Unions and Domestic Partnerships",
+      "section": "employee_benefits",
+      "section_order": 7,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Same-Sex Marriages, Civil Unions and Domestic Partnerships",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "anti_bullying": {
+      "policy_key": "anti_bullying",
+      "title": "Anti-Bullying",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Anti-Bullying",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "anti_violence": {
+      "policy_key": "anti_violence",
+      "title": "Anti-Violence",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Anti-Violence",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "business_equipment_and_information_systems_usage": {
+      "policy_key": "business_equipment_and_information_systems_usage",
+      "title": "Business Equipment and Information Systems Usage",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Business Equipment and Information Systems Usage",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [
+        "IF_VIRUS_FILTERING"
+      ],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "cameras_and_video_surveillance": {
+      "policy_key": "cameras_and_video_surveillance",
+      "title": "Cameras and Video Surveillance",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Cameras and Video Surveillance",
+      "requirement_level": "optional",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [
+        "SURVEILLANCE_DESCRIPTION"
+      ],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "cell_phone_use_texting_while_driving": {
+      "policy_key": "cell_phone_use_texting_while_driving",
+      "title": "Cell Phone Use / Texting While Driving",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Cell Phone Use / Texting While Driving",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "company_s_right_to_search": {
+      "policy_key": "company_s_right_to_search",
+      "title": "Company's Right to Search",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Company's Right to Search",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "driving_for_company_business": {
+      "policy_key": "driving_for_company_business",
+      "title": "Driving for Company Business",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Driving for Company Business",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [
+        "IF_COMPANY_VEHICLES",
+        "IF_POLICY_BUSINESS_TRAVEL"
+      ],
+      "required_forms": [],
+      "conditions": "DFB",
+      "metadata_source": "Policy Master Index"
+    },
+    "drug_free_workplace": {
+      "policy_key": "drug_free_workplace",
+      "title": "Drug-Free Workplace",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Drug-Free Workplace",
+      "requirement_level": "required",
+      "multi_jurisdictional": true,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "emergency_evacuation": {
+      "policy_key": "emergency_evacuation",
+      "title": "Emergency Evacuation",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Emergency Evacuation",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "no_solicitation_distribution_of_literature": {
+      "policy_key": "no_solicitation_distribution_of_literature",
+      "title": "No Solicitation / Distribution of Literature",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## No Solicitation / Distribution of Literature",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "smoke_free_workplace": {
+      "policy_key": "smoke_free_workplace",
+      "title": "Smoke-Free Workplace",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Smoke-Free Workplace",
+      "requirement_level": "best_practice",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [
+        "IF_TOBACCO_PROHIBITION"
+      ],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "use_of_company_equipment_and_resources": {
+      "policy_key": "use_of_company_equipment_and_resources",
+      "title": "Use of Company Equipment and Resources",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Use of Company Equipment and Resources",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "weapons_in_the_workplace": {
+      "policy_key": "weapons_in_the_workplace",
+      "title": "Weapons in the Workplace",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Weapons in the Workplace",
+      "requirement_level": "required",
+      "multi_jurisdictional": true,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "work_related_injuries_or_illnesses": {
+      "policy_key": "work_related_injuries_or_illnesses",
+      "title": "Work-Related Injuries or Illnesses",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Work-Related Injuries or Illnesses",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    },
+    "workers_compensation": {
+      "policy_key": "workers_compensation",
+      "title": "Workers' Compensation",
+      "section": "safety_and_security",
+      "section_order": 8,
+      "pinned_position": null,
+      "file": "national/national-handbook-compiled.md",
+      "anchor": "## Workers' Compensation",
+      "requirement_level": "required",
+      "multi_jurisdictional": false,
+      "default_strategy": null,
+      "variables": [],
+      "flags": [],
+      "required_forms": [],
+      "conditions": "None",
+      "metadata_source": "Policy Master Index"
+    }
+  },
+  "state_supplements": {
+    "VA": {
+      "state_code": "VA",
+      "state_name": "Virginia",
+      "status": "compiled",
+      "file": "states/va-supplement-compiled.md",
+      "variables": {},
+      "flags": {
+        "IF_VA_COMMISSION_EMPLOYEES": {
+          "derivation": "client.has_commission_employees == true",
+          "kind": "asked"
+        },
+        "IF_VA_SMOKING_AREAS": {
+          "derivation": "supplements.VA.has_designated_smoking_areas == true",
+          "kind": "asked",
+          "note": "Two sites share this flag"
+        },
+        "IF_VA_DISABILITY_XREF": {
+          "derivation": "'disability_accommodation' in included_policy_keys",
+          "kind": "derived"
+        }
+      }
+    },
+    "VT": {
+      "state_code": "VT",
+      "state_name": "Vermont",
+      "status": "compiled",
+      "file": "states/vt-supplement-compiled.md",
+      "variables": {
+        "VT_LEAVE_INCREMENT": {
+          "source_path": "supplements.VT.leave_increment",
+          "default": null,
+          "default_class": "substantive",
+          "type": "duration",
+          "constraint": "<= 2 hours",
+          "note": "Validator MUST range-check (statutory max)"
+        },
+        "VT_ANNUAL_PERIOD_METHOD": {
+          "source_path": "supplements.VT.annual_period_method",
+          "default": "the calendar year",
+          "default_class": "cosmetic",
+          "note": "4 sites in Paid Sick & Safe Leave"
+        },
+        "VT_SHORT_TERM_FAMILY_LEAVE_DURATION": {
+          "source_path": "supplements.VT.short_term_family_leave_duration",
+          "default": null,
+          "default_class": "substantive",
+          "type": "duration",
+          "constraint": "<= 6 weeks",
+          "note": "Validator MUST range-check (statutory max); 3 sites"
+        },
+        "VT_GOVT_CONTRACTOR_LANG": {
+          "source_path": "supplements.VT.govt_contractor_language",
+          "default": null,
+          "default_class": "cosmetic",
+          "type": "fragment",
+          "note": "Consultant-supplied reinstatement language; only when IF_VT_GOVT_CONTRACTOR_LANG"
+        },
+        "VT_LEAVE_CONTACT_METHOD": {
+          "source_path": "supplements.VT.leave_contact_method",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "VT_LEAVE_NOTICE_RECIPIENTS": {
+          "source_path": "supplements.VT.leave_notice_recipients",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "VT_PAYROLL_INCREMENT": {
+          "source_path": "supplements.VT.payroll_increment",
+          "default": null,
+          "default_class": "cosmetic"
+        }
+      },
+      "flags": {
+        "IF_VT_OVER_5_EMPLOYEES": {
+          "derivation": "client.headcount.total > 5",
+          "kind": "derived",
+          "judgment": "boundary probe like FMLA-50; branches harassment complaint procedures"
+        },
+        "IF_VT_SICK_WAITING_PERIOD": {
+          "derivation": "supplements.VT.sick_one_year_waiting == true",
+          "kind": "asked",
+          "note": "Gates BOTH the using-after-one-year clause AND the rehire-consequence block (must be consistent)"
+        },
+        "IF_VT_GOVT_CONTRACTOR_LANG": {
+          "derivation": "govt_contractor_language provided",
+          "kind": "derived"
+        }
+      }
+    },
+    "WA": {
+      "state_code": "WA",
+      "state_name": "Washington",
+      "status": "compiled",
+      "file": "states/wa-supplement-compiled.md",
+      "variables": {
+        "WA_BENEFIT_YEAR_DEFINITION": {
+          "source_path": "supplements.WA.benefit_year_definition",
+          "default": null,
+          "default_class": "cosmetic",
+          "note": "only when IF_WA_NONCALENDAR_BENEFIT_YEAR"
+        },
+        "WA_TIER_VALUE": {
+          "source_path": "__tier_selected__",
+          "default": null,
+          "default_class": "substantive",
+          "type": "tier-enum",
+          "note": "Accrual/carryover cap selected by WA employer tier; renderer picks value from tier table"
+        },
+        "WA_TIER_COUNT": {
+          "source_path": "__tier_selected__",
+          "default": null,
+          "default_class": "substantive",
+          "type": "tier-enum"
+        },
+        "WA_SICK_WAITING_DAY": {
+          "source_path": "supplements.WA.sick_waiting_day",
+          "default": null,
+          "default_class": "substantive",
+          "type": "number",
+          "constraint": "<= 90th"
+        },
+        "WA_VERIFICATION_THRESHOLD_DAYS": {
+          "source_path": "supplements.WA.verification_threshold_days",
+          "default": null,
+          "default_class": "substantive",
+          "type": "number"
+        },
+        "WA_TIMEKEEPING_SYSTEM": {
+          "source_path": "supplements.WA.timekeeping_system",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_TIMEKEEPING_INCREMENT": {
+          "source_path": "supplements.WA.timekeeping_increment",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_PAYROLL_INCREMENT": {
+          "source_path": "supplements.WA.payroll_increment",
+          "default": null,
+          "default_class": "cosmetic",
+          "constraint": "<= 1 hour"
+        },
+        "WA_NOTICE_PROCEDURE": {
+          "source_path": "supplements.WA.notice_procedure",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_WRITTEN_NOTICE_PROCEDURE": {
+          "source_path": "supplements.WA.written_notice_procedure",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_NOTIFICATION_METHOD": {
+          "source_path": "supplements.WA.notification_method",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_COMMUNICATION_METHOD": {
+          "source_path": "supplements.WA.communication_method",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_HOURS_REVIEW_METHOD": {
+          "source_path": "supplements.WA.hours_review_method",
+          "default": "including employee paystubs",
+          "default_class": "cosmetic"
+        },
+        "WA_APPLICABLE_PTO": {
+          "source_path": "supplements.WA.applicable_pto",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_PTO_TYPES": {
+          "source_path": "supplements.WA.pto_types",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_ALT_PTO_BANK": {
+          "source_path": "supplements.WA.alt_pto_bank",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_PFML_SUPPLEMENTAL_BENEFITS": {
+          "source_path": "supplements.WA.pfml_supplemental_benefits",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_PFML_NONSUPPLEMENTAL_BENEFITS": {
+          "source_path": "supplements.WA.pfml_nonsupplemental_benefits",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "WA_LUMP_SUM_GRANT_CHART": {
+          "source_path": "supplements.WA.lump_sum_grant_chart",
+          "default": null,
+          "default_class": "substantive",
+          "type": "fragment",
+          "note": "Lump-sum annual grant chart; fragment renderer needed; judgment site"
+        },
+        "WA_GENERIC_NUMBER": {
+          "source_path": "supplements.WA.misc_number",
+          "default": null,
+          "default_class": "substantive",
+          "note": "generic [insert number] site; disambiguate on review"
+        }
+      },
+      "flags": {
+        "IF_WA_TIER_1_OR_2": {
+          "derivation": "wa_tier in (1,2)",
+          "kind": "derived",
+          "note": "WA employer tier from client.headcount_by_state.WA (Tier1<=49, Tier2 50-249, Tier3>=250)"
+        },
+        "IF_WA_TIER_3": {
+          "derivation": "wa_tier == 3",
+          "kind": "derived",
+          "note": "WA employer tier from client.headcount_by_state.WA (Tier1<=49, Tier2 50-249, Tier3>=250)"
+        },
+        "IF_WA_UNDER_25": {
+          "derivation": "client.headcount_by_state.WA < 25",
+          "kind": "derived",
+          "note": "PFML small-business premium exemption"
+        },
+        "IF_WA_25_PLUS": {
+          "derivation": "client.headcount_by_state.WA >= 25",
+          "kind": "derived"
+        },
+        "IF_WA_50_PLUS": {
+          "derivation": "client.headcount_by_state.WA >= 50",
+          "kind": "derived",
+          "note": "Company PFML contribution"
+        },
+        "IF_WA_COVERED_PSLL": {
+          "derivation": "employee population covered by WA state PSLL (not solely a local ordinance)",
+          "kind": "derived",
+          "note": "Ties to locality model: statewide-covered vs city-ordinance-only"
+        },
+        "IF_WA_COVERED_PSLO_ONLY": {
+          "derivation": "employee population covered ONLY by Tacoma PSLO",
+          "kind": "derived"
+        },
+        "IF_WA_HAS_LOCAL_ORDINANCE_EMPLOYEES": {
+          "derivation": "workforce includes Seattle or Tacoma employees",
+          "kind": "derived"
+        },
+        "IF_WA_NONCALENDAR_BENEFIT_YEAR": {
+          "derivation": "supplements.WA.benefit_year != 'calendar'",
+          "kind": "asked"
+        },
+        "IF_WA_NONANNIVERSARY_BENEFIT_YEAR": {
+          "derivation": "supplements.WA.benefit_year != 'anniversary'",
+          "kind": "asked"
+        },
+        "IF_WA_SICK_WAITING_PERIOD": {
+          "derivation": "supplements.WA.sick_has_waiting_period == true",
+          "kind": "asked"
+        },
+        "IF_WA_SICK_SCHEDULING_NOTICE": {
+          "derivation": "supplements.WA.sick_scheduling_notice == true",
+          "kind": "asked"
+        },
+        "IF_WA_SICK_TIMEKEEPING_RECORD": {
+          "derivation": "supplements.WA.sick_timekeeping_record == true",
+          "kind": "asked"
+        },
+        "IF_WA_PFML_PERIODIC_REPORTS": {
+          "derivation": "supplements.WA.pfml_periodic_reports == true",
+          "kind": "asked"
+        },
+        "IF_WA_PFML_EXPIRY_NOTICE": {
+          "derivation": "supplements.WA.pfml_expiry_notice == true",
+          "kind": "asked"
+        },
+        "IF_WA_PFML_MEDICAL_CERT": {
+          "derivation": "supplements.WA.pfml_medical_cert == true",
+          "kind": "asked",
+          "judgment": "only if uniformly applied policy"
+        },
+        "IF_WA_ADOPTIVE_PARENT_LIMIT": {
+          "derivation": "supplements.WA.adoptive_parent_limit == true",
+          "kind": "asked"
+        },
+        "IF_WA_SSO_EXEMPTIONS": {
+          "derivation": "supplements.WA.sso_has_exemptions == true",
+          "kind": "asked"
+        },
+        "IF_WA_ACCESS_TO_HOURS_LIST": {
+          "derivation": "supplements.WA.sso_access_to_hours_list == true",
+          "kind": "asked"
+        },
+        "IF_WA_HAS_NONSUPPLEMENTAL_BENEFITS": {
+          "derivation": "supplements.WA.has_nonsupplemental_benefits == true",
+          "kind": "asked"
+        },
+        "IF_WA_COUNT_QUALIFYING_FMLA": {
+          "derivation": "supplements.WA.count_qualifying_fmla == true",
+          "kind": "asked"
+        },
+        "IF_NOT_FMLA": {
+          "derivation": "not IF_FMLA",
+          "kind": "derived",
+          "note": "Fed-FMLA not-covered variant path"
+        }
+      },
+      "note": "Fully compiled incl. 7 locality/method PSL variants. WA-specific size dimensions: PFML tiers (Seattle SSO) and headcount thresholds derive from client.headcount_by_state.WA."
+    },
+    "CA": {
+      "state_code": "CA",
+      "state_name": "California",
+      "status": "compiled",
+      "file": "states/ca-supplement-compiled.md",
+      "variables": {
+        "ATWILL_ALTER_AUTHORITY": {
+          "source_path": "supplements.CA.atwill_alter_authority",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_ADDITIONAL_HOURS_REQUIREMENTS": {
+          "source_path": "supplements.CA.additional_hours_requirements",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_APPLICABLE_PAID_LEAVES": {
+          "source_path": "supplements.CA.applicable_paid_leaves",
+          "default": null,
+          "default_class": "substantive"
+        },
+        "CA_BENEFIT_YEAR_DEFINITION": {
+          "source_path": "supplements.CA.benefit_year_definition",
+          "default": null,
+          "default_class": "substantive"
+        },
+        "CA_COMPANY_SPECIFIC_METHOD": {
+          "source_path": "supplements.CA.company_specific_method",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_COMPLAINT_CONTACT": {
+          "source_path": "supplements.CA.complaint_contact",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_DISTRIBUTION_METHOD": {
+          "source_path": "supplements.CA.distribution_method",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_FIXED_LEAVE_PERIOD": {
+          "source_path": "supplements.CA.fixed_leave_period",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_FORM_NAME": {
+          "source_path": "supplements.CA.form_name",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_HOURS_REVIEW_METHOD": {
+          "source_path": "supplements.CA.hours_review_method",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_HWHFA_REFERENCE": {
+          "source_path": "supplements.CA.hwhfa_reference",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_INSERT_VALUE": {
+          "source_path": "supplements.CA.insert_value",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_LACTATION_REQUEST_PROCESS": {
+          "source_path": "supplements.CA.lactation_request_process",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_LEAVE_ADMIN_CONTACT": {
+          "source_path": "supplements.CA.leave_admin_contact",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_LEAVE_INCREMENT": {
+          "source_path": "supplements.CA.leave_increment",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_MINIMUM_INCREMENT": {
+          "source_path": "supplements.CA.minimum_increment",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_MONTH_PERIOD_METHOD": {
+          "source_path": "supplements.CA.month_period_method",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_NOTICE_OPTION": {
+          "source_path": "supplements.CA.notice_option",
+          "default": null,
+          "default_class": "substantive"
+        },
+        "CA_NOTICE_PROCEDURE": {
+          "source_path": "supplements.CA.notice_procedure",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_NOTICE_REQUIREMENTS": {
+          "source_path": "supplements.CA.notice_requirements",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_NOTICE_TIMEFRAME": {
+          "source_path": "supplements.CA.notice_timeframe",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_ONE_OR_MORE": {
+          "source_path": "supplements.CA.one_or_more",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_PAID_LEAVE_POLICY_NAME": {
+          "source_path": "supplements.CA.paid_leave_policy_name",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_POLICY_NAME": {
+          "source_path": "supplements.CA.policy_name",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_PTO_BENEFITS": {
+          "source_path": "supplements.CA.pto_benefits",
+          "default": null,
+          "default_class": "substantive"
+        },
+        "CA_PTO_TYPE_SELECTOR": {
+          "source_path": "supplements.CA.pto_type_selector",
+          "default": null,
+          "default_class": "substantive"
+        },
+        "CA_QUALIFICATION_METHOD": {
+          "source_path": "supplements.CA.qualification_method",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_REPORTING_MECHANISMS": {
+          "source_path": "supplements.CA.reporting_mechanisms",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_REQUEST_PROCESS": {
+          "source_path": "supplements.CA.request_process",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_SICK_WAITING_DAY": {
+          "source_path": "supplements.CA.sick_waiting_day",
+          "default": null,
+          "default_class": "substantive"
+        },
+        "CA_TIMEKEEPING_SYSTEM": {
+          "source_path": "supplements.CA.timekeeping_system",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_WAGE_REPLACEMENT_BENEFITS": {
+          "source_path": "supplements.CA.wage_replacement_benefits",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "CA_WRITTEN_NOTICE_CONTACT": {
+          "source_path": "supplements.CA.written_notice_contact",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "HR_CONTACT_OVERRIDE": {
+          "source_path": "supplements.CA.hr_contact_override",
+          "default": null,
+          "default_class": "cosmetic"
+        }
+      },
+      "flags": {
+        "IF_CA_10_PLUS": {
+          "derivation": "client.headcount_by_state.CA threshold",
+          "kind": "derived"
+        },
+        "IF_CA_50_PLUS": {
+          "derivation": "client.headcount_by_state.CA threshold",
+          "kind": "derived"
+        },
+        "IF_CA_ACCRUAL_METHOD": {
+          "derivation": "IF_CA_ACCRUAL_METHOD condition",
+          "kind": "asked"
+        },
+        "IF_CA_AGRICULTURAL": {
+          "derivation": "IF_CA_AGRICULTURAL condition",
+          "kind": "asked"
+        },
+        "IF_CA_CFRA_COVERED": {
+          "derivation": "IF_CA_CFRA_COVERED condition",
+          "kind": "asked"
+        },
+        "IF_CA_EMS_PROVIDERS": {
+          "derivation": "client.industry / employs such providers",
+          "kind": "asked",
+          "judgment": "industry-specific"
+        },
+        "IF_CA_HEALTHCARE_EMPLOYER": {
+          "derivation": "client.industry / employs such providers",
+          "kind": "asked",
+          "judgment": "industry-specific"
+        },
+        "IF_CA_HEALTHCARE_PROVIDERS": {
+          "derivation": "client.industry / employs such providers",
+          "kind": "asked",
+          "judgment": "industry-specific"
+        },
+        "IF_CA_INCLUDE_APPLICABLE": {
+          "derivation": "IF_CA_INCLUDE_APPLICABLE condition",
+          "kind": "asked"
+        },
+        "IF_CA_INSERT_APPLICABLE": {
+          "derivation": "IF_CA_INSERT_APPLICABLE condition",
+          "kind": "asked"
+        },
+        "IF_CA_MANUFACTURING_EMPLOYER": {
+          "derivation": "client.industry / employs such providers",
+          "kind": "asked",
+          "judgment": "industry-specific"
+        },
+        "IF_CA_MEASUREMENT_CALENDAR_YEAR": {
+          "derivation": "CFRA 12-month measurement method selection",
+          "kind": "asked"
+        },
+        "IF_CA_MEASUREMENT_FIXED_YEAR": {
+          "derivation": "CFRA 12-month measurement method selection",
+          "kind": "asked"
+        },
+        "IF_CA_MEASUREMENT_ROLLING_BACKWARD": {
+          "derivation": "CFRA 12-month measurement method selection",
+          "kind": "asked"
+        },
+        "IF_CA_MEASUREMENT_ROLLING_FORWARD": {
+          "derivation": "CFRA 12-month measurement method selection",
+          "kind": "asked"
+        },
+        "IF_CA_MILITARY_DIFFERENTIAL_COMP": {
+          "derivation": "IF_CA_MILITARY_DIFFERENTIAL_COMP condition",
+          "kind": "asked"
+        },
+        "IF_CA_NONANNIVERSARY_BENEFIT_YEAR": {
+          "derivation": "IF_CA_NONANNIVERSARY_BENEFIT_YEAR condition",
+          "kind": "asked"
+        },
+        "IF_CA_NONCALENDAR_BENEFIT_YEAR": {
+          "derivation": "IF_CA_NONCALENDAR_BENEFIT_YEAR condition",
+          "kind": "asked"
+        },
+        "IF_CA_ONCALL_SHIFTS": {
+          "derivation": "IF_CA_ONCALL_SHIFTS condition",
+          "kind": "asked"
+        },
+        "IF_CA_OPTION_G1_1": {
+          "derivation": "consultant option selection == 1",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G1_2": {
+          "derivation": "consultant option selection == 2",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G2_1": {
+          "derivation": "consultant option selection == 1",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G2_2": {
+          "derivation": "consultant option selection == 2",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G3_1": {
+          "derivation": "consultant option selection == 1",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G3_2": {
+          "derivation": "consultant option selection == 2",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G4_1": {
+          "derivation": "consultant option selection == 1",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G4_2": {
+          "derivation": "consultant option selection == 2",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G5_1": {
+          "derivation": "consultant option selection == 1",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G5_2": {
+          "derivation": "consultant option selection == 2",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G6_1": {
+          "derivation": "consultant option selection == 1",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G6_2": {
+          "derivation": "consultant option selection == 2",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G6_3": {
+          "derivation": "consultant option selection == 3",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G7_1": {
+          "derivation": "consultant option selection == 1",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_OPTION_G7_2": {
+          "derivation": "consultant option selection == 2",
+          "kind": "asked",
+          "note": "exactly-one within its option group",
+          "judgment": "consultant choice required"
+        },
+        "IF_CA_UNDER_50": {
+          "derivation": "client.headcount_by_state.CA threshold",
+          "kind": "derived"
+        }
+      },
+      "note": "Fully compiled. Largest supplement (493 directives). 10 localities, 7 option-groups (15 options), 5 duplicate blocks preserved+flagged. kb_gap_california rule now RETIRED \u2014 CA is compiled.",
+      "option_groups": 7,
+      "duplicate_blocks_flagged": 5,
+      "locality_matrix": {
+        "Long Beach": [
+          "NA"
+        ],
+        "San Francisco": [
+          "Accrual",
+          "Lump Sum"
+        ],
+        "Los Angeles": [
+          "Accrual",
+          "Lump Sum",
+          "hotel-worker NA"
+        ],
+        "San Diego": [
+          "Accrual",
+          "Lump Sum"
+        ],
+        "Oakland": [
+          "Accrual",
+          "Lump Sum"
+        ],
+        "Berkeley": [
+          "Accrual",
+          "Lump Sum"
+        ],
+        "Santa Monica": [
+          "Accrual",
+          "Lump Sum"
+        ],
+        "Emeryville": [
+          "Accrual",
+          "Lump Sum"
+        ],
+        "West Hollywood": [
+          "NA"
+        ],
+        "California (statewide)": [
+          "Accrual",
+          "Lump Sum"
+        ]
+      }
+    },
+    "AL": {
+      "state_code": "AL",
+      "state_name": "Alabama",
+      "status": "compiled",
+      "file": "states/al-supplement-compiled.md",
+      "variables": {
+        "AL_ADOPTION_LEAVE_DURATION": {
+          "source_path": "supplements.AL.adoption_leave_duration",
+          "default": null,
+          "default_class": "substantive",
+          "note": "Adoption leave parity amount; only when IF_AL_ADOPTION_LEAVE_PARITY"
+        },
+        "AL_POLICY_REFERENCE": {
+          "source_path": "supplements.AL.policy_reference",
+          "default": "National Handbook",
+          "default_class": "cosmetic"
+        }
+      },
+      "flags": {
+        "IF_AL_ADOPTION_LEAVE_PARITY": {
+          "derivation": "supplements.AL.provides_birth_not_adoption_leave == true",
+          "kind": "asked",
+          "judgment": "employer provides birth leave but not adoption leave"
+        },
+        "IF_AL_ADOPTION_TWO_EMPLOYEES": {
+          "derivation": "supplements.AL.adoption_two_employee_limit == true",
+          "kind": "asked"
+        },
+        "IF_AL_SMOKING_AREAS": {
+          "derivation": "supplements.AL.has_designated_smoking_areas == true",
+          "kind": "asked"
+        }
+      },
+      "note": "Light supplement (10 directives, no locality variants). Reuses shared tokens COMPANY_NAME/ATWILL_ALTER_AUTHORITY/HR_CONTACT_OVERRIDE + shared IF_CDL_DRIVERS/IF_HR_CONTACT_OVERRIDE."
+    },
+    "AK": {
+      "state_code": "AK",
+      "state_name": "Alaska",
+      "status": "compiled",
+      "file": "states/ak-supplement-compiled.md",
+      "variables": {
+        "AK_BENEFIT_YEAR_DEFINITION": {
+          "source_path": "supplements.AK.benefit_year_definition",
+          "default": null,
+          "default_class": "cosmetic",
+          "note": "only when IF_AK_NONCALENDAR_BENEFIT_YEAR"
+        },
+        "AK_SICK_INCREMENT": {
+          "source_path": "supplements.AK.sick_increment",
+          "default": null,
+          "default_class": "substantive",
+          "note": "smaller of 1hr or payroll increment"
+        },
+        "AK_HOURS_REVIEW_METHOD": {
+          "source_path": "supplements.AK.hours_review_method",
+          "default": "including employee paystubs",
+          "default_class": "cosmetic"
+        },
+        "AK_NOTICE_PROCEDURE": {
+          "source_path": "supplements.AK.notice_procedure",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "AK_TIMEKEEPING_SYSTEM": {
+          "source_path": "supplements.AK.timekeeping_system",
+          "default": null,
+          "default_class": "cosmetic"
+        },
+        "AK_VERIFICATION_THRESHOLD_DAYS": {
+          "source_path": "supplements.AK.verification_threshold_days",
+          "default": null,
+          "default_class": "substantive",
+          "constraint": "up to 10",
+          "type": "number"
+        },
+        "AK_SMOKING_SCOPE": {
+          "source_path": "supplements.AK.smoking_scope",
+          "default": null,
+          "default_class": "cosmetic",
+          "note": "outdoor/entrance-distance scope enum"
+        },
+        "AK_CONTACT_METHOD": {
+          "source_path": "supplements.AK.contact_method",
+          "default": null,
+          "default_class": "cosmetic"
+        }
+      },
+      "flags": {
+        "IF_AK_NONCALENDAR_BENEFIT_YEAR": {
+          "derivation": "supplements.AK.benefit_year != 'calendar'",
+          "kind": "asked"
+        },
+        "IF_AK_NONANNIVERSARY_BENEFIT_YEAR": {
+          "derivation": "supplements.AK.benefit_year != 'anniversary'",
+          "kind": "asked"
+        },
+        "IF_AK_SICK_UP_TO": {
+          "derivation": "supplements.AK.lump_sum_up_to_language == true",
+          "kind": "asked"
+        },
+        "IF_AK_TIMEKEEPING_RECORD": {
+          "derivation": "supplements.AK.sick_timekeeping_record == true",
+          "kind": "asked"
+        },
+        "IF_AK_OPTIONAL_MISC": {
+          "derivation": "review \u2014 generic optional",
+          "kind": "asked",
+          "judgment": "disambiguate on review"
+        }
+      },
+      "size_variant_model": {
+        "policy_group": "ak_paid_sick_leave",
+        "size_source": "client.headcount_by_state.AK",
+        "size_rule": "Alaska PSLL: 15+ AK employees -> 56-hour cap variant; under 15 -> 40-hour cap variant",
+        "method_source": "supplements.AK.paid_sick_leave_method",
+        "method_enum": [
+          "accrual",
+          "lump_sum"
+        ],
+        "variants": [
+          {
+            "key": "psl_large_15plus_accrual",
+            "size": "large_15plus",
+            "method": "accrual",
+            "anchor": "## Paid Sick Leave [Accrual Method]",
+            "cap": "56h"
+          },
+          {
+            "key": "psl_large_15plus_lump_sum",
+            "size": "large_15plus",
+            "method": "lump_sum",
+            "anchor": "## Paid Sick Leave [Lump Sum Method]",
+            "cap": "56h"
+          },
+          {
+            "key": "psl_small_under15_accrual",
+            "size": "small_under15",
+            "method": "accrual",
+            "anchor": "## Paid Sick Leave [Accrual Method]",
+            "cap": "40h"
+          },
+          {
+            "key": "psl_small_under15_lump_sum",
+            "size": "small_under15",
+            "method": "lump_sum",
+            "anchor": "## Paid Sick Leave [Lump Sum Method]",
+            "cap": "40h"
+          }
+        ],
+        "lint": "Exactly one size (from AK headcount) x one method = exactly one variant rendered"
+      },
+      "note": "Middle complexity: 43 directives, 4 size(15+/under-15) x method(accrual/lump-sum) PSL variants driven by client.headcount_by_state.AK. Reuses shared COMPANY_NAME/ATWILL/HR tokens."
+    }
+  },
+  "locality_variant_model": {
+    "note": "Some state supplements contain mutually-exclusive policy variants selected by work-locality x method. Intake must capture per-employee-population work localities and the relevant method choice. Renderer selects exactly the applicable variant(s) per locality present in the client's workforce.",
+    "intake_requirements": {
+      "work_localities": "client.work_localities[] \u2014 list of {state, city} where employees physically work (NOT just operating states). Drives locality-variant selection and local-ordinance supplements.",
+      "note": "A WA client with Seattle + Spokane employees needs psl_seattle_* AND psl_washington_* variants simultaneously."
+    },
+    "variant_selection": {
+      "WA_paid_sick_leave": {
+        "policy_group": "wa_paid_sick_leave",
+        "method_source": "supplements.WA.paid_sick_leave_method",
+        "method_enum": [
+          "accrual",
+          "lump_sum"
+        ],
+        "locality_rule": "For each distinct WA work-city in workforce, select its variant; employees not in a covered city use the statewide (Washington) variant. SeaTac is hospitality/transportation-worker-scoped.",
+        "variants": [
+          {
+            "key": "psl_seattle_accrual",
+            "locality": "Seattle",
+            "method": "accrual",
+            "anchor": "## Paid Sick Leave (Seattle) [Accrual Method]"
+          },
+          {
+            "key": "psl_seattle_lump_sum",
+            "locality": "Seattle",
+            "method": "lump_sum",
+            "anchor": "## Paid Sick Leave (Seattle) [Lump Sum Method]"
+          },
+          {
+            "key": "psl_tacoma_accrual",
+            "locality": "Tacoma",
+            "method": "accrual",
+            "anchor": "## Paid Sick Leave (Tacoma) [Accrual Method]"
+          },
+          {
+            "key": "psl_tacoma_lump_sum",
+            "locality": "Tacoma",
+            "method": "lump_sum",
+            "anchor": "## Paid Sick Leave (Tacoma) [Lump Sum Method]"
+          },
+          {
+            "key": "psl_washington_accrual",
+            "locality": "Washington",
+            "method": "accrual",
+            "anchor": "## Paid Sick Leave [Accrual Method]"
+          },
+          {
+            "key": "psl_washington_lump_sum",
+            "locality": "Washington",
+            "method": "lump_sum",
+            "anchor": "## Paid Sick Leave [Lump Sum Method]"
+          },
+          {
+            "key": "psl_seatac_na",
+            "locality": "SeaTac",
+            "method": null,
+            "anchor": "## Paid Sick and Safe Leave (SeaTac)",
+            "scope": "hospitality/transportation nonsupervisory workers only"
+          }
+        ],
+        "lint": "Exactly one method applies company-wide; within a locality, method picks one variant. SeaTac is additive, not exclusive with the others."
+      }
+    },
+    "wa_employer_tiers": {
+      "source": "client.headcount_by_state.WA",
+      "definition": {
+        "tier_1": "<= 49",
+        "tier_2": "50-249",
+        "tier_3": ">= 250"
+      },
+      "note": "Seattle SSO employer tiers; drives accrual caps, carryover, and safe-leave reasons via WA_TIER_VALUE / tier flags"
+    },
+    "size_variant_states": {
+      "AK": {
+        "policy_group": "ak_paid_sick_leave",
+        "size_source": "client.headcount_by_state.AK",
+        "size_rule": "Alaska PSLL: 15+ AK employees -> 56-hour cap variant; under 15 -> 40-hour cap variant",
+        "method_source": "supplements.AK.paid_sick_leave_method",
+        "method_enum": [
+          "accrual",
+          "lump_sum"
+        ],
+        "variants": [
+          {
+            "key": "psl_large_15plus_accrual",
+            "size": "large_15plus",
+            "method": "accrual",
+            "anchor": "## Paid Sick Leave [Accrual Method]",
+            "cap": "56h"
+          },
+          {
+            "key": "psl_large_15plus_lump_sum",
+            "size": "large_15plus",
+            "method": "lump_sum",
+            "anchor": "## Paid Sick Leave [Lump Sum Method]",
+            "cap": "56h"
+          },
+          {
+            "key": "psl_small_under15_accrual",
+            "size": "small_under15",
+            "method": "accrual",
+            "anchor": "## Paid Sick Leave [Accrual Method]",
+            "cap": "40h"
+          },
+          {
+            "key": "psl_small_under15_lump_sum",
+            "size": "small_under15",
+            "method": "lump_sum",
+            "anchor": "## Paid Sick Leave [Lump Sum Method]",
+            "cap": "40h"
+          }
+        ],
+        "lint": "Exactly one size (from AK headcount) x one method = exactly one variant rendered"
+      }
+    }
+  },
+  "default_class_legend": {
+    "cosmetic": "silent default OK",
+    "substantive": "never silent; intake must affirmatively accept the default (recorded in confirmations ledger)",
+    "required": "no default; [MISSING] blocks approval"
+  },
+  "derived_flags_compute_rules": {
+    "IF_FMLA": "client.headcount.total >= 50",
+    "IF_15_PLUS": "client.headcount.total >= 15",
+    "IF_MULTI_STATE": "len(client.operating_states) >= 2",
+    "IF_HOTLINE": "variable_map.ETHICS_HOTLINE is non-empty",
+    "IF_NOT_FMLA": "not IF_FMLA",
+    "IF_STATE_SUPPLEMENT": "at least one state supplement was generated",
+    "IF_HR_CONTACT_OVERRIDE": "variable_map.HR_CONTACT_OVERRIDE is non-empty",
+    "IF_POLICY_BUSINESS_TRAVEL": "'business_travel_and_reimbursement' in included policies",
+    "IF_WA_50_PLUS": "client.headcount_by_state.WA >= 50",
+    "IF_WA_25_PLUS": "client.headcount_by_state.WA >= 25",
+    "IF_WA_UNDER_25": "client.headcount_by_state.WA < 25",
+    "IF_WA_TIER_1_OR_2": "wa_tier(headcount_by_state.WA) in (1,2)   # T1<=49, T2 50-249, T3>=250",
+    "IF_WA_TIER_3": "wa_tier(headcount_by_state.WA) == 3",
+    "IF_CA_50_PLUS": "client.headcount_by_state.CA >= 50",
+    "IF_CA_UNDER_50": "client.headcount_by_state.CA < 50",
+    "IF_CA_10_PLUS": "client.headcount_by_state.CA >= 10",
+    "AK_size_variant": "headcount_by_state.AK >= 15 -> 56-hour cap variant; else 40-hour cap variant"
+  }
+}

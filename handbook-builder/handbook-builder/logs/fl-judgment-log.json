@@ -1,0 +1,120 @@
+{
+  "state": "Florida",
+  "code": "FL",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "FL_POLICY_REFERENCE",
+      "default_class": "cosmetic",
+      "default": "National Handbook",
+      "source": "[insert name of policy or National Handbook]",
+      "note": "policy cross-reference",
+      "signoff": {
+        "final_name": "FL_POLICY_REFERENCE",
+        "final_class": "cosmetic",
+        "default": "National Handbook",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "FL_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "paid or unpaid",
+      "source": "[insert paid or unpaid]",
+      "signoff": {
+        "final_name": "FL_PAID_UNPAID",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_FL_EXHAUST_AVAILABLE_ANNUAL_VACATION_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "** Employees must exhaust any available annual vacation leave, PTO, personal leave and sic",
+      "source": "[OPTIONAL:** Employees must exhaust any available annual vacation leave, PTO, personal lea",
+      "signoff": {
+        "final_name": "IF_FL_EXHAUST_AVAILABLE_ANNUAL_VACATION_LEAVE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "FL_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "paid or unpaid",
+      "source": "[insert paid or unpaid]",
+      "signoff": {
+        "final_name": "FL_PAID_UNPAID",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_FL_REQUIRE_OUT_LEAVE_REPORT_PERIODICALLY",
+      "proposed_kind": "asked",
+      "gates": "** The Company may require that employees out on leave report periodically to their superv",
+      "source": "[OPTIONAL:** The Company may require that employees out on leave report periodically to th",
+      "signoff": {
+        "final_name": "IF_FL_REQUIRE_OUT_LEAVE_REPORT_PERIODICALLY",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_FL_LESS_FEES_COMPENSATION_RECEIVED_SERVING",
+      "proposed_kind": "asked",
+      "gates": "** less any fees or compensation received for serving as a juror",
+      "source": "[OPTIONAL:** less any fees or compensation received for serving as a juror**]",
+      "signoff": {
+        "final_name": "IF_FL_LESS_FEES_COMPENSATION_RECEIVED_SERVING",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_FL_LESS_COMPENSATION_RECEIVED_SERVING_JUROR",
+      "proposed_kind": "asked",
+      "gates": "(less any compensation received for serving as a juror)",
+      "source": "[OPTIONAL**: (less any compensation received for serving as a juror)**]",
+      "signoff": {
+        "final_name": "IF_FL_LESS_COMPENSATION_RECEIVED_SERVING_JUROR",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_FL_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_FL_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

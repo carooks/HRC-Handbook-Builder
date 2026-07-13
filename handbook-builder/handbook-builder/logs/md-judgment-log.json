@@ -1,0 +1,301 @@
+{
+  "state": "Maryland",
+  "code": "MD",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_MD_REASONABLE_ACCOMMODATION_INCLUDE_BUT_NOT",
+      "proposed_kind": "asked",
+      "gates": "** A reasonable accommodation may include, but is not limited to, the following: More freq",
+      "source": "[OPTIONAL:** A reasonable accommodation may include, but is not limited to, the following:"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_PROCESS_SUBMITTING_REQUEST",
+      "default_class": "cosmetic",
+      "desc": "the process for submitting a request",
+      "source": "[insert the process for submitting a request]"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_UNNAMED",
+      "default_class": "cosmetic",
+      "desc": "**may **or **must**",
+      "source": "[insert **may **or **must**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MD_WHO_EARN_COMMISSION_PART_COMPENSATION",
+      "proposed_kind": "asked",
+      "gates": "** Employees who earn commission as part of their compensation will continue to receive th",
+      "source": "[OPTIONAL:** Employees who earn commission as part of their compensation will continue to "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_CONSECUTIVE_12_MONTH_PERIOD_TIME",
+      "default_class": "substantive",
+      "desc": "any consecutive 12-month period of time such as calendar year, tax year, fiscal ",
+      "source": "[insert any consecutive 12-month period of time such as calendar year, tax year, fiscal ye"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_CONSECUTIVE_12_MONTH_PERIOD_TIME",
+      "default_class": "substantive",
+      "desc": "any consecutive 12-month period of time such as calendar year, tax year, fiscal ",
+      "source": "[insert any consecutive 12-month period of time such as calendar year, tax year, fiscal ye"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_SMALLEST_INCREMENT_TIME_S_PAYROLL",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time the Company's payroll system uses to account for ",
+      "source": "[insert the smallest increment of time the Company's payroll system uses to account for wo"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MD_EMPLOYERS_TIPPED",
+      "proposed_kind": "asked",
+      "gates": "Tipped employees will receive at least the County minimum wage for each hour of paid sick ",
+      "condition": "for employers with tipped employees**",
+      "source": "[Include for employers with tipped employees**: Tipped employees will receive at least the"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_CONSECUTIVE_12_MONTH_PERIOD_TIME",
+      "default_class": "substantive",
+      "desc": "any consecutive 12-month period of time such as calendar year, tax year, fiscal ",
+      "source": "[insert any consecutive 12-month period of time such as calendar year, tax year, fiscal ye"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_SMALLEST_INCREMENT_TIME_S_PAYROLL",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time the Company's payroll system uses to account for ",
+      "source": "[insert the smallest increment of time the Company's payroll system uses to account for wo"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MD_EMPLOYERS_TIPPED",
+      "proposed_kind": "asked",
+      "gates": "** Tipped employees will receive at least the County minimum wage for each hour of paid si",
+      "condition": "for employers with tipped employees",
+      "source": "[Include for employers with tipped employees:** Tipped employees will receive at least the"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MD_HEALTH_HUMAN_SERVICES_INDUSTRY_ONLY",
+      "proposed_kind": "derived",
+      "gates": "Called to work by the Company on an as-needed basis and can accept or reject the shift, ar",
+      "condition": "employers in the health or human services industry only",
+      "source": "[For employers in the health or human services industry only: Called to work by the Compan"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MD_TWO_WEEK_PAY_PERIOD",
+      "proposed_kind": "derived",
+      "gates": "**fewer than 24 hours total**; insert for employers with a one-week pay period: **fewer th",
+      "condition": "employers with a two-week pay period",
+      "source": "[insert for employers with a two-week pay period: **fewer than 24 hours total**; insert fo"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_SMALLEST_INCREMENT_TIME_S_PAYROLL",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time the Company's payroll system uses to account for ",
+      "source": "[insert the smallest increment of time the Company's payroll system uses to account for ab"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_NOTICE_REQUIREMENT_UP_SEVEN_DAYS",
+      "default_class": "substantive",
+      "desc": "notice requirement of up to seven days",
+      "source": "[insert notice requirement of up to seven days]"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_CUSTOMARY_NOTICE_PROCEDURAL_REQUIREMENTS",
+      "default_class": "cosmetic",
+      "desc": "the company's customary notice and procedural requirements",
+      "source": "[insert the company's customary notice and procedural requirements]"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MD_HEALTH_HUMAN_SERVICES_INDUSTRY_ONLY",
+      "proposed_kind": "derived",
+      "gates": "Called to work by the Company on an as-needed basis and can accept or reject the shift, ar",
+      "condition": "employers in the health or human services industry only",
+      "source": "[For employers in the health or human services industry only: Called to work by the Compan"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MD_TWO_WEEK_PAY_PERIOD",
+      "proposed_kind": "derived",
+      "gates": "**fewer than 24 hours total**; insert for employers with a one-week pay period: **fewer th",
+      "condition": "employers with a two-week pay period",
+      "source": "[insert for employers with a two-week pay period: **fewer than 24 hours total**; insert fo"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_SMALLEST_INCREMENT_TIME_S_PAYROLL",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time the Company's payroll system uses to account for ",
+      "source": "[insert the smallest increment of time the Company's payroll system uses to account for ab"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_NOTICE_REQUIREMENT_UP_SEVEN_DAYS",
+      "default_class": "substantive",
+      "desc": "notice requirement of up to seven days",
+      "source": "[insert notice requirement of up to seven days]"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_CUSTOMARY_NOTICE_PROCEDURAL_REQUIREMENTS",
+      "default_class": "cosmetic",
+      "desc": "the company's customary notice and procedural requirements",
+      "source": "[insert the company's customary notice and procedural requirements]"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "variable",
+      "name": "MD_S_PREFERRED_CONSECUTIVE_12_MONTH",
+      "default_class": "substantive",
+      "desc": "the company's preferred consecutive 12-month period of time, e.g., calendar year",
+      "source": "[insert the company's preferred consecutive 12-month period of time, e.g., calendar year, "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MD_WORKFORCE_FED_FMLA_ELIGIBLE",
+      "proposed_kind": "asked",
+      "gates": "**Leave provided under this policy will be in addition to, and not run concurrently with, ",
+      "condition": "workforce is Fed-FMLA eligible",
+      "source": "[Insert if workforce is Fed-FMLA eligible: **Leave provided under this policy will be in a"
+    },
+    {
+      "kind": "variable",
+      "name": "MD_APPROPRIATE_SUBMISSION_PROCEDURE",
+      "default_class": "cosmetic",
+      "desc": "appropriate submission procedure",
+      "source": "[insert appropriate submission procedure]"
+    }
+  ],
+  "unresolved": []
+}

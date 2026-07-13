@@ -1,0 +1,741 @@
+{
+  "state": "New Mexico",
+  "code": "NM",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "NM_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Leave (Bernalillo County)\" through the block before \"Vacation\"",
+      "signoff": {
+        "final_name": "IF_NM_SECTION_ACCRUAL_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Leave (Bernalillo County)\" through the block before \"Vacation\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_SCHOOL_COLLEGE_UNIVERSITY",
+      "default_class": "cosmetic",
+      "desc": "school, college or university",
+      "source": "[insert school, college or university]",
+      "signoff": {
+        "final_name": "NM_SCHOOL_COLLEGE_UNIVERSITY",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_ACCREDITED_SCHOOLS_COLLEGES_UNIVERSITIES_WOR",
+      "default_class": "cosmetic",
+      "desc": "for accredited schools, colleges and universities with work-study programs:** Em",
+      "source": "[insert for accredited schools, colleges and universities with work-study programs:** Empl",
+      "signoff": {
+        "final_name": "NM_ACCREDITED_SCHOOLS_COLLEGES_UNIVERSITIES_WOR",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NM_BELOW_POTENTIALLY_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Individuals employed in a bona fide executive, administrative or professional capacity;",
+      "condition": "all of the below that are potentially applicable",
+      "source": "[Include all of the below that are potentially applicable:** Individuals employed in a bon",
+      "signoff": {
+        "final_name": "IF_NM_BELOW_POTENTIALLY_APPLICABLE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NM_NEW_MEXICO",
+      "proposed_kind": "asked",
+      "gates": "**in New Mexico",
+      "source": "[OPTIONAL: **in New Mexico**]",
+      "signoff": {
+        "final_name": "IF_NM_NEW_MEXICO",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti",
+      "signoff": {
+        "final_name": "NM_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]",
+      "signoff": {
+        "final_name": "NM_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "one hour or the smallest increment the company\u2019s payroll system uses to account ",
+      "source": "[insert one hour or the smallest increment the company\u2019s payroll system uses to account fo",
+      "signoff": {
+        "final_name": "NM_ONE_HOUR_SMALLEST_INCREMENT_S",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "NM_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]",
+      "signoff": {
+        "final_name": "NM_TIMEKEEPING_SYSTEM",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NM_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "**According to the Company\u2019s timekeeping policies, employees should record their use of pa",
+      "source": "[OPTIONAL: **According to the Company\u2019s timekeeping policies, employees should record thei",
+      "signoff": {
+        "final_name": "IF_NM_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "NM_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\"",
+      "signoff": {
+        "final_name": "IF_NM_SECTION_ACCRUAL_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NM_NEW_MEXICO",
+      "proposed_kind": "asked",
+      "gates": "**in New Mexico",
+      "source": "[OPTIONAL: **in New Mexico**]",
+      "signoff": {
+        "final_name": "IF_NM_NEW_MEXICO",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti",
+      "signoff": {
+        "final_name": "NM_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]",
+      "signoff": {
+        "final_name": "NM_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "one hour or the smallest increment the company\u2019s payroll system uses to account ",
+      "source": "[insert one hour or the smallest increment the company\u2019s payroll system uses to account fo",
+      "signoff": {
+        "final_name": "NM_ONE_HOUR_SMALLEST_INCREMENT_S",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "NM_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]",
+      "signoff": {
+        "final_name": "NM_TIMEKEEPING_SYSTEM",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NM_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "**According to the Company\u2019s timekeeping policies, employees should record their use of si",
+      "source": "[OPTIONAL: **According to the Company\u2019s timekeeping policies, employees should record thei",
+      "signoff": {
+        "final_name": "IF_NM_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "NM_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Leave (Bernalillo County)\"",
+      "signoff": {
+        "final_name": "IF_NM_SECTION_LUMP_SUM_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Leave (Bernalillo County)\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_64_GREATER_AMOUNT_BASED_TOTAL",
+      "default_class": "substantive",
+      "desc": "64 or greater amount, based on total hours an employee would accrue",
+      "source": "[insert 64 or greater amount, based on total hours an employee would accrue]",
+      "signoff": {
+        "final_name": "NM_64_GREATER_AMOUNT_BASED_TOTAL",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]",
+      "signoff": {
+        "final_name": "NM_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "one hour or the smallest increment the company's payroll system uses to account ",
+      "source": "[insert one hour or the smallest increment the company's payroll system uses to account fo",
+      "signoff": {
+        "final_name": "NM_ONE_HOUR_SMALLEST_INCREMENT_S",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "NM_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]",
+      "signoff": {
+        "final_name": "NM_TIMEKEEPING_SYSTEM",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NM_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei",
+      "signoff": {
+        "final_name": "IF_NM_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department ]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "NM_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Leave (Bernalillo County)\" through the block before \"Pay Practices\"",
+      "signoff": {
+        "final_name": "IF_NM_SECTION_LUMP_SUM_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Leave (Bernalillo County)\" through the block before \"Pay Practices\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_SCHOOL_COLLEGE_UNIVERSITY",
+      "default_class": "cosmetic",
+      "desc": "school, college or university",
+      "source": "[insert school, college or university]",
+      "signoff": {
+        "final_name": "NM_SCHOOL_COLLEGE_UNIVERSITY",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_ACCREDITED_SCHOOLS_COLLEGES_UNIVERSITIES_WOR",
+      "default_class": "cosmetic",
+      "desc": "for accredited schools, colleges and universities with work-study programs**: Em",
+      "source": "[ Insert for accredited schools, colleges and universities with work-study programs**: Emp",
+      "signoff": {
+        "final_name": "NM_ACCREDITED_SCHOOLS_COLLEGES_UNIVERSITIES_WOR",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NM_BELOW_POTENTIALLY_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Individuals employed in a bona fide executive, administrative or professional capacity;",
+      "condition": "all of the below that are potentially applicable",
+      "source": "[Include all of the below that are potentially applicable:** Individuals employed in a bon",
+      "signoff": {
+        "final_name": "IF_NM_BELOW_POTENTIALLY_APPLICABLE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti",
+      "signoff": {
+        "final_name": "NM_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NM_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees",
+      "signoff": {
+        "final_name": "IF_NM_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]",
+      "signoff": {
+        "final_name": "NM_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "one hour or the smallest increment the company's payroll system uses to account ",
+      "source": "[insert one hour or the smallest increment the company's payroll system uses to account fo",
+      "signoff": {
+        "final_name": "NM_ONE_HOUR_SMALLEST_INCREMENT_S",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "NM_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]",
+      "signoff": {
+        "final_name": "NM_TIMEKEEPING_SYSTEM",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NM_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of p",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei",
+      "signoff": {
+        "final_name": "IF_NM_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NM_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NM_LANGUAGE_COMMERCIAL_DRIVERS_EMPLOYED",
+      "proposed_kind": "asked",
+      "gates": "** New Mexico law prohibits commercial drivers from using a handheld mobile communication ",
+      "condition": "language if commercial drivers are employed",
+      "source": "[OPTIONAL language if commercial drivers are employed:** New Mexico law prohibits commerci",
+      "signoff": {
+        "final_name": "IF_NM_LANGUAGE_COMMERCIAL_DRIVERS_EMPLOYED",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    }
+  ],
+  "unresolved": []
+}

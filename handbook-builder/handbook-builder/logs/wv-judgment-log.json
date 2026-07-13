@@ -1,0 +1,49 @@
+{
+  "state": "West Virginia",
+  "code": "WV",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_WV_SEEKING_LEAVE_UNDER_POLICY_REQUIRED",
+      "proposed_kind": "asked",
+      "gates": "** Employees seeking leave under this policy will be required to verify their eligibility.",
+      "source": "[OPTIONAL:** Employees seeking leave under this policy will be required to verify their el",
+      "signoff": {
+        "final_name": "IF_WV_SEEKING_LEAVE_UNDER_POLICY_REQUIRED",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WV_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_WV_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WV_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_WV_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

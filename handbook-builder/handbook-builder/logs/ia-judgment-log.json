@@ -1,0 +1,21 @@
+{
+  "state": "Iowa",
+  "code": "IA",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "IA_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "paid or unpaid",
+      "source": "[insert paid or unpaid]",
+      "signoff": {
+        "final_name": "IA_PAID_UNPAID",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

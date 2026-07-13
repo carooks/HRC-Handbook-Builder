@@ -1,0 +1,276 @@
+{
+  "state": "Vermont",
+  "code": "VT",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "VT_NAMES_ADDRESSES_TELEPHONE_NUMBERS_SPECIFIC",
+      "default_class": "substantive",
+      "desc": "the names, addresses and telephone numbers of the specific person(s) to whom com",
+      "source": "[insert the names, addresses and telephone numbers of the specific person(s) to whom compl",
+      "signoff": {
+        "final_name": "VT_NAMES_ADDRESSES_TELEPHONE_NUMBERS_SPECIFIC",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_VT_MORE_FIVE",
+      "proposed_kind": "derived",
+      "gates": "** In addition to the complaint procedures set forth in the National Handbook, any employe",
+      "condition": "employers with more than five employees",
+      "source": "[Insert for employers with more than five employees:** In addition to the complaint proced",
+      "signoff": {
+        "final_name": "IF_VT_MORE_FIVE",
+        "final_class": "substantive",
+        "default": "SIZE-GATED (by size)",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "VT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_NUMBER_DAYS_WEEKS_NOT_LONGER",
+      "default_class": "substantive",
+      "desc": "number of days or weeks not longer than six weeks",
+      "source": "[insert number of days or weeks not longer than six weeks]",
+      "signoff": {
+        "final_name": "VT_NUMBER_DAYS_WEEKS_NOT_LONGER",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "VT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_NUMBER_DAYS_WEEKS_NOT_LONGER",
+      "default_class": "substantive",
+      "desc": "number of days or weeks not longer than six weeks",
+      "source": "[insert number of days or weeks not longer than six weeks]",
+      "signoff": {
+        "final_name": "VT_NUMBER_DAYS_WEEKS_NOT_LONGER",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+      "default_class": "cosmetic",
+      "desc": "name/contact information for appropriate company representative or department",
+      "source": "[insert name/contact information for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "VT_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_NUMBER_DAYS_WEEKS_NOT_LONGER",
+      "default_class": "substantive",
+      "desc": "number of days or weeks not longer than six weeks",
+      "source": "[insert number of days or weeks not longer than six weeks]",
+      "signoff": {
+        "final_name": "VT_NUMBER_DAYS_WEEKS_NOT_LONGER",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_INCREMENT_TIME_NOT_MORE_TWO",
+      "default_class": "substantive",
+      "desc": "increment of time not more than two hours",
+      "source": "[insert increment of time not more than two hours]",
+      "signoff": {
+        "final_name": "VT_INCREMENT_TIME_NOT_MORE_TWO",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_VT_LANGUAGE_EMPLOYERS_PROVIDE_GOODS_SERVICES",
+      "proposed_kind": "asked",
+      "gates": "** The Company may also deny an employee's request for leave under this policy if the empl",
+      "condition": "language for employers that provide goods or services to the",
+      "source": "[Optional language for employers that provide goods or services to the general public:** T",
+      "signoff": {
+        "final_name": "IF_VT_LANGUAGE_EMPLOYERS_PROVIDE_GOODS_SERVICES",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_PREFERRED_METHOD_CALCULATING_ANNUAL_PERIOD",
+      "default_class": "substantive",
+      "desc": "preferred method for calculating the annual period (e.g., anniversary year or an",
+      "source": "[insert preferred method for calculating the annual period (e.g., anniversary year or an e",
+      "signoff": {
+        "final_name": "VT_PREFERRED_METHOD_CALCULATING_ANNUAL_PERIOD",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_VT_ELIGIBLE_BEGIN_USING_ACCRUED_PAID",
+      "proposed_kind": "asked",
+      "gates": "** Eligible employees may begin using accrued paid sick and safe time after one year of em",
+      "source": "[OPTIONAL:** Eligible employees may begin using accrued paid sick and safe time after one ",
+      "signoff": {
+        "final_name": "IF_VT_ELIGIBLE_BEGIN_USING_ACCRUED_PAID",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_PREFERRED_METHOD_CALCULATING_ANNUAL_PERIOD",
+      "default_class": "substantive",
+      "desc": "preferred method for calculating the annual period (e.g., anniversary year or an",
+      "source": "[insert preferred method for calculating the annual period (e.g., anniversary year or an e",
+      "signoff": {
+        "final_name": "VT_PREFERRED_METHOD_CALCULATING_ANNUAL_PERIOD",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_SMALLEST_TIME_INCREMENTS_S_PAYROLL",
+      "default_class": "substantive",
+      "desc": "the smallest time increments the company's payroll system uses to account for ot",
+      "source": "[insert the smallest time increments the company's payroll system uses to account for othe",
+      "signoff": {
+        "final_name": "VT_SMALLEST_TIME_INCREMENTS_S_PAYROLL",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_METHOD_CONTACT_E_G_CALL",
+      "default_class": "substantive",
+      "desc": "method of contact, e.g., call-in procedure, calling a designated phone number",
+      "source": "[insert method of contact, e.g., call-in procedure, calling a designated phone number]",
+      "signoff": {
+        "final_name": "VT_METHOD_CONTACT_E_G_CALL",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_PREFERRED_METHOD_CALCULATING_ANNUAL_PERIOD",
+      "default_class": "substantive",
+      "desc": "preferred method for calculating the annual period (e.g., anniversary year or an",
+      "source": "[insert preferred method for calculating the annual period (e.g., anniversary year or an e",
+      "signoff": {
+        "final_name": "VT_PREFERRED_METHOD_CALCULATING_ANNUAL_PERIOD",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "VT_PREFERRED_METHOD_CALCULATING_ANNUAL_PERIOD",
+      "default_class": "substantive",
+      "desc": "preferred method for calculating the annual period (e.g., anniversary year or an",
+      "source": "[insert preferred method for calculating the annual period (e.g., anniversary year or an e",
+      "signoff": {
+        "final_name": "VT_PREFERRED_METHOD_CALCULATING_ANNUAL_PERIOD",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_VT_CHOOSING_REQUIRE_ONE_YEAR_WAITING",
+      "proposed_kind": "asked",
+      "gates": "** For rehired employees, their previous period of service will count towards the employee",
+      "condition": "choosing to require a one-year waiting period before employe",
+      "source": "[Insert if choosing to require a one-year waiting period before employees may begin using ",
+      "signoff": {
+        "final_name": "IF_VT_CHOOSING_REQUIRE_ONE_YEAR_WAITING",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_VT_COMMERCIAL_DRIVER_S_LICENSE_ALSO",
+      "proposed_kind": "asked",
+      "gates": "** Employees with a commercial driver's license are also prohibited by Vermont law from cr",
+      "source": "[OPTIONAL:** Employees with a commercial driver's license are also prohibited by Vermont l",
+      "signoff": {
+        "final_name": "IF_VT_COMMERCIAL_DRIVER_S_LICENSE_ALSO",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

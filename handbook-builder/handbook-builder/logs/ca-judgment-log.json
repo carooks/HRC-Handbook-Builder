@@ -1,0 +1,3294 @@
+{
+  "state": "California",
+  "code": "CA",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_LEAST_ONE_SPECIFIC_REPORTING_MECHANISM",
+      "default_class": "cosmetic",
+      "desc": "at least one company-specific employee reporting mechanism, such as (1) the titl",
+      "source": "[insert at least one company-specific employee reporting mechanism, such as (1) the title "
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPROPRIATE_TITLE_DEPARTMENT_WHOM_COMPLAINTS",
+      "default_class": "cosmetic",
+      "desc": "appropriate company title or department to whom complaints should be directed",
+      "source": "[or insert appropriate company title or department to whom complaints should be directed]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPROPRIATE_REPORTING_MECHANISMS",
+      "default_class": "cosmetic",
+      "desc": "appropriate reporting mechanisms",
+      "source": "[insert appropriate reporting mechanisms]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_LEAST_ONE_SPECIFIC_REPORTING_MECHANISM",
+      "default_class": "cosmetic",
+      "desc": "at least one company-specific employee reporting mechanism, such as (1) the titl",
+      "source": "[insert at least one company-specific employee reporting mechanism, such as (1) the title "
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPROPRIATE_TITLE_DEPARTMENT_WHOM_COMPLAINTS",
+      "default_class": "cosmetic",
+      "desc": "appropriate company title or department to whom complaints should be directed",
+      "source": "[or insert appropriate company title or department to whom complaints should be directed]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPROPRIATE_REPORTING_MECHANISMS",
+      "default_class": "cosmetic",
+      "desc": "appropriate reporting mechanisms",
+      "source": "[insert appropriate reporting mechanisms]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_DETERMINING_12_MONTH_PERIOD",
+      "default_class": "substantive",
+      "desc": "method for determining 12-month period (i.e., the calendar year; a fixed 12-mont",
+      "source": "[insert method for determining 12-month period (i.e., the calendar year; a fixed 12-month "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_ROLLING_BACKWARD_METHOD",
+      "proposed_kind": "asked",
+      "gates": "**The 12-month period is measured backward from the day an employee uses any CFRA leave.**",
+      "condition": "using the rolling backward method",
+      "source": "[Insert if using the rolling backward method: **The 12-month period is measured backward f"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_ROLLING_FORWARD_METHOD",
+      "proposed_kind": "asked",
+      "gates": "The 12-month period is measured from the date an employee first uses any CFRA leave.**",
+      "condition": "using the rolling forward method**",
+      "source": "[Insert if using the rolling forward method**: The 12-month period is measured from the da"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_CALENDAR_YEAR_METHOD",
+      "proposed_kind": "asked",
+      "gates": "The 12-month period begins each January and ends each December.**",
+      "condition": "using the calendar year method**",
+      "source": "[Insert if using the calendar year method**: The 12-month period begins each January and e"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_FIXED_12_MONTH_PERIOD_I",
+      "default_class": "substantive",
+      "desc": "fixed 12-month period (i.e., fiscal year start date, an employee's anniversary d",
+      "source": "[insert fixed 12-month period (i.e., fiscal year start date, an employee's anniversary dat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_FIXED_YEAR_METHOD",
+      "proposed_kind": "asked",
+      "gates": "The 12-month period begins each **{{CA_FIXED_12_MONTH_PERIOD_I}}**.**",
+      "condition": "using the fixed year method**",
+      "source": "[Insert if using the fixed year method**: The 12-month period begins each **{{CA_FIXED_12_"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_CA_12_MONTH_PERIOD_MEASURED_BACKWARD",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_CA_USING_ROLLING_BACKWARD_METHOD}} **The 12-month period is measured backward f",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_CA_USING_ROLLING_BACKWAR"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_SHORTEST_INCREMENT_TIME_USED_ACCOUNT",
+      "default_class": "substantive",
+      "desc": "the shortest increment of time used to account for leaves, provided it is not gr",
+      "source": "[insert the shortest increment of time used to account for leaves, provided it is not grea"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ADDITIONAL_REQUESTS_BONDING_LEAVE_INCREMENTS",
+      "proposed_kind": "asked",
+      "gates": "Additional requests for bonding leave in increments of less than two weeks may be directed",
+      "source": "[Optional**: Additional requests for bonding leave in increments of less than two weeks ma"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details of appropriate company representative or department",
+      "source": "[insert name/contact details of appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NOTICE_REQUIREMENTS_PROCEDURES",
+      "default_class": "cosmetic",
+      "desc": "notice requirements/procedures",
+      "source": "[insert notice requirements/procedures]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPLICABLE_PAID_LEAVES_E_G",
+      "default_class": "substantive",
+      "desc": "applicable paid leaves (e.g., vacation, paid time off (PTO), paid sick leave",
+      "source": "[insert applicable paid leaves (e.g., vacation, paid time off (PTO), paid sick leave]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_1_CHOOSE_USE_ACCRUED_CA_APPLICABLE",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may choose to use accrued **{{CA_APPLICABLE_PAID_LEAVES_E_G}}** to the extent ",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - **Employees may choose to use accrued **{{CA_APPLICABLE_PAID_LEAVES_E_G}}** to"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPLICABLE_ACCRUED_VACATION_PAID_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable**: accrued vacation **OR** paid time off (PTO)**",
+      "source": "[insert as applicable**: accrued vacation **OR** paid time off (PTO)**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_2_REQUIRE_USE_CA_APPLICABLE_ACCRUED",
+      "proposed_kind": "choose_one",
+      "gates": "** The Company may require employees to use **{{CA_APPLICABLE_ACCRUED_VACATION_PAID_TIME}}",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 -** The Company may require employees to use **{{CA_APPLICABLE_ACCRUED_VACATION_"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_CA_CHOOSE_USE_ACCRUED_EXTENT_PERMITTED",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_CA_OPTION_1_CHOOSE_USE_ACCRUED_CA_APPLICABLE}} **Employees may choose to use ac",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_CA_OPTION_1_CHOOSE_USE_A"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_BEFORE_RETURNING_WORK_RETURNING_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "** Before returning to work, an employee returning from leave for their own serious health",
+      "source": "[OPTIONAL:** Before returning to work, an employee returning from leave for their own seri"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_EMPLOYERS_SUBJECT_FEDERAL_FAMILY_MEDICAL",
+      "proposed_kind": "asked",
+      "gates": "** If an employee is also eligible for leave under the federal Family and Medical Leave Ac",
+      "condition": "FOR EMPLOYERS SUBJECT TO THE FEDERAL FAMILY AND MEDICAL LEAV",
+      "source": "[OPTIONAL FOR EMPLOYERS SUBJECT TO THE FEDERAL FAMILY AND MEDICAL LEAVE ACT (Fed-FMLA):** "
+    },
+    {
+      "kind": "variable",
+      "name": "CA_SHORTEST_INCREMENT_TIME_USED_ACCOUNT",
+      "default_class": "substantive",
+      "desc": "the shortest increment of time used to account for leaves, provided it is not gr",
+      "source": "[insert the shortest increment of time used to account for leaves, provided it is not grea"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_REQUESTS_DOCUMENTATION_FAMILY_MEMBER_S",
+      "proposed_kind": "asked",
+      "gates": "** The Company requests documentation of the family member's death. Employees must provide",
+      "source": "[OPTIONAL:** The Company requests documentation of the family member's death. Employees mu"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_1_USE_AVAILABLE_ACCRUED_SICK_VACATION",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees may use available accrued sick, vacation or paid time off (PTO) concurrently ",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1:** Employees may use available accrued sick, vacation or paid time off (PTO) con"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_2_USE_AVAILABLE_ACCRUED_SICK_VACATION",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees must use all available accrued sick, vacation or paid time off (PTO) concurre",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2:** Employees must use all available accrued sick, vacation or paid time off (PTO"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_1_USE_AVAILABLE_ACCRUED_SICK_VACATION",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees may use all available accrued sick, vacation or paid time off (PTO) concurren",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1:** Employees may use all available accrued sick, vacation or paid time off (PTO)"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_2_USE_AVAILABLE_ACCRUED_SICK_VACATION",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees must use all available accrued sick, vacation or paid time off (PTO) concurre",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2:** Employees must use all available accrued sick, vacation or paid time off (PTO"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_50_MORE",
+      "proposed_kind": "derived",
+      "gates": "** or engages in fire, law enforcement or emergency rescue training**",
+      "condition": "employers with 50 OR MORE EMPLOYEES",
+      "source": "[INSERT FOR EMPLOYERS WITH 50 OR MORE EMPLOYEES:** or engages in fire, law enforcement or "
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_EMPLOY_HEALTH_CARE_PROVIDERS",
+      "proposed_kind": "derived",
+      "gates": "** Employees who are health care providers must promptly notify the Company if they become",
+      "condition": "employers with THAT EMPLOY HEALTH CARE PROVIDERS",
+      "source": "[INSERT FOR EMPLOYERS THAT EMPLOY HEALTH CARE PROVIDERS:** Employees who are health care p"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_EMPLOY_EMERGENCY_MEDICAL_SERVICES_PROVIDERS",
+      "proposed_kind": "derived",
+      "gates": "** For employees who are providers of emergency medical services, the Company reserves the",
+      "condition": "employers with THAT EMPLOY EMERGENCY MEDICAL SERVICES PROVIDERS",
+      "source": "[INSERT FOR EMPLOYERS THAT EMPLOY EMERGENCY MEDICAL SERVICES PROVIDERS:** For employees wh"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_50_MORE",
+      "proposed_kind": "derived",
+      "gates": "** Employees will also be allowed up to 14 calendar days of leave per year to engage in fi",
+      "condition": "employers with 50 OR MORE EMPLOYEES",
+      "source": "[INSERT FOR EMPLOYERS WITH 50 OR MORE EMPLOYEES:** Employees will also be allowed up to 14"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LANGUAGE_LEAVE_UNPAID",
+      "proposed_kind": "asked",
+      "gates": "** Employees may retain any mileage allowance or other fees paid for the jury or witness d",
+      "condition": "LANGUAGE IF LEAVE IS UNPAID",
+      "source": "[OPTIONAL LANGUAGE IF LEAVE IS UNPAID:** Employees may retain any mileage allowance or oth"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LANGUAGE_LEAVE_PAID",
+      "proposed_kind": "asked",
+      "gates": "** The Company requires that employees sign over any mileage or fees paid for jury or witn",
+      "condition": "LANGUAGE IF LEAVE IS PAID",
+      "source": "[OPTIONAL LANGUAGE IF LEAVE IS PAID:** The Company requires that employees sign over any m"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ADDITIONALLY_S_FAMILY_MEMBER_VICTIM",
+      "proposed_kind": "asked",
+      "gates": "** Additionally, if an employee's family member is a victim who is not deceased as a resul",
+      "source": "[OPTIONAL:** Additionally, if an employee's family member is a victim who is not deceased "
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (San Francisco)\" through the block before \"Paid Sick Leave (Accrual Method)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_SAN_FRANCISCO",
+      "proposed_kind": "asked",
+      "gates": "** in San Francisco",
+      "source": "[OPTIONAL:** in San Francisco**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_ONE_HOUR",
+      "default_class": "substantive",
+      "desc": "a number up to one hour",
+      "source": "[insert a number up to one hour]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ELIGIBLE_UNDER_POLICY_DO_NOT",
+      "proposed_kind": "asked",
+      "gates": "**Eligible employees under this policy do not include individuals who are eligible under a",
+      "source": "[OPTIONAL: **Eligible employees under this policy do not include individuals who are eligi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_NEWLY_HIRED_CANNOT_USE_SICK",
+      "proposed_kind": "asked",
+      "gates": "** Newly hired employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calen",
+      "source": "[OPTIONAL:** Newly hired employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "**According to the Company's timekeeping policies, employees should record their use of si",
+      "source": "[OPTIONAL: **According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_WORKS_LEAST_40_HOURS_PER",
+      "default_class": "substantive",
+      "desc": "** works at least 40 hours per week **OR insert if the Company's definition of \"",
+      "source": "[insert:** works at least 40 hours per week **OR insert if the Company's definition of \"fu"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_40_HOURS_INSERT_MORE_GENEROUS",
+      "default_class": "substantive",
+      "desc": "** 40 hours **OR insert the more generous Company definition of \"full-time\"",
+      "source": "[insert:** 40 hours **OR insert the more generous Company definition of \"full-time\"]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_WORKS_LESS_40_HOURS_PER",
+      "default_class": "substantive",
+      "desc": "** works less than 40 hours per week **OR insert if the Company's definition of ",
+      "source": "[insert:** works less than 40 hours per week **OR insert if the Company's definition of \"p"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_WHO_WORKS_LEAST_40_HOURS",
+      "default_class": "substantive",
+      "desc": "** who works at least 40 hours per week **OR insert if the Company's definition ",
+      "source": "[insert:** who works at least 40 hours per week **OR insert if the Company's definition of"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_40_HOURS_INSERT_MORE_GENEROUS",
+      "default_class": "substantive",
+      "desc": "** 40 hours **OR insert the more generous Company definition of \"full-time\"",
+      "source": "[insert:** 40 hours **OR insert the more generous Company definition of \"full-time\"]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_WORKS_LESS_40_HOURS_PER",
+      "default_class": "substantive",
+      "desc": "** works less than 40 hours per week **OR insert if the Company's definition of ",
+      "source": "[insert:** works less than 40 hours per week **OR insert if the Company's definition of \"p"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_WORKERS_WHO_HAVE_NOT_REACHED",
+      "proposed_kind": "asked",
+      "gates": "** Workers who have not reached the maximum accrued paid time off will be allowed, but not",
+      "source": "[Optional:** Workers who have not reached the maximum accrued paid time off will be allowe"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ELIGIBLE_UNDER_POLICY_DO_NOT",
+      "proposed_kind": "asked",
+      "gates": "**Eligible employees under this policy do not include individuals who are eligible under a",
+      "source": "[OPTIONAL: **Eligible employees under this policy do not include individuals who are eligi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_NEWLY_HIRED_CANNOT_USE_SICK",
+      "proposed_kind": "asked",
+      "gates": "**Newly hired employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calend",
+      "source": "[OPTIONAL: **Newly hired employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "**According to the Company's timekeeping policies, employees should record their use of si",
+      "source": "[OPTIONAL: **According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Los Angeles)\" through the block before \"Paid Sick Leave (San Diego)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LOS_ANGELES",
+      "proposed_kind": "asked",
+      "gates": "** in Los Angeles",
+      "source": "[OPTIONAL:** in Los Angeles**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (San Diego)\" through the block before \"Supplemental Compensation for New Child Bonding (S\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_SAN_DIEGO",
+      "proposed_kind": "asked",
+      "gates": "** in San Diego",
+      "source": "[OPTIONAL:** in San Diego**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURE_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedure for providing notice (e.g., calling an absence line or send",
+      "source": "[insert reasonable procedure for providing notice (e.g., calling an absence line or sendin"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPROPRIATE_CONTACT_METHOD_INFORMATION",
+      "default_class": "cosmetic",
+      "desc": "appropriate contact method and information",
+      "source": "[**insert appropriate contact method and information]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_OPTION_SUBMIT_COPY_NOTICE_PAYMENT",
+      "default_class": "substantive",
+      "desc": "Option A:** submit a copy of the Notice of Payment **OR Option B:** notify the C",
+      "source": "[insert Option A:** submit a copy of the Notice of Payment **OR Option B:** notify the Com"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** accrued vacation/PTO use**",
+      "condition": "if applicable",
+      "source": "[include if applicable:** accrued vacation/PTO use**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** , which includes up to two weeks of accrued vacation/PTO,**",
+      "condition": "if applicable",
+      "source": "[include if applicable:** , which includes up to two weeks of accrued vacation/PTO,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INTEGRATION_VACATION_DURING_PERIOD_WHEN",
+      "proposed_kind": "asked",
+      "gates": "Integration With Vacation** During the period when eligible employees are receiving Califo",
+      "source": "[OPTIONAL: Integration With Vacation** During the period when eligible employees are recei"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Oakland)\" through the block before \"Day of Rest\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OAKLAND",
+      "proposed_kind": "asked",
+      "gates": "** in Oakland",
+      "source": "[OPTIONAL:** in Oakland**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_ONE_HOUR",
+      "default_class": "substantive",
+      "desc": "a number up to one hour",
+      "source": "[insert a number up to one hour]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURE_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedure for providing notice (e.g., calling an absence line or send",
+      "source": "[insert reasonable procedure for providing notice (e.g., calling an absence line or sendin"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Berkeley)\" through the block before \"Family and Medical Leave (California Family Rights\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details of appropriate company representative or department",
+      "source": "[insert name/contact details of appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_DETERMINING_12_MONTH_PERIOD",
+      "default_class": "substantive",
+      "desc": "method for determining 12-month period (i.e., the calendar year; a fixed 12-mont",
+      "source": "[insert method for determining 12-month period (i.e., the calendar year; a fixed 12-month "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_ROLLING_BACKWARD_METHOD",
+      "proposed_kind": "asked",
+      "gates": "** The 12-month period is measured backward from the day an employee uses any CFRA leave.*",
+      "condition": "using the rolling backward method",
+      "source": "[Insert if using the rolling backward method:** The 12-month period is measured backward f"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_ROLLING_FORWARD_METHOD",
+      "proposed_kind": "asked",
+      "gates": "** The 12-month period is measured from the date an employee first uses any CFRA leave.**",
+      "condition": "using the rolling forward method",
+      "source": "[Insert if using the rolling forward method:** The 12-month period is measured from the da"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_FIXED_12_MONTH_PERIOD_I",
+      "default_class": "substantive",
+      "desc": "fixed 12-month period (i.e., fiscal year start date, an employee\u2019s anniversary d",
+      "source": "[insert fixed 12-month period (i.e., fiscal year start date, an employee\u2019s anniversary dat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_CALENDAR_YEAR_METHOD",
+      "proposed_kind": "asked",
+      "gates": "** The 12-month period begins each **{{CA_FIXED_12_MONTH_PERIOD_I}}",
+      "condition": "using the calendar year method",
+      "source": "[Insert if using the calendar year method:** The 12-month period begins each **{{CA_FIXED_"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_SHORTEST_INCREMENT_TIME_USED_ACCOUNT",
+      "default_class": "substantive",
+      "desc": "the shortest increment of time used to account for leaves, provided it is not gr",
+      "source": "[insert the shortest increment of time used to account for leaves, provided it is not grea"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ADDITIONAL_REQUESTS_BONDING_LEAVE_INCREMENTS",
+      "proposed_kind": "asked",
+      "gates": "Additional requests for bonding leave in increments of less than two weeks may be directed",
+      "source": "[Optional**: Additional requests for bonding leave in increments of less than two weeks ma"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NOTICE_REQUIREMENTS_PROCEDURES",
+      "default_class": "cosmetic",
+      "desc": "notice requirements/procedures",
+      "source": "[insert notice requirements/procedures]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPLICABLE_PAID_LEAVES_E_G",
+      "default_class": "substantive",
+      "desc": "applicable paid leaves (e.g., vacation, paid time off (PTO), paid sick leave)",
+      "source": "[insert applicable paid leaves (e.g., vacation, paid time off (PTO), paid sick leave)]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_1_CHOOSE_USE_ACCRUED_CA_APPLICABLE",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may choose to use accrued **{{CA_APPLICABLE_PAID_LEAVES_E_G}}**, to the extent",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1  -  **Employees may choose to use accrued **{{CA_APPLICABLE_PAID_LEAVES_E_G}}**,"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPLICABLE_VACATION_PAID_TIME_OFF",
+      "default_class": "substantive",
+      "desc": "as applicable:** vacation **OR** paid time off (PTO)**",
+      "source": "[insert as applicable:** vacation **OR** paid time off (PTO)**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_2_REQUIRE_USE_ACCRUED_CA_APPLICABLE",
+      "proposed_kind": "choose_one",
+      "gates": "** The Company may require employees to use accrued **{{CA_APPLICABLE_VACATION_PAID_TIME_O",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2  -** The Company may require employees to use accrued **{{CA_APPLICABLE_VACATION"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_CA_CHOOSE_USE_ACCRUED_EXTENT_PERMITTED",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_CA_OPTION_1_CHOOSE_USE_ACCRUED_CA_APPLICABLE}} **Employees may choose to use ac",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_CA_OPTION_1_CHOOSE_USE_A"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_BEFORE_RETURNING_WORK_RETURNING_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "** Before returning to work, an employee returning from leave for their own serious health",
+      "source": "[OPTIONAL:** Before returning to work, an employee returning from leave for their own seri"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_FIXED_12_MONTH_LEAVE_PERIOD",
+      "default_class": "substantive",
+      "desc": "a fixed 12-month leave period, such as the calendar year or a year starting on a",
+      "source": "[insert a fixed 12-month leave period, such as the calendar year or a year starting on an "
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_MINIMUM_INCREMENT",
+      "default_class": "cosmetic",
+      "desc": "a reasonable minimum increment",
+      "source": "[insert a reasonable minimum increment]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_1_SAME_MANNER_REGULAR_RATE_PAY",
+      "proposed_kind": "choose_one",
+      "gates": "** in the same manner as the regular rate of pay for the workweek in which the employee us",
+      "condition": "",
+      "option_id": "1",
+      "source": "[OPTION #1:** in the same manner as the regular rate of pay for the workweek in which the "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_2_DIVIDING_S_TOTAL_WAGES_NOT",
+      "proposed_kind": "choose_one",
+      "gates": "** by dividing the employee's total wages, not including overtime premium pay, by the empl",
+      "condition": "",
+      "option_id": "2",
+      "source": "[OPTION #2:** by dividing the employee's total wages, not including overtime premium pay, "
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_CA_SAME_MANNER_REGULAR_RATE_PAY",
+      "proposed_kind": "choose_one_group",
+      "gates": "{{#IF_CA_OPTION_1_SAME_MANNER_REGULAR_RATE_PAY}} ** in the same manner as the regular rate",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[insert one of the following statements, as applicable: {{#IF_CA_OPTION_1_SAME_MANNER_REGU"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_ONE_MORE_FOLLOWING_APPLICABLE_VACATION",
+      "default_class": "cosmetic",
+      "desc": "one or more of the following, as applicable: **vacation, PTO**",
+      "source": "[insert one or more of the following, as applicable: **vacation, PTO**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_ONE_MORE_FOLLOWING_APPLICABLE_VACATION",
+      "default_class": "substantive",
+      "desc": "one or more of the following, as applicable: **vacation, PTO, paid sick leave**",
+      "source": "[insert one or more of the following, as applicable: **vacation, PTO, paid sick leave**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_PROVIDE_DIFFERENTIAL_COMPENSATION_NATIONAL_H",
+      "proposed_kind": "derived",
+      "gates": "**If an employee is eligible for Supplemental Compensation under this policy and Different",
+      "condition": "employers with that provide Differential Compensation in their Na",
+      "source": "[Insert for employers that provide Differential Compensation in their National Handbook US"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_1_REPRODUCTIVE_LOSS_LEAVE_UNPAID_SUBSTITUTE",
+      "proposed_kind": "choose_one",
+      "gates": "**Reproductive loss leave is unpaid. An employee may substitute for reproductive loss leav",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - **Reproductive loss leave is unpaid. An employee may substitute for reproducti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_POLICY_PROVIDING_PAID_LEAVE",
+      "default_class": "substantive",
+      "desc": "name of policy providing for paid leave",
+      "source": "[insert name of policy providing for paid leave]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_2_REPRODUCTIVE_LOSS_LEAVE_RUNS_CONCURRENTLY",
+      "proposed_kind": "choose_one",
+      "gates": "** Reproductive loss leave runs concurrently with the **{{CA_NAME_POLICY_PROVIDING_PAID_LE",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 -** Reproductive loss leave runs concurrently with the **{{CA_NAME_POLICY_PROVID"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_CA_REPRODUCTIVE_LOSS_LEAVE_UNPAID_SUBSTITUTE",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_CA_OPTION_1_REPRODUCTIVE_LOSS_LEAVE_UNPAID_SUBSTITUTE}} **Reproductive loss lea",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_CA_OPTION_1_REPRODUCTIVE"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Santa Monica)\" through the block before \"Paid Sick Leave (Santa Monica)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_SANTA_MONICA",
+      "proposed_kind": "asked",
+      "gates": "** in Santa Monica",
+      "source": "[OPTIONAL:** in Santa Monica**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Santa Monica)\" through the block before \"Paid Sick Leave (Santa Monica)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calenda"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Santa Monica)\" through the block before \"Paid Sick Leave (Emeryville)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calenda"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Emeryville)\" through the block before \"Paid Sick Leave (Emeryville)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calenda"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "**Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL: **Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Emeryville)\" through the block before \"Paid Sick Leave (Emeryville)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_EMERYVILLE",
+      "proposed_kind": "asked",
+      "gates": "**in Emeryville",
+      "source": "[OPTIONAL: **in Emeryville**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Emeryville)\" through the block before \"Paid Sick Leave (Los Angeles)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calenda"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "**Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL: **Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Los Angeles)\" through the block before \"Paid Sick Leave (San Francisco)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (San Francisco)\" through the block before \"Paid Sick Leave (San Francisco)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** If an employee becomes eligible for sick leave under this policy after the start of the",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** If an employe"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_NEWLY_HIRED_CANNOT_USE_SICK",
+      "proposed_kind": "asked",
+      "gates": "** Newly hired employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calen",
+      "source": "[OPTIONAL:** Newly hired employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_ONE_HOUR",
+      "default_class": "substantive",
+      "desc": "a number up to one hour",
+      "source": "[insert a number up to one hour]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (San Francisco)\" through the block before \"Paid Sick Leave (Oakland)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** If an employee becomes eligible for sick leave under this policy after the start of the",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** If an employe"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_NEWLY_HIRED_CANNOT_USE_SICK",
+      "proposed_kind": "asked",
+      "gates": "** Newly hired employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calen",
+      "source": "[OPTIONAL:** Newly hired employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_ONE_HOUR",
+      "default_class": "substantive",
+      "desc": "a number up to one hour",
+      "source": "[insert a number up to one hour]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Oakland)\" through the block before \"Paid Sick Leave (Oakland)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calenda"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_ONE_HOUR",
+      "default_class": "substantive",
+      "desc": "a number up to one hour",
+      "source": "[insert a number up to one hour]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURE_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedure for providing notice (e.g., calling an absence line or send",
+      "source": "[insert reasonable procedure for providing notice (e.g., calling an absence line or sendin"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Oakland)\" through the block before \"Paid Sick Leave (San Diego)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calenda"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_ONE_HOUR",
+      "default_class": "substantive",
+      "desc": "a number up to one hour",
+      "source": "[insert a number up to one hour]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURE_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedure for providing notice (e.g., calling an absence line or send",
+      "source": "[insert reasonable procedure for providing notice (e.g., calling an absence line or sendin"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (San Diego)\" through the block before \"Paid Sick Leave (Berkeley)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calenda"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURE_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedure for providing notice (e.g., calling an absence line or send",
+      "source": "[insert reasonable procedure for providing notice (e.g., calling an absence line or sendin"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Berkeley)\" through the block before \"Paid Sick Leave (Berkeley)\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year",
+      "source": "[insert definition if anything other than a calendar year]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calenda"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details of appropriate company representative or department",
+      "source": "[insert name/contact details of appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "CA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Berkeley)\" through the block before \"Kin Care Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year",
+      "source": "[insert definition if anything other than a calendar year]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_90",
+      "default_class": "substantive",
+      "desc": "a number up to 90",
+      "source": "[insert a number up to 90]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{CA_NUMBER_UP_90}}**th calenda"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert a number up to two hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** For agricultural employees who work outside, to avoid smoke, heat or flooding condition",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** For agricultural employees who work outside, to avoid smoke, heat"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_LIMITED_ONE_DESIGNATED_PERSON_PER",
+      "proposed_kind": "asked",
+      "gates": "** Employees are limited to one designated person per 12-month period.",
+      "source": "[OPTIONAL:** Employees are limited to one designated person per 12-month period.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details of appropriate company representative or department",
+      "source": "[insert name/contact details of appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_CALIFORNIA_S_HEALTHY_WORKPLACES_HEALTHY",
+      "default_class": "substantive",
+      "desc": "**California's Healthy Workplaces Healthy Families Act (HWHFA) **OR insert the n",
+      "source": "[insert **California's Healthy Workplaces Healthy Families Act (HWHFA) **OR insert the nam"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_INCLUDING_PAID_TIME_OFF",
+      "proposed_kind": "asked",
+      "gates": "**including, paid time off",
+      "source": "[OPTIONAL: **including, paid time off**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+      "proposed_kind": "derived",
+      "gates": "** and/or the federal Family and Medical Leave Act (Fed-FMLA)**",
+      "condition": "employers with covered by the federal Family and Medical Leave Ac",
+      "source": "[Insert for employers covered by the federal Family and Medical Leave Act:** and/or the fe"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_COVERED_CALIFORNIA_FAMILY_RIGHTS_ACT",
+      "proposed_kind": "derived",
+      "gates": "** Nothing in this policy extends the maximum period of leave to which the employee is ent",
+      "condition": "employers with covered by the California Family Rights Act",
+      "source": "[Insert for employers covered by the California Family Rights Act:** Nothing in this polic"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_APPLICABLE_POLICY_E_G",
+      "default_class": "substantive",
+      "desc": "name of applicable Company policy (e.g., Sick Leave Policy)",
+      "source": "[insert name of applicable Company policy (e.g., Sick Leave Policy)]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_FEWER_50",
+      "proposed_kind": "derived",
+      "gates": "** , unless doing so would impose an undue hardship on the Company's operations; in which ",
+      "condition": "employers with fewer than 50 employees",
+      "source": "[insert for employers with fewer than 50 employees:** , unless doing so would impose an un"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_REQUEST_PROCESS",
+      "default_class": "cosmetic",
+      "desc": "request process",
+      "source": "[insert request process]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_50",
+      "proposed_kind": "derived",
+      "gates": "** federal Family and Medical Leave Act,**",
+      "condition": "employers with 50+ employees",
+      "source": "[insert for employers with 50+ employees:** federal Family and Medical Leave Act,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USE_CALL_SHIFTS",
+      "proposed_kind": "derived",
+      "gates": "** When an employee is required to be available during an on-call shift, but is not actual",
+      "condition": "employers with that use on-call shifts",
+      "source": "[INSERT for employers that use on-call shifts:** When an employee is required to be availa"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** or on-call shifts for which the employee is not called into work**",
+      "condition": "APPLICABLE",
+      "source": "[INSERT IF APPLICABLE:** or on-call shifts for which the employee is not called into work*"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ELECTRONIC_POST_S_INTRANET_CONSPICUOUS",
+      "proposed_kind": "asked",
+      "gates": "** and an electronic post on the Company's intranet in a conspicuous location",
+      "source": "[OPTIONAL:** and an electronic post on the Company's intranet in a conspicuous location**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_SPECIFIC_PROCESS_SUBMITTING_REQUEST_LACTATIO",
+      "default_class": "cosmetic",
+      "desc": "the specific process for submitting a request for lactation accommodation, which",
+      "source": "[insert the specific process for submitting a request for lactation accommodation, which m"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ELECTRONIC_POST_S_INTRANET_CONSPICUOUS",
+      "proposed_kind": "asked",
+      "gates": "and an electronic post on the Company's intranet in a conspicuous location",
+      "source": "[OPTIONAL**: and an electronic post on the Company's intranet in a conspicuous location**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_REQUEST_WRITTEN_STATEMENT_STATES_VICTIM",
+      "proposed_kind": "asked",
+      "gates": "**The Company may request a written statement from an employee that states the employee is",
+      "source": "[OPTIONAL: **The Company may request a written statement from an employee that states the "
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPLICABLE_MANUFACTURING_EMPLOYERS_MANUFACTU",
+      "default_class": "cosmetic",
+      "desc": "as applicable to manufacturing employers:** Manufacturing events outside the Com",
+      "source": "[Insert as applicable to manufacturing employers:** Manufacturing events outside the Compa"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPLICABLE_HEALTHCARE_EMPLOYERS_NATIONAL_STA",
+      "default_class": "cosmetic",
+      "desc": "as applicable to healthcare employers:** Any national, state, or municipal disas",
+      "source": "[Insert as applicable to healthcare employers:** Any national, state, or municipal disaste"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ELECTRONIC_POST_S_INTRANET_CONSPICUOUS",
+      "proposed_kind": "asked",
+      "gates": "or an electronic post on the Company\u2019s intranet in a conspicuous location",
+      "source": "[OPTIONAL**: or an electronic post on the Company\u2019s intranet in a conspicuous location**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_ELECTRONIC_POST_S_INTRANET_CONSPICUOUS",
+      "proposed_kind": "asked",
+      "gates": "and an electronic post on the Company\u2019s intranet in a conspicuous location",
+      "source": "[OPTIONAL**: and an electronic post on the Company\u2019s intranet in a conspicuous location**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_METHODS_USED_DETERMINE_WHETHER_QUALIFIED",
+      "default_class": "cosmetic",
+      "desc": "methods used to determine whether an employee is qualified",
+      "source": "[insert methods used to determine whether an employee is qualified]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_OTHER_REQUIREMENTS_RELATED_ACCEPTANCE_ADDITI",
+      "default_class": "substantive",
+      "desc": "other requirements related to acceptance of additional hours, including when a v",
+      "source": "[Insert other requirements related to acceptance of additional hours, including when a vac"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DISTRIBUTION_METHOD",
+      "default_class": "cosmetic",
+      "desc": "distribution method",
+      "source": "[insert distribution method]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_CONTACT_LEAVE_ADMINISTRATION",
+      "default_class": "substantive",
+      "desc": "Company contact for leave administration",
+      "source": "[insert Company contact for leave administration]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPROPRIATE_METHOD_CONTACT_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "appropriate method and contact for providing written notice",
+      "source": "[insert appropriate method and contact for providing written notice]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_ACCRUAL_METHOD",
+      "proposed_kind": "derived",
+      "gates": "**accrued and**",
+      "condition": "employers with using the accrual method",
+      "source": "[insert for employers using the accrual method: **accrued and**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_ACCRUAL_METHOD",
+      "proposed_kind": "derived",
+      "gates": "**accrued and**",
+      "condition": "employers with using the accrual method",
+      "source": "[insert for employers using the accrual method: **accrued and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_VACATION_PTO_OTHER_PAID_TIME",
+      "default_class": "substantive",
+      "desc": "vacation, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_1_EMPLOYERS_SEPARATE_CA_SICK_BANKS",
+      "proposed_kind": "choose_one",
+      "gates": "FOR EMPLOYERS WITH SEPARATE CA SICK BANKS THAT REQUIRE USE OF OTHER PTO DURING THE WAITING",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - FOR EMPLOYERS WITH SEPARATE CA SICK BANKS THAT REQUIRE USE OF OTHER PTO DURING"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_ACCRUAL_METHOD",
+      "proposed_kind": "derived",
+      "gates": "** accrued and**",
+      "condition": "employers with using the accrual method",
+      "source": "[insert for employers using the accrual method:** accrued and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_VACATION_PTO_OTHER_PAID_TIME",
+      "default_class": "substantive",
+      "desc": "vacation, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_2_EMPLOYERS_SEPARATE_CA_SICK_BANKS",
+      "proposed_kind": "choose_one",
+      "gates": "FOR EMPLOYERS WITH SEPARATE CA SICK BANKS THAT DO NOT REQUIRE USE OF ANY PTO DURING THE WA",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - FOR EMPLOYERS WITH SEPARATE CA SICK BANKS THAT DO NOT REQUIRE USE OF ANY PTO D"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_USING_ACCRUAL_METHOD",
+      "proposed_kind": "derived",
+      "gates": "**accrued and**",
+      "condition": "employers with using the accrual method",
+      "source": "[insert for employers using the accrual method: **accrued and**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_3_EMPLOYERS_COMBINED_PTO_BANKS_CHOOSE",
+      "proposed_kind": "choose_one",
+      "gates": "FOR EMPLOYERS WITH COMBINED PTO BANKS:** Employees may choose, but will not be required, t",
+      "condition": "",
+      "option_id": "3",
+      "source": "[Option 3 - FOR EMPLOYERS WITH COMBINED PTO BANKS:** Employees may choose, but will not be"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_CA_EMPLOYERS_SEPARATE_CA_SICK_BANKS",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_CA_OPTION_1_EMPLOYERS_SEPARATE_CA_SICK_BANKS}} FOR EMPLOYERS WITH SEPARATE CA S",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements as applicable:** **{{#IF_CA_OPTION_1_EMPLOYERS_SEP"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_VACATION_SICK_LEAVE_PTO_OTHER",
+      "default_class": "substantive",
+      "desc": "vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, sick leave, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_1_UNLESS_CA_SDI_BEING_USED",
+      "proposed_kind": "choose_one",
+      "gates": "** Unless CA SDI is being used during California Pregnancy Disability Leave (CA PDL), Comp",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1:** Unless CA SDI is being used during California Pregnancy Disability Leave (CA "
+    },
+    {
+      "kind": "variable",
+      "name": "CA_VACATION_SICK_LEAVE_PTO_OTHER",
+      "default_class": "substantive",
+      "desc": "vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, sick leave, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_OPTION_2_ALSO_USE_PROVIDED_PAID_TIME",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may also use Company-provided paid time off, including **{{CA_VACATION_SICK_LE",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2: **Employees may also use Company-provided paid time off, including **{{CA_VACAT"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_CA_UNLESS_CA_SDI_BEING_USED",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_CA_OPTION_1_UNLESS_CA_SDI_BEING_USED}} ** Unless CA SDI is being used during Ca",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements as applicable: ** **{{#IF_CA_OPTION_1_UNLESS_CA_SD"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_FMLA_COVERED_EMPLOYERS_FEDERAL_FAMILY",
+      "default_class": "substantive",
+      "desc": "for FMLA-covered employers:** the federal Family and Medical Leave Act,**",
+      "source": "[insert for FMLA-covered employers:** the federal Family and Medical Leave Act,**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_SHORT_TERM_DISABILITY_INSURANCE_SALARY",
+      "default_class": "substantive",
+      "desc": "short-term disability insurance, salary continuation or any other Company-provid",
+      "source": "[insert short-term disability insurance, salary continuation or any other Company-provided"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_EMPLOYER_OFFERS_SHORT_TERM_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided disability plan or paid medical leave program, includin",
+      "condition": "- if employer offers short-term disability, etc.",
+      "source": "[OPTIONAL - if employer offers short-term disability, etc.:** The use of any Company-provi"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_COVERED_PARKING_LOTS",
+      "proposed_kind": "asked",
+      "gates": "** and covered parking lots",
+      "source": "[OPTIONAL:** and covered parking lots**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CA_EMPLOYER_HAS_10_MORE",
+      "proposed_kind": "asked",
+      "gates": "** written**",
+      "condition": "the employer has 10 or more employees",
+      "source": "[insert if the employer has 10 or more employees:** written**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_APPROPRIATE_DEPARTMENT_ENTITY_E_G",
+      "default_class": "cosmetic",
+      "desc": "appropriate department or entity, e.g., Human Resources",
+      "source": "[insert appropriate department or entity, e.g., Human Resources]"
+    },
+    {
+      "kind": "variable",
+      "name": "CA_DESIRED_TIMEFRAME_SUCH_24_HOURS",
+      "default_class": "substantive",
+      "desc": "desired timeframe, such as 24 hours",
+      "source": "[insert desired timeframe, such as 24 hours]"
+    }
+  ],
+  "unresolved": [
+    "[San Jose]"
+  ]
+}

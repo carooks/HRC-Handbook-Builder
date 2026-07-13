@@ -1,0 +1,873 @@
+{
+  "state": "Oregon",
+  "code": "OR",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_UNIONIZED",
+      "proposed_kind": "derived",
+      "gates": "** a collective bargaining agreement (if applicable),**",
+      "condition": "employers with unionized employees",
+      "source": "[insert for employers with unionized employees:** a collective bargaining agreement (if ap"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_UNNAMED",
+      "default_class": "cosmetic",
+      "desc": "**must **or **may**",
+      "source": "[insert **must **or **may**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_REDUCE_MAXIMUM_OFLA_LEAVE_ALLOWED",
+      "proposed_kind": "asked",
+      "gates": "**, reduce the maximum OFLA leave allowed",
+      "source": "[OPTIONAL: **, reduce the maximum OFLA leave allowed**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_REQUIRED",
+      "default_class": "cosmetic",
+      "desc": "**may be required to** or **must**",
+      "source": "[insert **may be required to** or **must**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_STAYING_TOUCH_WHILE_LEAVE_WHILE",
+      "proposed_kind": "asked",
+      "gates": "Staying in Touch With the Company While on Leave** While on medical leave, employees **{{O",
+      "source": "[OPTIONAL: Staying in Touch With the Company While on Leave** While on medical leave, empl"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** and may also be able to obtain portability coverage under some state laws**",
+      "condition": "applicable",
+      "source": "[insert if applicable:** and may also be able to obtain portability coverage under some st"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_UNNAMED",
+      "default_class": "cosmetic",
+      "desc": "**must **or **may**",
+      "source": "[insert **must **or **may**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_REDUCE_MAXIMUM_OFLA_LEAVE_ALLOWED",
+      "proposed_kind": "asked",
+      "gates": "**, reduce the maximum OFLA leave allowed",
+      "source": "[OPTIONAL: **, reduce the maximum OFLA leave allowed**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_REQUIRED",
+      "default_class": "cosmetic",
+      "desc": "**may be required to** or **must**",
+      "source": "[insert **may be required to** or **must**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_STAYING_TOUCH_WHILE_LEAVE_WHILE",
+      "proposed_kind": "asked",
+      "gates": "** Staying in Touch With the Company While on Leave** While on medical leave, employees **",
+      "source": "[OPTIONAL:** Staying in Touch With the Company While on Leave** While on medical leave, em"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**and may also be able to obtain portability coverage under some state laws**",
+      "condition": "applicable",
+      "source": "[insert if applicable: **and may also be able to obtain portability coverage under some st"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_EMPLOYERS_ALSO_COVERED_FEDERAL_FAMILY",
+      "proposed_kind": "asked",
+      "gates": "** and/or the federal Family and Medical Leave Act (Fed-FMLA)",
+      "condition": "FOR EMPLOYERS ALSO COVERED BY THE FEDERAL FAMILY AND MEDICAL",
+      "source": "[OPTIONAL FOR EMPLOYERS ALSO COVERED BY THE FEDERAL FAMILY AND MEDICAL LEAVE ACT:** and/or"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_FED_FMLA",
+      "proposed_kind": "asked",
+      "gates": "** and/or Fed-FMLA",
+      "source": "[OPTIONAL:** and/or Fed-FMLA**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_FED_FMLA",
+      "proposed_kind": "asked",
+      "gates": "** and/or Fed-FMLA",
+      "source": "[OPTIONAL:** and/or Fed-FMLA**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "**paid **or **unpaid**",
+      "source": "[insert **paid **or **unpaid**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_UNNAMED",
+      "default_class": "cosmetic",
+      "desc": "**may **or **will**",
+      "source": "[insert **may **or **will**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_REQUIRED",
+      "default_class": "cosmetic",
+      "desc": "**may be required to** or **must**",
+      "source": "[insert **may be required to** or **must**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_EXTENT_PARTICIPATES_SPONSORED_HEALTH_DISABIL",
+      "proposed_kind": "asked",
+      "gates": "** To the extent an employee participates in any company-sponsored health, disability, lif",
+      "source": "[OPTIONAL:** To the extent an employee participates in any company-sponsored health, disab"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "**paid **or **unpaid**",
+      "source": "[insert **paid **or **unpaid**]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "OR_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Sick Leave\" through the block before \"Paid Sick Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "OR_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[i nsert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NUMBER_UP_91ST",
+      "default_class": "substantive",
+      "desc": "a number up to 91st",
+      "source": "[insert a number up to 91st]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{OR_NUMBER_UP_91ST}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{OR_NUMBER_UP_91ST}}** calendar day of e"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**the employee is not employed as a first responder and**",
+      "condition": "applicable",
+      "source": "[insert if applicable: **the employee is not employed as a first responder and**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** the employee is not employed as a first responder and**",
+      "condition": "applicable",
+      "source": "[insert if applicable:** the employee is not employed as a first responder and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_AMOUNT_TIME_UP_TEN_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to ten days'",
+      "source": "[insert amount of time up to ten days']"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE: **According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE: **According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "OR_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "OR_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[i nsert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NUMBER_UP_91ST",
+      "default_class": "substantive",
+      "desc": "a number up to 91st",
+      "source": "[insert a number up to 91st]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{OR_NUMBER_UP_91ST}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{OR_NUMBER_UP_91ST}}** calendar day of e"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**the employee is not employed as a first responder and**",
+      "condition": "applicable",
+      "source": "[insert if applicable: **the employee is not employed as a first responder and**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** the employee is not employed as a first responder and**",
+      "condition": "applicable",
+      "source": "[insert if applicable:** the employee is not employed as a first responder and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_AMOUNT_TIME_UP_TEN_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to ten days'",
+      "source": "[insert amount of time up to ten days']"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE: **According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE: **According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "OR_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Sick Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "OR_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEA",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEAR:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[i nsert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NUMBER_UP_91ST",
+      "default_class": "substantive",
+      "desc": "a number up to 91st",
+      "source": "[insert a number up to 91st]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{OR_NUMBER_UP_91ST}}** calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{OR_NUMBER_UP_91ST}}** calenda"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**the employee is not employed as a first responder and**",
+      "condition": "applicable",
+      "source": "[insert if applicable: **the employee is not employed as a first responder and**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** the employee is not employed as a first responder and**",
+      "condition": "applicable",
+      "source": "[insert if applicable:** the employee is not employed as a first responder and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_AMOUNT_TIME_UP_TEN_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to ten days'",
+      "source": "[insert amount of time up to ten days']"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE: **According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE: **According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "OR_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Sick Leave\" through the block before \"Paid Family and Medical Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "OR_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEA",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEAR:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[i nsert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NUMBER_UP_91ST",
+      "default_class": "substantive",
+      "desc": "a number up to 91st",
+      "source": "[insert a number up to 91st]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use sick leave until their **{{OR_NUMBER_UP_91ST}}** calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use sick leave until their **{{OR_NUMBER_UP_91ST}}** calenda"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**the employee is not employed as a first responder and**",
+      "condition": "applicable",
+      "source": "[insert if applicable: **the employee is not employed as a first responder and**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** the employee is not employed as a first responder and**",
+      "condition": "applicable",
+      "source": "[insert if applicable:** the employee is not employed as a first responder and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_AMOUNT_TIME_UP_TEN_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to ten days'",
+      "source": "[insert amount of time up to ten days']"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_DETAILS_APPROPRIATE_REPRESENTATIVE_DEPA",
+      "default_class": "cosmetic",
+      "desc": "name/details for appropriate company representative or department",
+      "source": "[insert name/details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE: **According to the Company's timekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE: **According to the Company's timekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_25_MORE_ANYWHERE",
+      "proposed_kind": "derived",
+      "gates": "**a Company contribution and**",
+      "condition": "employers with 25 or more employees anywhere",
+      "source": "[insert for employers with 25 or more employees anywhere: **a Company contribution and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "method and contact details for providing written notice",
+      "source": "[insert method and contact details for providing written notice]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**accrued and**",
+      "condition": "applicable",
+      "source": "[insert if applicable: **accrued and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**accrued and**",
+      "condition": "applicable",
+      "source": "[insert if applicable: **accrued and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_MORE",
+      "proposed_kind": "asked",
+      "gates": "**more than",
+      "source": "[OPTIONAL: **more than**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_USES_PROVIDED_PAID_TIME_OFF",
+      "proposed_kind": "asked",
+      "gates": "** If an employee uses Company-provided paid time off and receives PFML wage replacement b",
+      "source": "[OPTIONAL:** If an employee uses Company-provided paid time off and receives PFML wage rep"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+      "proposed_kind": "derived",
+      "gates": "** the federal Family and Medical Leave Act and**",
+      "condition": "employers with covered by the federal Family and Medical Leave Ac",
+      "source": "[insert for employers covered by the federal Family and Medical Leave Act (Fed-FMLA):** th"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_E_G_SHORT_TERM_DISABILITY",
+      "default_class": "substantive",
+      "desc": ", e.g., short-term disability insurance, paid parental leave, paid family caregi",
+      "source": "[insert, e.g., short-term disability insurance, paid parental leave, paid family caregiver"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_OPTION_1_USE_PROVIDED_DISABILITY_PLAN_PAID",
+      "proposed_kind": "choose_one",
+      "gates": "**The use of any Company-provided disability plan or paid family and medical leave program",
+      "condition": "for employers that offer self-insured short-term disability,",
+      "option_id": "1",
+      "source": "[Option 1 (for employers that offer self-insured short-term disability, paid parental leav"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_E_G_PAID_PARENTAL_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., paid parental leave, paid family caregiver leave, salary continuation or",
+      "source": "[insert, e.g., paid parental leave, paid family caregiver leave, salary continuation or an"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_EMPLOYER_ALSO_OFFERS_PAID_PARENTAL",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided paid family and medical leave program, including **{{OR",
+      "condition": "if the employer also offers paid parental leave or other app",
+      "source": "[OPTIONAL if the employer also offers paid parental leave or other applicable paid leave b"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_OR_USE_PROVIDED_DISABILITY_PLAN_PAID",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_OR_OPTION_1_USE_PROVIDED_DISABILITY_PLAN_PAID}} **The use of any Company-provid",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, if applicable:** **{{#IF_OR_OPTION_1_USE_PROVIDED"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_UNNAMED",
+      "default_class": "cosmetic",
+      "desc": "**will **OR **may**",
+      "source": "[insert **will **OR **may**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_REQUIRED_ELECTS_COVER_PART_COSTS",
+      "proposed_kind": "asked",
+      "gates": "**If the Company is required or elects to cover any part of the costs of insurance coverag",
+      "source": "[OPTIONAL: **If the Company is required or elects to cover any part of the costs of insura"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_PRIOR_RETURNING_MEDICAL_LEAVE_PROVIDE",
+      "proposed_kind": "asked",
+      "gates": "** Prior to returning from medical leave, an employee must provide the Company with certif",
+      "source": "[OPTIONAL:** Prior to returning from medical leave, an employee must provide the Company w"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_25_MORE_ANYWHERE",
+      "proposed_kind": "derived",
+      "gates": "** If the employee's former position no longer exists, the returning employee will be rest",
+      "condition": "employers with 25 or more employees (anywhere)",
+      "source": "[Insert for employers with 25 or more employees (anywhere):** If the employee's former pos"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_24_FEWER_ANYWHERE",
+      "proposed_kind": "derived",
+      "gates": "** If the employee's former position no longer exists, at the Company's discretion based o",
+      "condition": "employers with 24 or fewer employees (anywhere)",
+      "source": "[Insert for employers with 24 or fewer employees (anywhere):** If the employee's former po"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_TIPPED_FOOD_BEVERAGE",
+      "proposed_kind": "derived",
+      "gates": "** Tipped food and beverage employees may waive a meal break under certain circumstances. ",
+      "condition": "employers with Tipped Food and Beverage Employees",
+      "source": "[For employers with Tipped Food and Beverage Employees:** Tipped food and beverage employe"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_MINOR",
+      "proposed_kind": "derived",
+      "gates": "**For minor employees (those under the age of 18), paid rest breaks will be 15 minutes rat",
+      "condition": "employers with minor employees",
+      "source": "[For employers with minor employees: **For minor employees (those under the age of 18), pa"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_DISCRETION_ALLOW_MAKE_UP_AMOUNT",
+      "proposed_kind": "asked",
+      "gates": "The Company may, in its discretion, allow employees to make up the amount of time used dur",
+      "source": "[OPTIONAL**: The Company may, in its discretion, allow employees to make up the amount of "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_WORKERS_SUPPLIED_WORKER_LEASING_BUSINESS",
+      "proposed_kind": "asked",
+      "gates": "** or to workers supplied to the Company by a worker leasing company or employees of a bus",
+      "source": "[OPTIONAL:** or to workers supplied to the Company by a worker leasing company or employee"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_METHOD_NOTIFICATION_E_G_PERSON",
+      "default_class": "cosmetic",
+      "desc": "method of notification, e.g., in-person conversation, telephone call, email, tex",
+      "source": "[insert method of notification, e.g., in-person conversation, telephone call, email, text "
+    },
+    {
+      "kind": "variable",
+      "name": "OR_ACCEPTANCE_METHOD",
+      "default_class": "cosmetic",
+      "desc": "acceptance method",
+      "source": "[insert acceptance method]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_DESCRIPTION_CONSPICUOUS_ACCESSIBLE_LOCATION",
+      "default_class": "cosmetic",
+      "desc": "description of conspicuous and accessible location where notice will be posted",
+      "source": "[insert description of conspicuous and accessible location where notice will be posted]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_METHOD_NOTIFICATION_E_G_PERSON",
+      "default_class": "cosmetic",
+      "desc": "method of notification, e.g., in-person conversation, telephone call, email, tex",
+      "source": "[insert method of notification, e.g., in-person conversation, telephone call, email, text "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_USING_CALL_SHIFTS",
+      "proposed_kind": "asked",
+      "gates": "**The Company will also provide schedule change premium pay to employees who are not calle",
+      "condition": "using on-call shifts",
+      "source": "[Insert if using on-call shifts: **The Company will also provide schedule change premium p"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_APPLICABLE_EMPLOYER_OPERATIONS",
+      "proposed_kind": "asked",
+      "gates": "** Hours of operation change or are substantially altered because a ticketed event (i.e., ",
+      "condition": "applicable to employer operations",
+      "source": "[Insert if applicable to employer operations:** Hours of operation change or are substanti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_OR_EMPLOYER_HAS_20_FEWER",
+      "proposed_kind": "asked",
+      "gates": "**two **or insert if employer has more than 20 employees: **four**",
+      "condition": "employer has 20 or fewer employees",
+      "source": "[insert if employer has 20 or fewer employees: **two **or insert if employer has more than"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_NAME_CONTACTS_DETAILS_APPROPRIATE_REPRESENTA",
+      "default_class": "cosmetic",
+      "desc": "name/contacts details for appropriate company representative or department",
+      "source": "[insert name/contacts details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "OR_LOCATION_SUCH_BULLETIN_BOARD",
+      "default_class": "cosmetic",
+      "desc": "location, such as a company bulletin board",
+      "source": "[insert location, such as a company bulletin board]"
+    }
+  ],
+  "unresolved": [
+    "[Option 2 (for employers that provide fully insured short-term disability (STD) benefits to employees, if the fully insured STD plan does not offset for PFML benefits unless the employee files for PFML): **PFML will run concurrently with the Company's short-term disability (STD) benefits, and PFML benefits will be deducted from the employee's STD benefits and PFML entitlement.**]",
+    "[Option 3 (for employers that provide fully insured short-term disability (STD) benefits to employees, if the fully insured STD plan takes an offset for PFML benefits regardless of whether or not the employee files for PFML): **PFML benefits that an employee is eligible to receive will be deducted or offset from the Company's short-term disability benefits, regardless of whether the employee files for PFML. **{{#IF_OR_EMPLOYER_ALSO_OFFERS_PAID_PARENTAL}} ** The use of any Company-provided paid family and medical leave program, including **{{OR_E_G_PAID_PARENTAL_LEAVE}}** will run concurrently with PFML, and the leave and benefits will be deducted from the employee's PFML entitlement. The combined pay between PFML and any Company-provided disability plan or paid family and medical leave program cannot exceed the employee's weekly wage. All wage replacement benefits will be fully integrated to avoid duplication of benefits.{{/IF_OR_EMPLOYER_ALSO_OFFERS_PAID_PARENTAL}}]"
+  ]
+}

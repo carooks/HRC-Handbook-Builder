@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ f.code }} intake — Handbook Builder{% endblock %}
+{% block subtitle %}<a href="/intake">← choose another state</a>{% endblock %}
+{% block content %}
+<h1>{{ f.name }} — client intake</h1>
+<p class="lead">{{ f.n_flags }} option(s) and {{ f.n_vars }} value(s). Leave a value blank to keep a
+fill-in placeholder in the handbook.</p>
+
+<form method="post" action="/intake/{{ f.code }}" class="intake">
+  <section class="ib">
+    <h2>Company details</h2>
+    {% for k, label in f.shared.items() %}
+      {% if k != 'HR_CONTACT_OVERRIDE' %}
+      <label class="fld"><span>{{ label }}</span><input type="text" name="{{ k }}"></label>
+      {% endif %}
+    {% endfor %}
+    {% if f.has_hr %}
+      <label class="chk"><input type="checkbox" name="IF_HR_CONTACT_OVERRIDE">
+        Override the default HR contact wording</label>
+      <label class="fld"><span>{{ f.shared.get('HR_CONTACT_OVERRIDE', 'HR contact detail') }}</span>
+        <input type="text" name="HR_CONTACT_OVERRIDE"></label>
+    {% endif %}
+  </section>
+
+  {% for heading, sec in f.sections %}
+    {% if sec.flags or sec.vars or sec.radios %}
+    <section class="ib">
+      <h2>{{ heading }}</h2>
+
+      {% for r in sec.radios %}
+        <fieldset class="radio">
+          <legend>Choose one <span class="hint">(mutually exclusive)</span></legend>
+          <label class="opt"><input type="radio" name="radio::{{ r.key }}" value=""> — none —</label>
+          {% for o in r.options %}
+            <label class="opt"><input type="radio" name="radio::{{ r.key }}" value="{{ o.name }}">
+              <span class="otext">{{ o.gates or o.name }}</span></label>
+          {% endfor %}
+        </fieldset>
+      {% endfor %}
+
+      {% for fl in sec.flags %}
+        <label class="chk"><input type="checkbox" name="{{ fl.name }}"
+            {{ 'checked' if fl.default and fl.default != 'off' else '' }}>
+          <span class="ctext">{{ fl.gates or fl.name }}</span>
+          {% if fl.requirement and fl.requirement.status %}<span class="req-pill {{ fl.requirement.status|lower|replace(' ','-') }}">{{ fl.requirement.status }}</span>{% endif %}
+        </label>
+      {% endfor %}
+
+      {% for v in sec.vars %}
+        <label class="fld"><span>{{ v.gates or v.name }}{% if v.class=='substantive' %} <em>(value)</em>{% endif %}</span>
+          <input type="text" name="{{ v.name }}" placeholder="{{ v.default }}"></label>
+      {% endfor %}
+    </section>
+    {% endif %}
+  {% endfor %}
+
+  <div class="actions sticky">
+    <button type="submit" class="primary">Generate handbook</button>
+  </div>
+</form>
+{% endblock %}

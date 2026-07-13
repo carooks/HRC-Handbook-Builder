@@ -1,0 +1,51 @@
+{
+  "state": "Louisiana",
+  "code": "LA",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_LA_20_MORE",
+      "proposed_kind": "derived",
+      "gates": "**Additionally, the Company will not forbid or prevent employees from engaging or particip",
+      "condition": "employers with 20 or more employees",
+      "source": "[Insert for employers with 20 or more employees: **Additionally, the Company will not forb",
+      "signoff": {
+        "final_name": "IF_LA_20_MORE",
+        "final_class": "substantive",
+        "default": "SIZE-GATED (All EEs)",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_LA_EMPLOYER_HAS_50_MORE",
+      "proposed_kind": "asked",
+      "gates": ", including leave under the federal Family and Medical Leave Act",
+      "condition": "employer has 50 or more employees",
+      "source": "[insert if employer has 50 or more employees:, including leave under the federal Family an",
+      "signoff": {
+        "final_name": "IF_LA_EMPLOYER_HAS_50_MORE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_LA_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_LA_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

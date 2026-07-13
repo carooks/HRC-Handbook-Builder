@@ -1,0 +1,387 @@
+{
+  "state": "Arizona",
+  "code": "AZ",
+  "proposals": [
+    {
+      "kind": "section_choice",
+      "name": "AZ_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Time\" through the block before \"Paid Sick Time\"",
+      "signoff": {
+        "final_name": "IF_AZ_SECTION_ACCRUAL_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick Time\" through the block before \"Paid Sick Time\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_NOT_COVERED_E_G_COVERED",
+      "default_class": "cosmetic",
+      "desc": "employees that are not covered, e.g., employees covered by a valid collective ba",
+      "source": "[insert employees that are not covered, e.g., employees covered by a valid collective barg",
+      "signoff": {
+        "final_name": "AZ_NOT_COVERED_E_G_COVERED",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "company's preferred regular and consecutive 12-month period, e.g., fiscal year, ",
+      "source": "[or insert company's preferred regular and consecutive 12-month period, e.g., fiscal year,",
+      "signoff": {
+        "final_name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "one hour or smallest increment that the company's payroll system uses to account",
+      "source": "[insert one hour or smallest increment that the company's payroll system uses to account f",
+      "signoff": {
+        "final_name": "AZ_ONE_HOUR_SMALLEST_INCREMENT_S",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_HIGHER_NUMBER_ALLOWS",
+      "default_class": "substantive",
+      "desc": "a higher number if company allows for it",
+      "source": "[or insert a higher number if company allows for it]",
+      "signoff": {
+        "final_name": "AZ_HIGHER_NUMBER_ALLOWS",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "company's preferred regular and consecutive 12-month period, e.g., fiscal year, ",
+      "source": "[or insert company's preferred regular and consecutive 12-month period, e.g., fiscal year,",
+      "signoff": {
+        "final_name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "AZ_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Time\" through the block before \"Paid Sick Time\"",
+      "signoff": {
+        "final_name": "IF_AZ_SECTION_ACCRUAL_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick Time\" through the block before \"Paid Sick Time\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_NOT_COVERED_E_G_COVERED",
+      "default_class": "cosmetic",
+      "desc": "employees that are not covered, e.g., employees covered by a valid collective ba",
+      "source": "[insert employees that are not covered, e.g., employees covered by a valid collective barg",
+      "signoff": {
+        "final_name": "AZ_NOT_COVERED_E_G_COVERED",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "company's preferred regular and consecutive 12-month period, e.g., fiscal year, ",
+      "source": "[or insert company's preferred regular and consecutive 12-month period, e.g., fiscal year,",
+      "signoff": {
+        "final_name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "one hour or smallest increment that the company's payroll system uses to account",
+      "source": "[insert one hour or smallest increment that the company's payroll system uses to account f",
+      "signoff": {
+        "final_name": "AZ_ONE_HOUR_SMALLEST_INCREMENT_S",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_HIGHER_NUMBER_ALLOWS",
+      "default_class": "substantive",
+      "desc": "a higher number if company allows for it",
+      "source": "[or insert a higher number if company allows for it]",
+      "signoff": {
+        "final_name": "AZ_HIGHER_NUMBER_ALLOWS",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "company's preferred regular and consecutive 12-month period, e.g., fiscal year, ",
+      "source": "[or insert company's preferred regular and consecutive 12-month period, e.g., fiscal year,",
+      "signoff": {
+        "final_name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "AZ_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Time\" through the block before \"Paid Sick Time\"",
+      "signoff": {
+        "final_name": "IF_AZ_SECTION_LUMP_SUM_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick Time\" through the block before \"Paid Sick Time\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_NOT_COVERED_E_G_COVERED",
+      "default_class": "cosmetic",
+      "desc": "employees that are not covered, e.g., employees covered by a valid collective ba",
+      "source": "[insert employees that are not covered, e.g., employees covered by a valid collective barg",
+      "signoff": {
+        "final_name": "AZ_NOT_COVERED_E_G_COVERED",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+      "default_class": "substantive",
+      "desc": "first day of employer's designated year, e.g., fiscal year or tax year",
+      "source": "[insert first day of employer's designated year, e.g., fiscal year or tax year]",
+      "signoff": {
+        "final_name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+      "default_class": "substantive",
+      "desc": "first day of employer's designated year",
+      "source": "[insert first day of employer's designated year]",
+      "signoff": {
+        "final_name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+      "default_class": "substantive",
+      "desc": "first day of employer's designated year, e.g., fiscal year, tax year",
+      "source": "[insert first day of employer's designated year, e.g., fiscal year, tax year]",
+      "signoff": {
+        "final_name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "one hour or smallest increment that the company's payroll system uses to account",
+      "source": "[insert one hour or smallest increment that the company's payroll system uses to account f",
+      "signoff": {
+        "final_name": "AZ_ONE_HOUR_SMALLEST_INCREMENT_S",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "company's preferred regular and consecutive 12-month period, e.g., fiscal year, ",
+      "source": "[or insert company's preferred regular and consecutive 12-month period, e.g., fiscal year,",
+      "signoff": {
+        "final_name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "AZ_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Time\" through the block before \"Safety and Security\"",
+      "signoff": {
+        "final_name": "IF_AZ_SECTION_LUMP_SUM_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick Time\" through the block before \"Safety and Security\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_NOT_COVERED_E_G_COVERED",
+      "default_class": "cosmetic",
+      "desc": "employees that are not covered, e.g., employees covered by a valid collective ba",
+      "source": "[insert employees that are not covered, e.g., employees covered by a valid collective barg",
+      "signoff": {
+        "final_name": "AZ_NOT_COVERED_E_G_COVERED",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+      "default_class": "substantive",
+      "desc": "first day of employer's designated year, e.g., fiscal year or tax year",
+      "source": "[insert first day of employer's designated year, e.g., fiscal year or tax year]",
+      "signoff": {
+        "final_name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+      "default_class": "substantive",
+      "desc": "first day of employer's designated year",
+      "source": "[insert first day of employer's designated year]",
+      "signoff": {
+        "final_name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+      "default_class": "substantive",
+      "desc": "first day of employer's designated year, e.g., fiscal year, tax year",
+      "source": "[insert first day of employer's designated year, e.g., fiscal year, tax year]",
+      "signoff": {
+        "final_name": "AZ_FIRST_DAY_EMPLOYER_S_DESIGNATED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "one hour or smallest increment that the company's payroll system uses to account",
+      "source": "[insert one hour or smallest increment that the company's payroll system uses to account f",
+      "signoff": {
+        "final_name": "AZ_ONE_HOUR_SMALLEST_INCREMENT_S",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "company's preferred regular and consecutive 12-month period, e.g., fiscal year, ",
+      "source": "[or insert company's preferred regular and consecutive 12-month period, e.g., fiscal year,",
+      "signoff": {
+        "final_name": "AZ_S_PREFERRED_REGULAR_CONSECUTIVE_12",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    }
+  ],
+  "unresolved": []
+}

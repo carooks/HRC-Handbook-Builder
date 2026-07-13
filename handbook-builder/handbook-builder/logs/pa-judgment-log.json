@@ -1,0 +1,1013 @@
+{
+  "state": "Pennsylvania",
+  "code": "PA",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_PA_1_49",
+      "proposed_kind": "derived",
+      "gates": "**four **or insert for employers with 50 or more employees: **eight**",
+      "condition": "employers with 1-49 employees",
+      "source": "[insert for employers with 1-49 employees: **four **or insert for employers with 50 or mor"
+    },
+    {
+      "kind": "section_choice",
+      "name": "PA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Sick Leave\" through the block before \"Paid Sick Leave\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_BELOW_POTENTIALLY_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Seasonal workers, meaning a person who has been hired for a temporary period of not mor",
+      "condition": "all of the below that are potentially applicable",
+      "source": "[Include all of the below that are potentially applicable:** Seasonal workers, meaning a p"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_PHILADELPHIA",
+      "proposed_kind": "asked",
+      "gates": "**in Philadelphia",
+      "source": "[OPTIONAL: **in Philadelphia**]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their** {{PA_NUMBER_UP_90TH}} **calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their** {{PA_NUMBER_UP_90TH}} **calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_SMALLER_EITHER_ONE_HOUR_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either:** one hour** OR the smallest increment the company\u2019s payr",
+      "source": "[insert the smaller of either:** one hour** OR the smallest increment the company\u2019s payrol"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company\u2019s timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company\u2019s timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "PA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave (Pittsburgh)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_BELOW_POTENTIALLY_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Seasonal workers, meaning a person who has been hired for a temporary period of not mor",
+      "condition": "all of the below that are potentially applicable",
+      "source": "[Include all of the below that are potentially applicable:** Seasonal workers, meaning a p"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_PHILADELPHIA",
+      "proposed_kind": "asked",
+      "gates": "**in Philadelphia",
+      "source": "[OPTIONAL: **in Philadelphia**]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "**cannot use sick leave until their **{{PA_NUMBER_UP_90TH}} **calendar day of employment w",
+      "source": "[OPTIONAL: **cannot use sick leave until their **{{PA_NUMBER_UP_90TH}} **calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_SMALLER_EITHER_ONE_HOUR_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **one hour **OR  the smallest increment the company's pay",
+      "source": "[insert the smaller of either: **one hour **OR  the smallest increment the company's payro"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "PA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Pittsburgh)\" through the block before \"Paid Sick Leave (Pittsburgh)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_EXCLUDING_SEASONAL",
+      "proposed_kind": "asked",
+      "gates": "**generally**",
+      "condition": "excluding seasonal employees",
+      "source": "[insert if excluding seasonal employees: **generally**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Eligible employees do not include seasonal employees, who are hired for a temporary per",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Eligible employees do not include seasonal employees, who are hir"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_WITHIN_GEOGRAPHIC_BOUNDARIES_CITY_PITTSBURGH",
+      "proposed_kind": "asked",
+      "gates": "** within the geographic boundaries of the City of Pittsburgh",
+      "source": "[OPTIONAL:** within the geographic boundaries of the City of Pittsburgh**]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "**one hour** OR the smallest increment the company's payroll system uses to acco",
+      "source": "[insert **one hour** OR the smallest increment the company's payroll system uses to accoun"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_AMOUNT_TIME_UP_SEVEN_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to seven days'",
+      "source": "[insert amount of time up to seven days']"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line - but ",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line - but mu"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "PA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Pittsburgh)\" through the block before \"Paid Sick Time (Allegheny County)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_EXCLUDING_SEASONAL",
+      "proposed_kind": "asked",
+      "gates": "**generally**",
+      "condition": "excluding seasonal employees",
+      "source": "[insert if excluding seasonal employees: **generally**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Eligible employees do not include seasonal employees, who are hired for a temporary per",
+      "condition": "if applicable",
+      "source": "[Include if applicable:** Eligible employees do not include seasonal employees, who are hi"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_WITHIN_GEOGRAPHIC_BOUNDARIES_CITY_PITTSBURGH",
+      "proposed_kind": "asked",
+      "gates": "** within the geographic boundaries of the City of Pittsburgh",
+      "source": "[OPTIONAL:** within the geographic boundaries of the City of Pittsburgh**]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "**one hour** OR the smallest increment the company's payroll system uses to acco",
+      "source": "[insert **one hour** OR the smallest increment the company's payroll system uses to accoun"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_AMOUNT_TIME_UP_SEVEN_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to seven days'",
+      "source": "[insert amount of time up to seven days']"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line - but ",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line - but mu"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Eligible employees do not include \"seasonal employees,\" meaning individuals hired for a",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Eligible employees do not include \"seasonal employees,\" meaning i"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_S_PREFERENCE_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "the Company's preference of any regular, consecutive 12-month period (e.g., cale",
+      "source": "[insert the Company's preference of any regular, consecutive 12-month period (e.g., calend"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_ONE_HOUR_SPECIFY_FRACTION_HOUR",
+      "default_class": "substantive",
+      "desc": "one hour or specify a fraction of an hour",
+      "source": "[insert one hour or specify a fraction of an hour]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_SMALLEST_INCREMENT_EMPLOYER_S_PAYROLL",
+      "default_class": "substantive",
+      "desc": "the smallest increment the employer's payroll system uses to account for other a",
+      "source": "[insert the smallest increment the employer's payroll system uses to account for other abs"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NUMBER_UP_SEVEN",
+      "default_class": "substantive",
+      "desc": "number up to seven",
+      "source": "[insert number up to seven]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NUMBER_UP_SEVEN_USED_PRECEDING",
+      "default_class": "substantive",
+      "desc": "number up to seven used in the preceding paragraph",
+      "source": "[insert number up to seven used in the preceding paragraph]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_S_CALL_OFF_PROCEDURE_INCLUDING",
+      "default_class": "cosmetic",
+      "desc": "the company's call-off procedure, including the name/contact details for appropr",
+      "source": "[insert the company's call-off procedure, including the name/contact details for appropria"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_SUBJECT_FAMILY_MEDICAL_LEAVE_ACT",
+      "proposed_kind": "derived",
+      "gates": "**Employees will also be expected to comply with any requests for documentation for absenc",
+      "condition": "employers with subject to the Family and Medical Leave Act",
+      "source": "[Insert for employers subject to the Family and Medical Leave Act: **Employees will also b"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_WHEN_CALCULATING_S_BASE_RATE",
+      "proposed_kind": "asked",
+      "gates": "** When calculating an employee's base rate of pay, lost tips or lost commissions are excl",
+      "source": "[OPTIONAL:** When calculating an employee's base rate of pay, lost tips or lost commission"
+    },
+    {
+      "kind": "section_choice",
+      "name": "PA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Sick Leave\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_BELOW_POTENTIALLY_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Seasonal workers, meaning a person who has been hired for a temporary period of not mor",
+      "condition": "all of the below that are potentially applicable",
+      "source": "[Include all of the below that are potentially applicable:** Seasonal workers, meaning a p"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_SMALLER_EITHER_ONE_HOUR_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **one hour **OR the smallest increment the company's payr",
+      "source": "[insert the smaller of either: **one hour **OR the smallest increment the company's payrol"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "PA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Sick Leave\" through the block before \"Paid Sick Leave (Pittsburgh)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_BELOW_POTENTIALLY_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Seasonal workers, meaning a person who has been hired for a temporary period of not mor",
+      "condition": "all of the below that are potentially applicable",
+      "source": "[Include all of the below that are potentially applicable:** Seasonal workers, meaning a p"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_SMALLER_EITHER_ONE_HOUR_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **one hour** OR the smallest increment the company's payr",
+      "source": "[insert the smaller of either: **one hour** OR the smallest increment the company's payrol"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "PA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Pittsburgh)\" through the block before \"Paid Sick Leave (Pittsburgh)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_EXCLUDING_SEASONAL",
+      "proposed_kind": "asked",
+      "gates": "**generally**",
+      "condition": "excluding seasonal employees",
+      "source": "[insert if excluding seasonal employees: **generally**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Eligible employees do not include seasonal employees, who are hired for a temporary per",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Eligible employees do not include seasonal employees, who are hir"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "**one hour** OR the smallest increment the company's payroll system uses to acco",
+      "source": "[insert **one hour** OR the smallest increment the company's payroll system uses to accoun"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_AMOUNT_TIME_UP_SEVEN_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to seven days'",
+      "source": "[insert amount of time up to seven days']"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line - but ",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line - but mu"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "PA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Pittsburgh)\" through the block before \"Pay Practices\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_EXCLUDING_SEASONAL",
+      "proposed_kind": "asked",
+      "gates": "**generally**",
+      "condition": "excluding seasonal employees",
+      "source": "[insert if excluding seasonal employees: **generally**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Eligible employees do not include seasonal employees, who are hired for a temporary per",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Eligible employees do not include seasonal employees, who are hir"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{PA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_ONE_HOUR_SMALLEST_INCREMENT_S",
+      "default_class": "substantive",
+      "desc": "**one hour** OR the smallest increment the company's payroll system uses to acco",
+      "source": "[insert **one hour** OR the smallest increment the company's payroll system uses to accoun"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_AMOUNT_TIME_UP_SEVEN_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to seven days'",
+      "source": "[insert amount of time up to seven days']"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line - but ",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line - but mu"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_APPLICABLE_RETAIL_TRADE_SERVICES_FOOD",
+      "default_class": "cosmetic",
+      "desc": "as applicable:** retail trade services, food services, hospitality services**",
+      "source": "[insert as applicable:** retail trade services, food services, hospitality services**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Changes due to certain changes regarding hotel banquets or ticketed public events**",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Changes due to certain changes regarding hotel banquets or ticket"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_CONSPICUOUS_ACCESSIBLE_PHYSICAL_LOCATION_WHE",
+      "default_class": "cosmetic",
+      "desc": "a conspicuous and accessible physical location where workplace notices are custo",
+      "source": "[insert a conspicuous and accessible physical location where workplace notices are customa"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_WRITTEN_COMMUNICATION_METHOD_PHYSICAL_PRINTA",
+      "default_class": "substantive",
+      "desc": "written communication method in physical or printable electronic format (e.g., s",
+      "source": "[insert written communication method in physical or printable electronic format (e.g., sub"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** subject to the Company's policy on shift-trading**",
+      "condition": "applicable",
+      "source": "[insert if applicable:** subject to the Company's policy on shift-trading**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_PUTS_TICKETED_EVENTS",
+      "proposed_kind": "asked",
+      "gates": "Ticketed Event Change**\nA public ticketed event is cancelled, scheduled, rescheduled, post",
+      "condition": "Company puts on ticketed events",
+      "source": "[insert if Company puts on ticketed events: Ticketed Event Change**\nA public ticketed even"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_HAS_HOTEL_BANQUET_DEPARTMENT",
+      "proposed_kind": "asked",
+      "gates": "Hotel Banquet Department Event**\nA hotel's banquet department has an event scheduled due t",
+      "condition": "Company has a hotel banquet department",
+      "source": "[insert if Company has a hotel banquet department: Hotel Banquet Department Event**\nA hote"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_WRITTEN_COMMUNICATION_METHOD_E_G",
+      "default_class": "substantive",
+      "desc": "written communication method (e.g., submitting a Schedule Change Consent Form)",
+      "source": "[insert written communication method (e.g., submitting a Schedule Change Consent Form)]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_PHYSICAL_LOCATION",
+      "default_class": "cosmetic",
+      "desc": "physical location",
+      "source": "[insert physical location]"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_ELECTRONIC_METHOD_NOTICE",
+      "default_class": "cosmetic",
+      "desc": "electronic method of notice",
+      "source": "[insert electronic method of notice]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_CUSTOMARILY_COMMUNICATE_SCHEDULING_INFORMATI",
+      "proposed_kind": "derived",
+      "gates": "** and electronically by **{{PA_ELECTRONIC_METHOD_NOTICE}}",
+      "condition": "employers with that customarily communicate scheduling informatio",
+      "source": "[insert for employers that customarily communicate scheduling information electronically:*"
+    },
+    {
+      "kind": "variable",
+      "name": "PA_PROCESS_SHOULD_USE_EXPRESS_DESIRE",
+      "default_class": "cosmetic",
+      "desc": "process employees should use to express desire to work the available shifts",
+      "source": "[insert process employees should use to express desire to work the available shifts]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_S_REGULAR_PRACTICE_SCHEDULE_ACROSS",
+      "proposed_kind": "asked",
+      "gates": "** If no such employee accepts the available shifts within the time provided, the Company ",
+      "condition": "it is the Company's regular practice to schedule employees a",
+      "source": "[Insert if it is the Company's regular practice to schedule employees across multiple loca"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_PA_NOT_S_REGULAR_PRACTICE_SCHEDULE",
+      "proposed_kind": "asked",
+      "gates": "** If no such employee accepts the available shifts within the time provided, the Company ",
+      "condition": "it is NOT the Company's regular practice to schedule employe",
+      "source": "[Insert if it is NOT the Company's regular practice to schedule employees across multiple "
+    },
+    {
+      "kind": "variable",
+      "name": "PA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    }
+  ],
+  "unresolved": []
+}

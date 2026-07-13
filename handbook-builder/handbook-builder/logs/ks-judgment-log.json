@@ -1,0 +1,21 @@
+{
+  "state": "Kansas",
+  "code": "KS",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_KS_ELECT_USE_AVAILABLE_ACCRUED_PAID",
+      "proposed_kind": "asked",
+      "gates": "** Employees may elect to use any available accrued paid leave.",
+      "source": "[OPTIONAL:** Employees may elect to use any available accrued paid leave.**]",
+      "signoff": {
+        "final_name": "IF_KS_ELECT_USE_AVAILABLE_ACCRUED_PAID",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

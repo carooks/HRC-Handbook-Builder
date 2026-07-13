@@ -1,0 +1,21 @@
+{
+  "state": "Utah",
+  "code": "UT",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_UT_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL**: All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_UT_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

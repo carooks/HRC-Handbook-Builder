@@ -1,0 +1,1076 @@
+{
+  "state": "Minnesota",
+  "code": "MN",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_MN_PERMITTED_RETURN_EMPLOYMENT_PART_TIME",
+      "proposed_kind": "asked",
+      "gates": "**Employees may be permitted to return to employment on a part-time basis during the leave",
+      "source": "[OPTIONAL: **Employees may be permitted to return to employment on a part-time basis durin"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_MINNESOTA_PREGNANCY_LACTATION_ACCOMMODATION",
+      "default_class": "cosmetic",
+      "desc": "the **Minnesota Pregnancy and Lactation Accommodation Notice**.",
+      "source": "[Insert the **Minnesota Pregnancy and Lactation Accommodation Notice**.]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_REASONABLE_TIME_PERIOD",
+      "default_class": "substantive",
+      "desc": "reasonable time period",
+      "source": "[insert reasonable time period]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_PERMITTED_RETURN_EMPLOYMENT_PART_TIME",
+      "proposed_kind": "asked",
+      "gates": "** Employees may be permitted to return to employment on a part-time basis during the leav",
+      "source": "[OPTIONAL:** Employees may be permitted to return to employment on a part-time basis durin"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_REASONABLE_TIME_PERIOD",
+      "default_class": "substantive",
+      "desc": "reasonable time period",
+      "source": "[insert reasonable time period]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_PERMITTED_RETURN_EMPLOYMENT_PART_TIME",
+      "proposed_kind": "asked",
+      "gates": "** Employees may be permitted to return to employment on a part-time basis during the leav",
+      "source": "[OPTIONAL:** Employees may be permitted to return to employment on a part-time basis durin"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_AMOUNT_PARENTAL_LEAVE_BIOLOGICAL_PARENTS",
+      "default_class": "substantive",
+      "desc": "amount of parental leave biological parents receive, if less than four weeks",
+      "source": "[or insert amount of parental leave biological parents receive, if less than four weeks]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_EMPLOYERS_COVERED_FEDERAL_FAMILY_MEDICAL",
+      "proposed_kind": "asked",
+      "gates": "** Where applicable and allowed by law, time off under this policy will run concurrently w",
+      "condition": "FOR EMPLOYERS COVERED BY THE FEDERAL FAMILY AND MEDICAL LEAV",
+      "source": "[OPTIONAL FOR EMPLOYERS COVERED BY THE FEDERAL FAMILY AND MEDICAL LEAVE ACT:** Where appli"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_REDUCE_PAY_AMOUNT_PAID_APPOINTING",
+      "proposed_kind": "asked",
+      "gates": "** The Company will reduce employees' pay by the amount paid by the appointing authority f",
+      "source": "[OPTIONAL:** The Company will reduce employees' pay by the amount paid by the appointing a"
+    },
+    {
+      "kind": "section_choice",
+      "name": "MN_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Minneapolis)\" through the block before \"Paid Sick Leave (St. Paul)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_MINNEAPOLIS",
+      "proposed_kind": "asked",
+      "gates": "** in Minneapolis",
+      "source": "[OPTIONAL:** in Minneapolis**]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_SMALLEST_INCREMENT_TIME_WHICH_PAID",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time in which employees are paid, not to exceed four h",
+      "source": "[insert the smallest increment of time in which employees are paid, not to exceed four hou"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_EITHER_NOTICE_SOON_PRACTICABLE_REASONABLE",
+      "default_class": "substantive",
+      "desc": "either: **notice as soon as practicable **OR **a reasonable amount of advance no",
+      "source": "[insert either: **notice as soon as practicable **OR **a reasonable amount of advance noti"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department ]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "MN_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (St. Paul)\" through the block before \"Time Off to Obtain a Restraining Order\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_ST_PAUL",
+      "proposed_kind": "asked",
+      "gates": "** in St. Paul",
+      "source": "[OPTIONAL:** in St. Paul**]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_SMALLEST_INCREMENT_TIME_WHICH_PAID",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time in which employees are paid, not to exceed four h",
+      "source": "[insert the smallest increment of time in which employees are paid, not to exceed four hou"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_EITHER_NOTICE_SOON_PRACTICABLE_REASONABLE",
+      "default_class": "substantive",
+      "desc": "either:** notice as soon as practicable **OR** a reasonable amount of advance no",
+      "source": "[insert either:** notice as soon as practicable **OR** a reasonable amount of advance noti"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert  name/contact details for appropriate company representative or department ]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_CITY_BLOOMINGTON_S_SICK_SAFE",
+      "default_class": "substantive",
+      "desc": "the City of Bloomington\u2019s** Sick and Safe Leave Notice of Employee Rights**.",
+      "source": "[Insert the City of Bloomington\u2019s** Sick and Safe Leave Notice of Employee Rights**.]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "MN_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Bloomington)\" through the block before \"Paid Sick Leave (Bloomington)\""
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "**For employees who become eligible for paid sick leave under this policy after the start ",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year: **For employees"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_OPTION_1_ANNUAL_GRANT_YEAR_END_CASH",
+      "proposed_kind": "choose_one",
+      "gates": "Annual Grant With Year-End Cash Out** The Company provides an annual grant of 48 hours of ",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - Annual Grant With Year-End Cash Out** The Company provides an annual grant of "
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_OPTION_2_ANNUAL_GRANT_NO_CARRYOVER_CASH",
+      "proposed_kind": "choose_one",
+      "gates": "Annual Grant, No Carryover or Cash Out** The Company provides an annual grant of 80 hours ",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - Annual Grant, No Carryover or Cash Out** The Company provides an annual grant "
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_MN_ANNUAL_GRANT_YEAR_END_CASH",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_MN_OPTION_1_ANNUAL_GRANT_YEAR_END_CASH}} Annual Grant With Year-End Cash Out** ",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following options, as applicable:** **{{#IF_MN_OPTION_1_ANNUAL_GRANT_YE"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_INSERT_OTHER_WRITTEN_ELECTRONIC_MATERIAL",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic material",
+      "source": "[OPTIONAL: **and **insert other written or electronic material]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_SMALLEST_INCREMENT_TIME_WHICH_PAID",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time in which employees are paid, not to exceed four h",
+      "source": "[insert the smallest increment of time in which employees are paid, not to exceed four hou"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "MN_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Bloomington)\" through the block before \"Paid Sick Leave\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_BLOOMINGTON",
+      "proposed_kind": "asked",
+      "gates": "** in Bloomington",
+      "source": "[OPTIONAL:** in Bloomington**]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_SMALLEST_INCREMENT_TIME_WHICH_PAID",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time in which employees are paid, not to exceed four h",
+      "source": "[insert the smallest increment of time in which employees are paid, not to exceed four hou"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "MN_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Eligible employees under this policy do not include individuals who are covered under a",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Eligible employees under this policy do not include individuals w"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "**For employees who become eligible for paid sick leave under this policy after the start ",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year: **For employees"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_OPTION_1_ANNUAL_GRANT_YEAR_END_CASH",
+      "proposed_kind": "choose_one",
+      "gates": "Annual Grant With Year-End Cash Out ** The Company provides an annual grant of 48 hours of",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - Annual Grant With Year-End Cash Out ** The Company provides an annual grant of"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "**For employees who become eligible for paid sick leave under this policy after the start ",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year: **For employees"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_OPTION_2_ANNUAL_GRANT_NO_CARRYOVER_CASH",
+      "proposed_kind": "choose_one",
+      "gates": "Annual Grant, No Carryover or Cash Out** The Company provides an annual grant of 80 hours ",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - Annual Grant, No Carryover or Cash Out** The Company provides an annual grant "
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_MN_ANNUAL_GRANT_YEAR_END_CASH",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_MN_OPTION_1_ANNUAL_GRANT_YEAR_END_CASH}} Annual Grant With Year-End Cash Out **",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_MN_OPTION_1_ANNUAL_GRANT"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_INSERT_OTHER_WRITTEN_ELECTRONIC_MATERIAL",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic material",
+      "source": "[OPTIONAL: **and **insert other written or electronic material]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_SMALLEST_INCREMENT_TIME_WHICH_PAID",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time in which employees are paid, not to exceed four h",
+      "source": "[insert the smallest increment of time in which employees are paid, not to exceed four hou"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NOTICE_SOON_PRACTICABLE_REASONABLE_AMOUNT",
+      "default_class": "substantive",
+      "desc": "**notice as soon as practicable **or **a reasonable amount of advance notice**",
+      "source": "[insert **notice as soon as practicable **or **a reasonable amount of advance notice**]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "MN_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Earned Sick and Safe Time Notice of Employee Right\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Eligible employees under this policy do not include individuals who are covered under a",
+      "condition": "applicable",
+      "source": "[Insert if applicable:** Eligible employees under this policy do not include individuals w"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_SMALLEST_INCREMENT_TIME_WHICH_PAID",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time in which employees are paid, not to exceed four h",
+      "source": "[insert the smallest increment of time in which employees are paid, not to exceed four hou"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NOTICE_SOON_PRACTICABLE_REASONABLE_AMOUNT",
+      "default_class": "substantive",
+      "desc": "**notice as soon as practicable **or **a reasonable amount of advance notice**",
+      "source": "[insert **notice as soon as practicable **or **a reasonable amount of advance notice**]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_STATE_MINNESOTA_S_EARNED_SICK",
+      "default_class": "substantive",
+      "desc": "the State of Minnesota\u2019s **Earned Sick and Safe Time Employee Notice**.",
+      "source": "[Insert the State of Minnesota\u2019s **Earned Sick and Safe Time Employee Notice**.]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_CITY_MINNEAPOLIS_LABOR_EMPLOYMENT_RIGHTS",
+      "default_class": "cosmetic",
+      "desc": "the City of Minneapolis **Labor and Employment Rights Notice**.",
+      "source": "[Insert the City of Minneapolis **Labor and Employment Rights Notice**.]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "MN_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Minneapolis)\" through the block before \"Sick and Safe Time Notice of Employee Rights Handb\""
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_OPTION_1_ANNUAL_GRANT_YEAR_END_CASH",
+      "proposed_kind": "choose_one",
+      "gates": "Annual Grant With Year-End Cash Out ** The Company provides an annual grant of 48 hours of",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - Annual Grant With Year-End Cash Out ** The Company provides an annual grant of"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_OPTION_2_ANNUAL_GRANT_NO_CARRYOVER_CASH",
+      "proposed_kind": "choose_one",
+      "gates": "Annual Grant, No Carryover or Cash Out ** The Company provides an annual grant of 80 hours",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - Annual Grant, No Carryover or Cash Out ** The Company provides an annual grant"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_MN_ANNUAL_GRANT_YEAR_END_CASH",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_MN_OPTION_1_ANNUAL_GRANT_YEAR_END_CASH}} Annual Grant With Year-End Cash Out **",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following options, as applicable:** **{{#IF_MN_OPTION_1_ANNUAL_GRANT_YE"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_INSERT_OTHER_WRITTEN_ELECTRONIC_MATERIAL",
+      "proposed_kind": "asked",
+      "gates": "**and** insert other written or electronic material",
+      "source": "[OPTIONAL: **and** insert other written or electronic material]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_SMALLEST_INCREMENT_TIME_WHICH_PAID",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time in which employees are paid, not to exceed four h",
+      "source": "[insert the smallest increment of time in which employees are paid, not to exceed four hou"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_EITHER_NOTICE_SOON_PRACTICABLE_REASONABLE",
+      "default_class": "substantive",
+      "desc": "either: **notice as soon as practicable **OR **a reasonable amount of advance no",
+      "source": "[insert either: **notice as soon as practicable **OR **a reasonable amount of advance noti"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department ]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_CITY_ST_PAUL_S_EARNED",
+      "default_class": "substantive",
+      "desc": "the City of St. Paul\u2019s **Earned Sick and Safe Time Employee Notice**.",
+      "source": "[Insert the City of St. Paul\u2019s **Earned Sick and Safe Time Employee Notice**.]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "MN_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (St. Paul)\" through the block before \"Paid Family and Medical Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_OPTION_1_ANNUAL_GRANT_YEAR_END_CASH",
+      "proposed_kind": "choose_one",
+      "gates": "Annual Grant With Year-End Cash Out ** The Company provides an annual grant of 48 hours of",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - Annual Grant With Year-End Cash Out ** The Company provides an annual grant of"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_OPTION_2_ANNUAL_GRANT_NO_CARRYOVER_CASH",
+      "proposed_kind": "choose_one",
+      "gates": "Annual Grant, No Carryover or Cash Out ** The Company provides an annual grant of 80 hours",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - Annual Grant, No Carryover or Cash Out ** The Company provides an annual grant"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_MN_ANNUAL_GRANT_YEAR_END_CASH",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_MN_OPTION_1_ANNUAL_GRANT_YEAR_END_CASH}} Annual Grant With Year-End Cash Out **",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following options, as applicable:** **{{#IF_MN_OPTION_1_ANNUAL_GRANT_YE"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_SMALLEST_INCREMENT_TIME_WHICH_PAID",
+      "default_class": "substantive",
+      "desc": "the smallest increment of time in which employees are paid, not to exceed four h",
+      "source": "[insert the smallest increment of time in which employees are paid, not to exceed four hou"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NOTICE_SOON_PRACTICABLE_REASONABLE_AMOUNT",
+      "default_class": "substantive",
+      "desc": "** notice as soon as practicable **or** a reasonable amount of advance notice**",
+      "source": "[insert** notice as soon as practicable **or** a reasonable amount of advance notice**]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_INCREMENT_EMPLOYER_USES_ACCOUNT_USE",
+      "default_class": "substantive",
+      "desc": "increment the employer uses to account for use of other forms of leave, up to on",
+      "source": "[ insert increment the employer uses to account for use of other forms of leave, up to one"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_EMPLOYER_S_LIMIT_INTERMITTENT_PFML",
+      "default_class": "substantive",
+      "desc": "employer's limit on intermittent PFML, which must be at least 480 hours",
+      "source": "[ insert employer's limit on intermittent PFML, which must be at least 480 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "method and contact details for providing written notice",
+      "source": "[insert method and contact details for providing written notice]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_OPTION_1_HOWEVER_PROVIDED_PAID_TIME_OFF",
+      "proposed_kind": "choose_one",
+      "gates": "**However, Company-provided paid time off, including **{{MN_E_G_VACATION_SICK_LEAVE}}**, i",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - **However, Company-provided paid time off, including **{{MN_E_G_VACATION_SICK_"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_OPTION_2_CHOOSE_USE_PROVIDED_PAID_TIME",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may choose to use Company-provided paid time off, including **{{MN_E_G_VACATIO",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - **Employees may choose to use Company-provided paid time off, including **{{MN"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_MN_HOWEVER_PROVIDED_PAID_TIME_OFF",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_MN_OPTION_1_HOWEVER_PROVIDED_PAID_TIME_OFF}} **However, Company-provided paid t",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_MN_OPTION_1_HOWEVER_PROV"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+      "proposed_kind": "derived",
+      "gates": "** the federal Family and Medical Leave Act,**",
+      "condition": "employers with covered by the federal Family and Medical Leave Ac",
+      "source": "[insert for employers covered by the federal Family and Medical Leave Act (Fed-FMLA):** th"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_APPLICABLE_E_G_SHORT_TERM",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g., short-term disability insurance, paid parental leave, paid ",
+      "source": "[insert as applicable, e.g., short-term disability insurance, paid parental leave, paid fa"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_EMPLOYERS_OFFER_SHORT_TERM_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided disability plan or paid family and medical leave progra",
+      "condition": "for employers that offer short-term disability, paid parenta",
+      "source": "[OPTIONAL for employers that offer short-term disability, paid parental leave, etc.:** The"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "MN_LINK_LOCATION_WHERE_CAN_ACCESS",
+      "default_class": "cosmetic",
+      "desc": "link or location where employees can access the notice",
+      "source": "[insert link or location where employees can access the notice]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MN_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]"
+    }
+  ],
+  "unresolved": []
+}

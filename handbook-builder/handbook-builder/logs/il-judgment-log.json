@@ -1,0 +1,1272 @@
+{
+  "state": "Illinois",
+  "code": "IL",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_IL_FORM_PROVIDED",
+      "proposed_kind": "asked",
+      "gates": "on a form provided by the\r\nCompany",
+      "source": "[OPTIONAL**: on a form provided by the\r\nCompany**]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_PERSON_DEPARTMENT_RESPONSIBLE_MAINTAINING_PE",
+      "default_class": "substantive",
+      "desc": "the person or department\r\nresponsible for maintaining personnel records, such as",
+      "source": "[insert the person or department\r\nresponsible for maintaining personnel records, such as H"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_RELEVANT_WATCHMEN_SECURITY_GUARDS_WORKING",
+      "default_class": "substantive",
+      "desc": "all that are relevant**:\r\nwatchmen or security guards, employees working in agri",
+      "source": "[insert all that are relevant**:\r\nwatchmen or security guards, employees working in agricu"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_WRITTEN_EMPLOYER_POLICIES_GOVERNING_CELL",
+      "default_class": "substantive",
+      "desc": "written employer policies governing employee cell phone use during work hours,\r\n",
+      "source": "[insert\r\nwritten employer policies governing employee cell phone use during work hours,\r\ns"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_RETAIN_STILL_CHARGED",
+      "default_class": "cosmetic",
+      "desc": "**retain **OR\r\n**still be charged**",
+      "source": "[insert: **retain **OR\r\n**still be charged**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_MINOR_WHO_17_YEARS_AGE",
+      "proposed_kind": "asked",
+      "gates": "** Minor employees who are 17 years of age or older\r\nmay donate blood, if the donation is ",
+      "source": "[OPTIONAL:** Minor employees who are 17 years of age or older\r\nmay donate blood, if the do"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_FAMILY_BEREAVEMENT_LEAVE_LAW",
+      "default_class": "substantive",
+      "desc": "name of family\r\nbereavement leave law policy (e.g., Illinois Family Bereavement ",
+      "source": "[insert name of family\r\nbereavement leave law policy (e.g., Illinois Family Bereavement Le"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_FAMILY_BEREAVEMENT_LEAVE_LAW",
+      "default_class": "substantive",
+      "desc": "name of family bereavement leave law policy (e.g., Illinois Family Bereavement\r\n",
+      "source": "[insert\r\nname of family bereavement leave law policy (e.g., Illinois Family Bereavement\r\nL"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_FAMILY_BEREAVEMENT_LEAVE_LAW",
+      "default_class": "substantive",
+      "desc": "name of family bereavement leave law policy (e.g., Illinois Family\r\nBereavement ",
+      "source": "[insert name of family bereavement leave law policy (e.g., Illinois Family\r\nBereavement Le"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_POLICY_E_G_BEREAVEMENT",
+      "default_class": "cosmetic",
+      "desc": "name of policy (e.g., Bereavement Policy)",
+      "source": "[insert\r\nname of policy (e.g., Bereavement Policy)]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_LEAVE_BEREAVEMENT_ACTIVITIES_UNDER_POLICY",
+      "proposed_kind": "asked",
+      "gates": "** Leave for bereavement activities under\r\nthis policy will run concurrently with leave un",
+      "source": "[OPTIONAL:** Leave for bereavement activities under\r\nthis policy will run concurrently wit"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_POLICY_E_G_BEREAVEMENT",
+      "default_class": "cosmetic",
+      "desc": "name of policy (e.g., Bereavement Policy)",
+      "source": "[insert\r\nname of policy (e.g., Bereavement Policy)]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_LEAVE_BEREAVEMENT_ACTIVITIES_UNDER_POLICY",
+      "proposed_kind": "asked",
+      "gates": "** Leave for bereavement activities under\r\nthis policy will run concurrently with leave un",
+      "source": "[OPTIONAL:** Leave for bereavement activities under\r\nthis policy will run concurrently wit"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact\r\ndetails for appropriate company representative or department",
+      "source": "[insert name/contact\r\ndetails for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_LEAVE_UNDER_POLICY_RUN_CONCURRENTLY",
+      "proposed_kind": "asked",
+      "gates": "**Leave\r\nunder this policy will run concurrently with leave under the Company's\r\nBereaveme",
+      "source": "[OPTIONAL: **Leave\r\nunder this policy will run concurrently with leave under the Company's"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_FORMS_PAID_UNPAID_LEAVE_E",
+      "default_class": "substantive",
+      "desc": "forms of paid or unpaid leave, e.g., accrued vacation, paid time off (PTO),\r\nfam",
+      "source": "[insert\r\nforms of paid or unpaid leave, e.g., accrued vacation, paid time off (PTO),\r\nfami"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_POLICY_E_G_BEREAVEMENT",
+      "default_class": "cosmetic",
+      "desc": "name of policy (e.g., Bereavement Policy)",
+      "source": "[insert\r\nname of policy (e.g., Bereavement Policy)]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_LEAVE_BEREAVEMENT_ACTIVITIES_UNDER_POLICY",
+      "proposed_kind": "asked",
+      "gates": "** Leave for bereavement activities under\r\nthis policy will run concurrently with leave un",
+      "source": "[OPTIONAL:** Leave for bereavement activities under\r\nthis policy will run concurrently wit"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate\r\ncompany representative",
+      "source": "[insert name/contact details for appropriate\r\ncompany representative]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "IL_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; human must confirm extent",
+      "source": "[Accrual Method]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_CHICAGO",
+      "proposed_kind": "asked",
+      "gates": "**in Chicago",
+      "source": "[OPTIONAL:\r\n**in Chicago**]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year, otherwise, delete this\r\ndefin",
+      "source": "[insert\r\ndefinition if anything other than a calendar year, otherwise, delete this\r\ndefini"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_METHOD_WHICH_REVIEW_AVAILABLE_E",
+      "default_class": "substantive",
+      "desc": "method by which review is available,\r\ne.g., employee paystubs",
+      "source": "[insert method by which review is available,\r\ne.g., employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_30TH",
+      "default_class": "substantive",
+      "desc": "a number up to 30th",
+      "source": "[insert\r\na number up to 30th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{IL_NUMBER_UP_30TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{IL_NUMBER_UP_30TH}}** calendar day of e"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_ONLY_USE_SICK_LEAVE_DURING",
+      "proposed_kind": "asked",
+      "gates": "**Employees may only use sick leave during their\r\nregular work week.",
+      "source": "[OPTIONAL: **Employees may only use sick leave during their\r\nregular work week.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_TWO",
+      "default_class": "substantive",
+      "desc": "a number up to two",
+      "source": "[insert a number up to two]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate\r\ncompany representative or department",
+      "source": "[insert name/contact details for appropriate\r\ncompany representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company\r\nrepresentative/department",
+      "source": "[insert name/contact details for appropriate company\r\nrepresentative/department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or\r\nse",
+      "source": "[insert\r\nreasonable procedures for providing notice, e.g., calling an absence line or\r\nsen"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_OTHER_TYPES_PAID_LEAVE_E",
+      "default_class": "substantive",
+      "desc": "other types of paid leave, e.g., vacation or Chicago Paid Leave",
+      "source": "[insert\r\nother types of paid leave, e.g., vacation or Chicago Paid Leave]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert\r\nthe timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_INCLUDE_APPLICABLE_PURSUANT_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** Pursuant to the Company's\r\ntimekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** Pursuant to the Company's\r\ntimekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate\r\nrepresentative/department",
+      "source": "[insert name/contact details for appropriate\r\nrepresentative/department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_HOWEVER_LEAVE_UNDER_POLICY_RUN",
+      "proposed_kind": "asked",
+      "gates": "**However, leave\r\nunder this policy will run concurrently with leave\r\nunder the Company's ",
+      "source": "[OPTIONAL: **However, leave\r\nunder this policy will run concurrently with leave\r\nunder the"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_POLICY_E_G_ILLINOIS",
+      "default_class": "substantive",
+      "desc": "name of policy, e.g.,** Illinois Family\r\nBereavement Leave",
+      "source": "[insert\r\nname of policy, e.g.,** Illinois Family\r\nBereavement Leave]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_HOWEVER_LEAVE_UNDER_POLICY_RUN",
+      "proposed_kind": "asked",
+      "gates": "**However, leave under this policy will run concurrently with leave\r\nunder the Company\u2019s B",
+      "source": "[OPTIONAL:\r\n**However, leave under this policy will run concurrently with leave\r\nunder the"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_POLICY_E_G_ILLINOIS",
+      "default_class": "substantive",
+      "desc": "name of policy, e.g., Illinois Family Bereavement Leave",
+      "source": "[insert\r\nname of policy, e.g., Illinois Family Bereavement Leave]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "IL_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; human must confirm extent",
+      "source": "[Lump Sum Method]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_WHO_NOT_COVERED_E_G",
+      "default_class": "substantive",
+      "desc": "employees who are not covered (e.g., employees who are eligible under either\r\nth",
+      "source": "[insert\r\nemployees who are not covered (e.g., employees who are eligible under either\r\nthe"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_EXCEPT_IL_WHO_NOT_COVERED",
+      "proposed_kind": "asked",
+      "gates": "** , except for **{{IL_WHO_NOT_COVERED_E_G}}",
+      "source": "[OPTIONAL:** , except for **{{IL_WHO_NOT_COVERED_E_G}}]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_USING_PRORATED_OPTION_BELOW",
+      "proposed_kind": "asked",
+      "gates": "**up to**",
+      "condition": "using prorated\r\noption below",
+      "source": "[insert if using prorated\r\noption below: **up to**]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything\r\nother than a calendar year. Otherwise, delete this defin",
+      "source": "[insert definition if anything\r\nother than a calendar year. Otherwise, delete this definit"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_USING_PRORATED_OPTION",
+      "proposed_kind": "asked",
+      "gates": "**However,\r\nthe Company will grant a prorated amount of paid leave to part-time employees\r",
+      "condition": "using prorated option",
+      "source": "[Insert if using prorated option: **However,\r\nthe Company will grant a prorated amount of "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "asked",
+      "gates": "**For employees who become eligible for paid leave under this\r\npolicy after the start of t",
+      "condition": "using a benefit year other than an anniversary\r\nyear",
+      "source": "[Insert if using a benefit year other than an anniversary\r\nyear: **For employees who becom"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_METHOD_WHICH_REVIEW_AVAILABLE_E",
+      "default_class": "substantive",
+      "desc": "method by which review is available\r\n(e.g., employee paystubs)",
+      "source": "[insert method by which review is available\r\n(e.g., employee paystubs)]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "number up to 90th",
+      "source": "[insert number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_CANNOT_USE_PAID_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "**cannot use paid leave until\r\ntheir **{{IL_NUMBER_UP_90TH}}** calendar day of employment\r",
+      "source": "[OPTIONAL: **cannot use paid leave until\r\ntheir **{{IL_NUMBER_UP_90TH}}** calendar day of "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_ONLY_USE_PAID_LEAVE_DURING",
+      "proposed_kind": "asked",
+      "gates": "** Employees\r\nmay only use paid leave during their known or anticipated work schedule.",
+      "source": "[OPTIONAL:** Employees\r\nmay only use paid leave during their known or anticipated work sch"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_MINIMUM_INITIAL_INCREMENT_LEAVE_NOT",
+      "default_class": "substantive",
+      "desc": "minimum initial increment of leave, not to exceed two hours",
+      "source": "[insert\r\nminimum initial increment of leave, not to exceed two hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_REASONABLE_PROCEDURES_PROVIDING_NOTICE_WHICH",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, which must include oral and\r\nwritten",
+      "source": "[insert reasonable procedures for providing notice, which must include oral and\r\nwritten o"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert\r\nthe timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_INCLUDE_APPLICABLE_PURSUANT_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** Pursuant to the Company\u2019s\r\ntimekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** Pursuant to the Company\u2019s\r\ntimekeeping policies, emplo"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_GENERAL_NOT_REQUIRE_DOCUMENTATION_CERTIFICAT",
+      "proposed_kind": "asked",
+      "gates": "**In general, the Company will not require\r\ndocumentation or certification as proof or in ",
+      "source": "[OPTIONAL: **In general, the Company will not require\r\ndocumentation or certification as p"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert\r\nname/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "IL_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; human must confirm extent",
+      "source": "[Accrual Method]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_WHO_NOT_COVERED_E_G",
+      "default_class": "substantive",
+      "desc": "employees who are not covered (e.g., employees who are eligible under either\r\nth",
+      "source": "[insert\r\nemployees who are not covered (e.g., employees who are eligible under either\r\nthe"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_EXCEPT_IL_WHO_NOT_COVERED",
+      "proposed_kind": "asked",
+      "gates": "** , except for **{{IL_WHO_NOT_COVERED_E_G}}",
+      "source": "[OPTIONAL:** , except for **{{IL_WHO_NOT_COVERED_E_G}}]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year.\r\nOtherwise, delete this defin",
+      "source": "[insert definition if anything other than a calendar year.\r\nOtherwise, delete this definit"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_NO_LOWER_40",
+      "default_class": "substantive",
+      "desc": "number no lower than 40",
+      "source": "[insert number no lower than 40]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_METHOD_WHICH_REVIEW_AVAILABLE_E",
+      "default_class": "substantive",
+      "desc": "method by which review is available (e.g., employee\r\npaystubs)",
+      "source": "[insert method by which review is available (e.g., employee\r\npaystubs)]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "number up to 90th",
+      "source": "[insert\r\nnumber up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_CANNOT_USE_PAID_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "**cannot use paid leave until their **{{IL_NUMBER_UP_90TH}}** calendar day of employment w",
+      "source": "[OPTIONAL: **cannot use paid leave until their **{{IL_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_ONLY_USE_PAID_LEAVE_DURING",
+      "proposed_kind": "asked",
+      "gates": "**\r\nEmployees may only use paid leave during their known or anticipated work\r\nschedule.",
+      "source": "[OPTIONAL:**\r\nEmployees may only use paid leave during their known or anticipated work\r\nsc"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_MINIMUM_INITIAL_INCREMENT_LEAVE_NOT",
+      "default_class": "substantive",
+      "desc": "minimum initial increment of leave, not to exceed two hours",
+      "source": "[insert\r\nminimum initial increment of leave, not to exceed two hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_REASONABLE_PROCEDURES_PROVIDING_NOTICE_WHICH",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, which must include oral and\r\nwritten",
+      "source": "[insert reasonable procedures for providing notice, which must include oral and\r\nwritten o"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert\r\nthe timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_INCLUDE_APPLICABLE_PURSUANT_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** Pursuant to the Company\u2019s\r\ntimekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** Pursuant to the Company\u2019s\r\ntimekeeping policies, emplo"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_GENERAL_NOT_REQUIRE_DOCUMENTATION_CERTIFICAT",
+      "proposed_kind": "asked",
+      "gates": "** In general, the Company will not require\r\ndocumentation or certification as proof or in",
+      "source": "[OPTIONAL:** In general, the Company will not require\r\ndocumentation or certification as p"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert\r\nname/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "IL_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; human must confirm extent",
+      "source": "[Lump Sum Method]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_WHO_NOT_COVERED_E_G",
+      "default_class": "substantive",
+      "desc": "employees who are not covered (e.g., employees who are covered under the\r\nChicag",
+      "source": "[insert\r\nemployees who are not covered (e.g., employees who are covered under the\r\nChicago"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_EXCEPT_IL_WHO_NOT_COVERED",
+      "proposed_kind": "asked",
+      "gates": "**, except for **{{IL_WHO_NOT_COVERED_E_G}}",
+      "source": "[OPTIONAL: **, except for **{{IL_WHO_NOT_COVERED_E_G}}]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a\r\ncalendar year. Otherwise, delete this defin",
+      "source": "[insert definition if anything other than a\r\ncalendar year. Otherwise, delete this definit"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "asked",
+      "gates": "**\r\nFor employees who become eligible for paid leave under this policy after the\r\nstart of",
+      "condition": "using a benefit year other than an anniversary year",
+      "source": "[Insert if using a benefit year other than an anniversary year:**\r\nFor employees who becom"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_METHOD_WHICH_REVIEW_AVAILABLE_E",
+      "default_class": "substantive",
+      "desc": "method by which review is available (e.g., employee\r\npaystubs)",
+      "source": "[insert method by which review is available (e.g., employee\r\npaystubs)]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[ insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_CANNOT_USE_PAID_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use paid leave until their **{{IL_NUMBER_UP_90TH}}**\r\ncalendar day of employment",
+      "source": "[OPTIONAL:** cannot use paid leave until their **{{IL_NUMBER_UP_90TH}}**\r\ncalendar day of "
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert\r\na number up to two hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact\r\ndetails for appropriate representative or department",
+      "source": "[insert name/contact\r\ndetails for appropriate representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate representative or department",
+      "source": "[insert\r\nname/contact details for appropriate representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_REASONABLE_PROCEDURES_PROVIDING_NOTICE_WHICH",
+      "default_class": "cosmetic",
+      "desc": "reasonable\r\nprocedures for providing notice, which must include oral and written",
+      "source": "[insert reasonable\r\nprocedures for providing notice, which must include oral and written o"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_OTHER_FORMS_LEAVE_AVAILABLE_E",
+      "default_class": "substantive",
+      "desc": "other forms of leave available,\r\ne.g., vacation",
+      "source": "[insert other forms of leave available,\r\ne.g., vacation]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the\r\nCompany\u2019s timekeeping policies, employees sho",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the\r\nCompany\u2019s timekeeping policies, empl"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_GENERAL_NOT_REQUIRE_DOCUMENTATION_CERTIFICAT",
+      "proposed_kind": "asked",
+      "gates": "**In general, the Company will not require\r\ndocumentation or certification as proof or in ",
+      "source": "[OPTIONAL: **In general, the Company will not require\r\ndocumentation or certification as p"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate representative or department",
+      "source": "[insert\r\nname/contact details for appropriate representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "IL_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; human must confirm extent",
+      "source": "[Accrual Method]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_WHO_NOT_COVERED_E_G",
+      "default_class": "substantive",
+      "desc": "employees who are not covered (e.g., employees who are\r\ncovered under the Chicag",
+      "source": "[insert employees who are not covered (e.g., employees who are\r\ncovered under the Chicago "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_EXCEPT_IL_WHO_NOT_COVERED",
+      "proposed_kind": "asked",
+      "gates": "**, except\r\nfor **{{IL_WHO_NOT_COVERED_E_G}}",
+      "source": "[OPTIONAL: **, except\r\nfor **{{IL_WHO_NOT_COVERED_E_G}}]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year.\r\nOtherwise, delete this defin",
+      "source": "[insert definition if anything other than a calendar year.\r\nOtherwise, delete this definit"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_NO_LOWER_40",
+      "default_class": "substantive",
+      "desc": "number no lower than 40",
+      "source": "[insert number no lower than 40]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_METHOD_WHICH_REVIEW_AVAILABLE_E",
+      "default_class": "substantive",
+      "desc": "method by which review is available (e.g., employee\r\npaystubs)",
+      "source": "[insert method by which review is available (e.g., employee\r\npaystubs)]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[ insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_CANNOT_USE_PAID_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use paid leave until their **{{IL_NUMBER_UP_90TH}}** calendar\r\nday of employment",
+      "source": "[OPTIONAL:** cannot use paid leave until their **{{IL_NUMBER_UP_90TH}}** calendar\r\nday of "
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert\r\na number up to two hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact\r\ndetails for appropriate representative or department",
+      "source": "[insert name/contact\r\ndetails for appropriate representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate representative or department",
+      "source": "[insert\r\nname/contact details for appropriate representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_REASONABLE_PROCEDURES_PROVIDING_NOTICE_WHICH",
+      "default_class": "cosmetic",
+      "desc": "reasonable\r\nprocedures for providing notice, which must include oral and written",
+      "source": "[insert reasonable\r\nprocedures for providing notice, which must include oral and written o"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_OTHER_FORMS_LEAVE_AVAILABLE_E",
+      "default_class": "substantive",
+      "desc": "other forms of leave available,\r\ne.g., vacation",
+      "source": "[insert other forms of leave available,\r\ne.g., vacation]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_INCLUDE_APPLICABLE_ACCORDING_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** According to the\r\nCompany\u2019s timekeeping policies, employees sho",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** According to the\r\nCompany\u2019s timekeeping policies, empl"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_GENERAL_NOT_REQUIRE_DOCUMENTATION_CERTIFICAT",
+      "proposed_kind": "asked",
+      "gates": "**In general, the Company will not require\r\ndocumentation or certification as proof or in ",
+      "source": "[OPTIONAL: **In general, the Company will not require\r\ndocumentation or certification as p"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert\r\nname/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_COOK_COUNTY_S_PAID_LEAVE",
+      "default_class": "substantive",
+      "desc": "Cook County\u2019s Paid\r\nLeave Notice.",
+      "source": "[Insert Cook County\u2019s Paid\r\nLeave Notice.]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_STATE_ILLINOIS_PAID_LEAVE_WORKERS",
+      "default_class": "substantive",
+      "desc": "the State of Illinois\u2019 Paid\r\nLeave for All Workers Act Notice.",
+      "source": "[Insert the State of Illinois\u2019 Paid\r\nLeave for All Workers Act Notice.]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "IL_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; human must confirm extent",
+      "source": "[Accrual Method]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_CHICAGO",
+      "proposed_kind": "asked",
+      "gates": "**in Chicago",
+      "source": "[OPTIONAL:\r\n**in Chicago**]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert\r\nname/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_METHOD_WHICH_REVIEW_AVAILABLE_E",
+      "default_class": "substantive",
+      "desc": "method by which review is\r\navailable, e.g. employee paystubs",
+      "source": "[insert method by which review is\r\navailable, e.g. employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[ insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_CANNOT_USE_PAID_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use paid leave until their **{{IL_NUMBER_UP_90TH}}** calendar\r\nday of employment",
+      "source": "[OPTIONAL:** cannot use paid leave until their **{{IL_NUMBER_UP_90TH}}** calendar\r\nday of "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_ONLY_USE_PAID_LEAVE_DURING",
+      "proposed_kind": "asked",
+      "gates": "**Employees may only use paid leave during\r\ntheir regular work week.",
+      "source": "[OPTIONAL: **Employees may only use paid leave during\r\ntheir regular work week.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_FOUR_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to four hours",
+      "source": "[insert a number up to four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company\r\nrepresentative or department",
+      "source": "[insert name/contact details for appropriate company\r\nrepresentative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert\r\nname/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence\r\nline or se",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence\r\nline or send"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TITLE_CONTACT_INFORMATION_APPROPRIATE_REPRES",
+      "default_class": "cosmetic",
+      "desc": "title and/or contact information for appropriate company representative (e.g.,\r\n",
+      "source": "[insert\r\ntitle and/or contact information for appropriate company representative (e.g.,\r\nd"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TITLE_CONTACT_INFORMATION_APPROPRIATE_REPRES",
+      "default_class": "cosmetic",
+      "desc": "title and/or\r\ncontact information for appropriate company representative (e.g., ",
+      "source": "[insert title and/or\r\ncontact information for appropriate company representative (e.g., di"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_OTHER_TYPES_PAID_LEAVE_E",
+      "default_class": "substantive",
+      "desc": "other types of paid leave, e.g., vacation or paid sick\r\nleave",
+      "source": "[insert other types of paid leave, e.g., vacation or paid sick\r\nleave]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert\r\nthe timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_INCLUDE_APPLICABLE_PURSUANT_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** Pursuant to the Company\u2019s\r\ntimekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** Pursuant to the Company\u2019s\r\ntimekeeping policies, emplo"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_GENERAL_NOT_REQUIRE_DOCUMENTATION_CERTIFICAT",
+      "proposed_kind": "asked",
+      "gates": "**In general, the Company will not require\r\ndocumentation or certification as proof or in ",
+      "source": "[OPTIONAL: **In general, the Company will not require\r\ndocumentation or certification as p"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_50_FEWER_ELIGIBLE",
+      "proposed_kind": "derived",
+      "gates": "** The\r\nCompany does not pay employees for unused paid leave at any time, including\r\nupon ",
+      "condition": "employers with 50 or fewer eligible employees",
+      "source": "[Insert for employers with 50 or fewer eligible employees:** The\r\nCompany does not pay emp"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_50_ELIGIBLE",
+      "proposed_kind": "derived",
+      "gates": "** The\r\nCompany will pay employees for any accrued but unused paid leave upon\r\nseparation ",
+      "condition": "employers with >50 eligible employees",
+      "source": "[Insert for employers with >50 eligible employees:** The\r\nCompany will pay employees for a"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative/department",
+      "source": "[insert\r\nname/contact details for appropriate company representative/department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "IL_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; human must confirm extent",
+      "source": "[Lump Sum Method]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year.\r\nOtherwise, delete this defin",
+      "source": "[insert definition if anything other than a calendar year.\r\nOtherwise, delete this definit"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid leave under this\r\npolicy after the start of ",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY\r\nYE",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY\r\nYEAR:** For employee"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert\r\nname/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_METHOD_WHICH_REVIEW_AVAILABLE_E",
+      "default_class": "substantive",
+      "desc": "method by which review is available, e.g.\r\nemployee paystubs",
+      "source": "[insert method by which review is available, e.g.\r\nemployee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to\r\n90th",
+      "source": "[ insert a number up to\r\n90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_CANNOT_USE_PAID_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** Employees cannot use paid leave until their **{{IL_NUMBER_UP_90TH}}** calendar day of e",
+      "source": "[OPTIONAL:** Employees cannot use paid leave until their **{{IL_NUMBER_UP_90TH}}** calenda"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_ONLY_USE_PAID_LEAVE_DURING",
+      "proposed_kind": "asked",
+      "gates": "**Employees may only use paid leave during their\r\nregular work week.",
+      "source": "[OPTIONAL: **Employees may only use paid leave during their\r\nregular work week.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_FOUR_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to four hours",
+      "source": "[insert a number up to four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company\r\nrepresentative or department",
+      "source": "[insert name/contact details for appropriate company\r\nrepresentative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert\r\nname/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence\r\nline or se",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence\r\nline or send"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TITLE_CONTACT_INFORMATION_APPROPRIATE_REPRES",
+      "default_class": "cosmetic",
+      "desc": "title and/or contact information for\r\nappropriate company representative (e.g., ",
+      "source": "[insert title and/or contact information for\r\nappropriate company representative (e.g., di"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TITLE_CONTACT_INFORMATION_APPROPRIATE_REPRES",
+      "default_class": "cosmetic",
+      "desc": "title and/or\r\ncontact information for appropriate company representative (e.g., ",
+      "source": "[insert title and/or\r\ncontact information for appropriate company representative (e.g., di"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_OTHER_TYPES_PAID_LEAVE_E",
+      "default_class": "substantive",
+      "desc": "other types of paid leave, e.g., vacation or paid sick\r\nleave",
+      "source": "[insert other types of paid leave, e.g., vacation or paid sick\r\nleave]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert\r\nthe timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_INCLUDE_APPLICABLE_PURSUANT_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** Pursuant to the Company\u2019s\r\ntimekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** Pursuant to the Company\u2019s\r\ntimekeeping policies, emplo"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_GENERAL_NOT_REQUIRE_DOCUMENTATION_CERTIFICAT",
+      "proposed_kind": "asked",
+      "gates": "**In general, the Company will not require\r\ndocumentation or certification as proof or in ",
+      "source": "[OPTIONAL: **In general, the Company will not require\r\ndocumentation or certification as p"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_50_FEWER_ELIGIBLE",
+      "proposed_kind": "derived",
+      "gates": "**\r\nThe Company does not pay employees for unused paid leave at any time, including\r\nupon ",
+      "condition": "employers with 50 or fewer eligible employees",
+      "source": "[Insert for employers with 50 or fewer eligible employees:**\r\nThe Company does not pay emp"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_50_ELIGIBLE",
+      "proposed_kind": "derived",
+      "gates": "** The\r\nCompany will pay employees for any unused paid leave upon separation from\r\nemploym",
+      "condition": "employers with >50 eligible employees",
+      "source": "[Insert for employers with >50 eligible employees:** The\r\nCompany will pay employees for a"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative/department",
+      "source": "[insert\r\nname/contact details for appropriate company representative/department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "IL_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum\r\nMethod",
+      "note": "section-level choose-one; human must confirm extent",
+      "source": "[Lump Sum\r\nMethod]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year,\r\notherwise, delete this defin",
+      "source": "[insert definition if anything other than a calendar year,\r\notherwise, delete this definit"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "**For employees who become eligible for sick leave under this\r\npolicy after the start of t",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY\r\nYE",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY\r\nYEAR: **For employee"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_METHOD_WHICH_REVIEW_AVAILABLE_E",
+      "default_class": "substantive",
+      "desc": "method by which review is available, e.g.,\r\nemployee paystubs",
+      "source": "[insert method by which review is available, e.g.,\r\nemployee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_30TH",
+      "default_class": "substantive",
+      "desc": "a number up to 30th",
+      "source": "[ insert a number up to 30th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_ONLY_USE_SICK_LEAVE_DURING",
+      "proposed_kind": "asked",
+      "gates": "**Employees may only use sick leave during their\r\nregular work week.",
+      "source": "[OPTIONAL: **Employees may only use sick leave during their\r\nregular work week.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_UP_TWO_HOURS",
+      "default_class": "substantive",
+      "desc": "a number up to two hours",
+      "source": "[insert\r\na number up to two hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate\r\ncompany representative or department",
+      "source": "[insert name/contact details for appropriate\r\ncompany representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company\r\nrepresentative/department",
+      "source": "[insert name/contact details for appropriate company\r\nrepresentative/department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for\r\nproviding notice, e.g., calling an absence line or se",
+      "source": "[insert reasonable procedures for\r\nproviding notice, e.g., calling an absence line or send"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_OTHER_TYPES_PAID_LEAVE_E",
+      "default_class": "substantive",
+      "desc": "other types of paid leave, e.g., vacation or Chicago Paid Leave",
+      "source": "[insert\r\nother types of paid leave, e.g., vacation or Chicago Paid Leave]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert\r\nthe timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_INCLUDE_APPLICABLE_PURSUANT_S_TIMEKEEPING",
+      "proposed_kind": "asked",
+      "gates": ", INCLUDE IF APPLICABLE:** Pursuant to the Company\u2019s\r\ntimekeeping policies, employees shou",
+      "source": "[OPTIONAL, INCLUDE IF APPLICABLE:** Pursuant to the Company\u2019s\r\ntimekeeping policies, emplo"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate representative/department",
+      "source": "[insert\r\nname/contact details for appropriate representative/department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_E_G_VACATION_TIME_SICK",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation time, sick\r\nleave or other accrued paid time off",
+      "source": "[insert, e.g., vacation time, sick\r\nleave or other accrued paid time off]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_APPLICABLE_DEPENDING_EMPLOYER_S_SIZE",
+      "default_class": "cosmetic",
+      "desc": "as\r\napplicable, depending on the employer's size: **10 **OR **20**",
+      "source": "[insert as\r\napplicable, depending on the employer's size: **10 **OR **20**]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NUMBER_NOT_LESS_TWO",
+      "default_class": "substantive",
+      "desc": "a number not\r\nless than two",
+      "source": "[insert a number not\r\nless than two]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact\r\ndetails for appropriate company representative or department",
+      "source": "[insert name/contact\r\ndetails for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_PAID_TIME_OFF_BENEFITS_E",
+      "default_class": "substantive",
+      "desc": "paid time off benefits,\r\ne.g., sick leave, vacation, PTO",
+      "source": "[insert paid time off benefits,\r\ne.g., sick leave, vacation, PTO]"
+    },
+    {
+      "kind": "variable",
+      "name": "IL_AVAILABLE_LEAVE_BENEFITS_E_G",
+      "default_class": "substantive",
+      "desc": "available leave\r\nbenefits, e.g., sick leave, vacation, PTO, Illinois Paid Leave,",
+      "source": "[insert available leave\r\nbenefits, e.g., sick leave, vacation, PTO, Illinois Paid Leave, p"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL**: All nonexempt employees must record their meal breaks.**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_BOTH_EXEMPT_NON_EXEMPT_PROVIDED",
+      "proposed_kind": "asked",
+      "gates": "** All employees, both exempt and non-exempt, are provided meal breaks in accordance with ",
+      "source": "[OPTIONAL:** All employees, both exempt and non-exempt, are provided meal breaks in accord"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_PUTS_BANQUET_EVENTS",
+      "proposed_kind": "asked",
+      "gates": "** A banquet event is scheduled or rescheduled under** circumstances that are outside the ",
+      "condition": "the Company** puts on banquet events",
+      "source": "[Insert if the Company** puts on banquet events:** A banquet event is scheduled or resched"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_MANUFACTURING",
+      "proposed_kind": "asked",
+      "gates": "**When, in manufacturing, events outside of the control** of the manufacturer result in a ",
+      "condition": "the Company** is in manufacturing",
+      "source": "[Insert if the Company** is in manufacturing: **When, in manufacturing, events outside of "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_HEALTH_CARE",
+      "proposed_kind": "asked",
+      "gates": "** In disaster or catastrophic event scenarios, in any** circumstance in which patient car",
+      "condition": "the Company** is in health care",
+      "source": "[Insert if the Company** is in health care:** In disaster or catastrophic event scenarios,"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_PUTS_TICKETED_EVENTS",
+      "proposed_kind": "asked",
+      "gates": "**A ticketed event is cancelled, scheduled, rescheduled,** postponed, or delayed, increase",
+      "condition": "the Company** puts on ticketed events",
+      "source": "[Insert if the Company** puts on ticketed events: **A ticketed event is cancelled, schedul"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_HAS_SEASONAL_TEMPORARY_WORKERS",
+      "proposed_kind": "asked",
+      "gates": "If\r\nno covered employee accepts the additional shifts, the Company will next offer\r\nthem t",
+      "condition": "the Company has seasonal and/or temporary workers**",
+      "source": "[Insert if the Company has seasonal and/or temporary workers**: If\r\nno covered employee ac"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_S_REGULAR_PRACTICE_SCHEDULE_COVERED",
+      "proposed_kind": "asked",
+      "gates": "** If no such employee accepts the available shifts,\r\nthe Company will distribute them to ",
+      "condition": "it is the Company's regular practice to schedule covered emp",
+      "source": "[Insert\r\nif it is the Company's regular practice to schedule covered employees across\r\nmul"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "All nonexempt employees must record their meal\r\nbreaks.",
+      "source": "[OPTIONAL**: All nonexempt employees must record their meal\r\nbreaks.**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_IL_REQUEST_WRITTEN_STATEMENT_STATES_HAS",
+      "proposed_kind": "asked",
+      "gates": "**The Company may\r\nrequest a written statement from an employee that states the employee i",
+      "source": "[OPTIONAL: **The Company may\r\nrequest a written statement from an employee that states the"
+    }
+  ],
+  "unresolved": [
+    "[Otherwise, delete this\r\ndefinition and change references in policy from \u201cbenefit year\u201d to \u201ccalendar\r\nyear.\u201d]"
+  ]
+}

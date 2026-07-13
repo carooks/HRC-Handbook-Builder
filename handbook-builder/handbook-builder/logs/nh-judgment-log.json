@@ -1,0 +1,163 @@
+{
+  "state": "New Hampshire",
+  "code": "NH",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "NH_SPECIFIC_REPORTING_MECHANISMS_SUCH_HOTLINE",
+      "default_class": "cosmetic",
+      "desc": "company-specific employee reporting mechanisms, such as a hotline, mailing addre",
+      "source": "[or insert company-specific employee reporting mechanisms, such as a hotline, mailing addr",
+      "signoff": {
+        "final_name": "NH_SPECIFIC_REPORTING_MECHANISMS_SUCH_HOTLINE",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NH_UNNAMED",
+      "default_class": "cosmetic",
+      "desc": "**may **or **must**",
+      "source": "[insert **may **or **must**]",
+      "signoff": {
+        "final_name": "NH_UNNAMED",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NH_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "**paid **or **unpaid**",
+      "source": "[insert **paid **or **unpaid**]",
+      "signoff": {
+        "final_name": "NH_PAID_UNPAID",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NH_EMERGENCY_RESPONDERS_INCLUDING_MEDICAL_PERSO",
+      "proposed_kind": "asked",
+      "gates": "** Emergency responders, including medical personnel, who are qualifying veterans and whos",
+      "source": "[OPTIONAL:** Emergency responders, including medical personnel, who are qualifying veteran",
+      "signoff": {
+        "final_name": "IF_NH_EMERGENCY_RESPONDERS_INCLUDING_MEDICAL_PERSO",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NH_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NH_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NH_BOTH_PARENTS_CHILD_PARENTS_COLLECTIVELY",
+      "proposed_kind": "asked",
+      "gates": "** If both parents of the child are employees of the Company, the parents collectively may",
+      "source": "[OPTIONAL:** If both parents of the child are employees of the Company, the parents collec",
+      "signoff": {
+        "final_name": "IF_NH_BOTH_PARENTS_CHILD_PARENTS_COLLECTIVELY",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NH_APPLICABLE_ACCRUED_PAID_LEAVE_E",
+      "default_class": "substantive",
+      "desc": "applicable accrued paid leave, e.g., vacation time, sick time",
+      "source": "[insert applicable accrued paid leave, e.g., vacation time, sick time]",
+      "signoff": {
+        "final_name": "NH_APPLICABLE_ACCRUED_PAID_LEAVE_E",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NH_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_NH_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NH_WHO_ABLE_PERMITTED_EAT_WHILE",
+      "proposed_kind": "asked",
+      "gates": "** Employees who are able to and permitted to eat while performing their job duties may be",
+      "source": "[OPTIONAL:** Employees who are able to and permitted to eat while performing their job dut",
+      "signoff": {
+        "final_name": "IF_NH_WHO_ABLE_PERMITTED_EAT_WHILE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NH_ALLOWING_INDOOR_SMOKING_DESIGNATED_AREAS",
+      "proposed_kind": "asked",
+      "gates": "**The Company will make accommodations for employees with documented medical conditions th",
+      "condition": "ALLOWING INDOOR SMOKING IN DESIGNATED AREAS",
+      "source": "[INSERT IF ALLOWING INDOOR SMOKING IN DESIGNATED AREAS: **The Company will make accommodat",
+      "signoff": {
+        "final_name": "IF_NH_ALLOWING_INDOOR_SMOKING_DESIGNATED_AREAS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NH_DESIGNATED_SMOKING_AREAS",
+      "proposed_kind": "asked",
+      "gates": "** except in areas specifically designated as smoking areas. The Company has posted signs ",
+      "note": "MERGED smoking-area decision \u2014 was split into IF_NH_EXCEPT_AREAS_SPECIFICALLY_DESIGNATED_SMOKING + IF_NH_SPECIFICALLY_DESIGNATED_SMOKING_AREAS (two fragments of one sentence); collapsed per human decision 2026-07-09. Prose unchanged.",
+      "source": "[OPTIONAL:** except in areas specifically designated as smoking areas. The Company has pos",
+      "signoff": {
+        "final_name": "IF_NH_DESIGNATED_SMOKING_AREAS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

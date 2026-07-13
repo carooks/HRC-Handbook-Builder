@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block page_title %}Clients{% endblock %}
+{% block page_subtitle %}Client management{% endblock %}
+{% block content %}
+
+<div style="margin-bottom: 10px;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px;">
+    <div>
+      <div style="font-size: 12px; font-weight: 500; color: #0f172a;">Good morning, Chad</div>
+      <div style="font-size: 8px; color: #64748b;">{{ clients|length }} active client engagements</div>
+    </div>
+    <div style="display: flex; gap: 6px;">
+      <button type="button" onclick="showNewClientModal()" style="background: white; border: 1px solid #cbd5e1; color: #334155; border-radius: 6px; padding: 4px 8px; font-size: 8px; font-weight: 500; cursor: pointer;">Add client</button>
+      <button type="button" style="background: var(--navy); color: white; border-radius: 6px; padding: 4px 8px; font-size: 8px; font-weight: 500; cursor: pointer;">+ New handbook</button>
+    </div>
+  </div>
+
+  <!-- Stats cards -->
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px;">
+    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; border-top: 3px solid #2ba6de;">
+      <div style="font-size: 8px; color: #64748b;">Active clients</div>
+      <div style="font-size: 14px; font-weight: 500; color: var(--navy);">{{ clients|length }}</div>
+      <div style="font-size: 7px; color: #6fa52a;">Managed</div>
+    </div>
+    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; border-top: 3px solid #8dc63f;">
+      <div style="font-size: 8px; color: #64748b;">Handbooks in progress</div>
+      <div style="font-size: 14px; font-weight: 500; color: var(--navy);">0</div>
+      <div style="font-size: 7px; color: #64748b;">Coming soon</div>
+    </div>
+    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; border-top: 3px solid #f58220;">
+      <div style="font-size: 8px; color: #64748b;">Leave cases</div>
+      <div style="font-size: 14px; font-weight: 500; color: var(--navy);">0</div>
+      <div style="font-size: 7px; color: #dd6e10;">Managed</div>
+    </div>
+    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; border-top: 3px solid #fdb913;">
+      <div style="font-size: 8px; color: #64748b;">Alerts</div>
+      <div style="font-size: 14px; font-weight: 500; color: var(--navy);">0</div>
+      <div style="font-size: 7px; color: #b45309;">Attention needed</div>
+    </div>
+  </div>
+
+  <!-- Clients table -->
+  {% if clients %}
+  <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-bottom: 1px solid #f1f5f9;">
+      <div style="font-size: 8px; font-weight: 500; color: var(--navy);">Clients</div>
+    </div>
+    {% for client in clients %}
+    <div onclick="window.location='/clients/{{ client.id }}'" style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='white'">
+      <i class="ti ti-building" style="font-size: 10px; color: #1b87bc;"></i>
+      <div style="flex: 1;">
+        <div style="font-size: 8px; font-weight: 500; color: #0f172a;">{{ client.name }}</div>
+        <div style="font-size: 7px; color: #64748b;">Created {{ client.created_at[:10] if client.created_at else '—' }}</div>
+      </div>
+      <i class="ti ti-chevron-right" style="font-size: 10px; color: #cbd5e1;"></i>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; text-align: center;">
+    <i class="ti ti-inbox" style="font-size: 24px; color: #cbd5e1; display: block; margin-bottom: 8px;"></i>
+    <p style="font-size: 8px; color: #64748b; margin: 0;">No clients yet</p>
+    <button type="button" onclick="showNewClientModal()" style="background: var(--navy); color: white; border-radius: 6px; padding: 4px 8px; font-size: 8px; font-weight: 500; cursor: pointer; margin-top: 8px;">Add your first client</button>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Modal -->
+<div id="newClientModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; align-items: center; justify-content: center;">
+  <div style="background: white; border-radius: 8px; padding: 16px; max-width: 400px; width: 90%;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <h2 style="margin: 0; font-size: 12px; font-weight: 600; color: var(--navy);">New client</h2>
+      <button type="button" onclick="hideNewClientModal()" style="background: none; border: none; font-size: 16px; color: #64748b; cursor: pointer;">×</button>
+    </div>
+
+    <p style="font-size: 7px; color: #64748b; margin-bottom: 12px;">Create a new client to manage their handbooks and documents.</p>
+
+    <form id="newClientForm" onsubmit="createClient(event)">
+      <label style="display: block; margin-bottom: 8px;">
+        <span style="display: block; font-size: 7px; font-weight: 600; color: var(--navy); margin-bottom: 2px;">Client name</span>
+        <input type="text" name="name" required placeholder="e.g., Acme Corporation" style="width: 100%; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 7px; box-sizing: border-box;">
+      </label>
+
+      <label style="display: block; margin-bottom: 12px;">
+        <span style="display: block; font-size: 7px; font-weight: 600; color: var(--navy); margin-bottom: 2px;">Notes (optional)</span>
+        <input type="text" name="notes" placeholder="Location, industry, etc." style="width: 100%; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 7px; box-sizing: border-box;">
+      </label>
+
+      <div style="display: flex; gap: 6px; justify-content: flex-end;">
+        <button type="button" onclick="hideNewClientModal()" style="background: white; border: 1px solid #cbd5e1; color: #334155; border-radius: 4px; padding: 4px 8px; font-size: 7px; font-weight: 500; cursor: pointer;">Cancel</button>
+        <button type="submit" style="background: var(--navy); color: white; border-radius: 4px; padding: 4px 8px; font-size: 7px; font-weight: 500; cursor: pointer;">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function showNewClientModal() {
+  document.getElementById('newClientModal').style.display = 'flex';
+  document.querySelector('#newClientForm input[name="name"]').focus();
+}
+function hideNewClientModal() {
+  document.getElementById('newClientModal').style.display = 'none';
+  document.getElementById('newClientForm').reset();
+}
+async function createClient(e) {
+  e.preventDefault();
+  const form = new FormData(e.target);
+  const res = await fetch('/clients/create', { method: 'POST', body: form });
+  const data = await res.json();
+  if (data.client_id) {
+    window.location = data.redirect;
+  } else {
+    alert('Error creating client');
+  }
+}
+</script>
+
+{% endblock %}

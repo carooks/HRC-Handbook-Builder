@@ -1,0 +1,170 @@
+{
+  "state": "District of Columbia",
+  "code": "DC",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_DC_UNPAID_INTERNS",
+      "proposed_kind": "asked",
+      "gates": "**or unpaid interns",
+      "source": "[**OPTIONAL: **or unpaid interns]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_APPLICABLE_I_E_HIGHER_EDUCATION",
+      "proposed_kind": "asked",
+      "gates": ", IF APPLICABLE, i.e., higher education employers:** or constitutes a conflict of commitme",
+      "source": "[OPTIONAL, IF APPLICABLE, i.e., higher education employers:** or constitutes a conflict of"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_APPLICABLE_I_E_EMPLOYER_HAS",
+      "proposed_kind": "asked",
+      "gates": ", IF APPLICABLE, i.e., employer has highly compensated employees:** The Act limits the use",
+      "source": "[OPTIONAL, IF APPLICABLE, i.e., employer has highly compensated employees:** The Act limit"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_OPTION_1_EMPLOYERS_100_MORE_DC",
+      "proposed_kind": "choose_one",
+      "gates": "** 37 hours worked, up to a maximum of seven days per calendar year",
+      "condition": "for employers with 100 or more DC employees",
+      "source": "[OPTION 1 for employers with 100 or more DC employees, insert:** 37 hours worked, up to a "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_OPTION_2_EMPLOYERS_25_99_DC",
+      "proposed_kind": "choose_one",
+      "gates": "** 43 hours worked, up to a maximum of five days per calendar year",
+      "condition": "for employers with 25-99 DC employees",
+      "source": "[OPTION 2 for employers with 25-99 DC employees, insert:** 43 hours worked, up to a maximu"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_OPTION_3_EMPLOYERS_24_FEWER_DC",
+      "proposed_kind": "choose_one",
+      "gates": "** 87 hours worked, up to a maximum of three days per calendar year",
+      "condition": "for employers with 24 or fewer DC employees",
+      "source": "[OPTION 3 for employers with 24 or fewer DC employees, insert:** 87 hours worked, up to a "
+    },
+    {
+      "kind": "variable",
+      "name": "DC_RESTAURANTS_BARS_TIPPED_RESTAURANT_BAR",
+      "default_class": "substantive",
+      "desc": "for restaurants/bars with tipped employees:** Employees of a restaurant or bar w",
+      "source": "[Insert for restaurants/bars with tipped employees:** Employees of a restaurant or bar who"
+    },
+    {
+      "kind": "variable",
+      "name": "DC_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "DC_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "method and contact details for providing written notice",
+      "source": "[insert method and contact details for providing written notice]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_10_DAYS_NOTICE_NOT_POSSIBLE",
+      "proposed_kind": "asked",
+      "gates": "** If 10 days' notice is not possible due to an emergency situation, the employee should g",
+      "source": "[OPTIONAL:** If 10 days' notice is not possible due to an emergency situation, the employe"
+    },
+    {
+      "kind": "variable",
+      "name": "DC_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "variable",
+      "name": "DC_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_OPTION_1_UNLESS_DC_PFL_BEING_USED",
+      "proposed_kind": "choose_one",
+      "gates": "** Unless DC PFL is being used during leave under the District of Columbia Family and Medi",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 -** Unless DC PFL is being used during leave under the District of Columbia Fami"
+    },
+    {
+      "kind": "variable",
+      "name": "DC_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_OPTION_2_CHOOSE_USE_PROVIDED_PAID_TIME",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may choose to use Company-provided paid time off, including **{{DC_E_G_VACATIO",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 -  **Employees may choose to use Company-provided paid time off, including **{{D"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+      "proposed_kind": "derived",
+      "gates": "** the federal Family and Medical Leave Act,**",
+      "condition": "employers with covered by the federal Family and Medical Leave Ac",
+      "source": "[insert for employers covered by the federal Family and Medical Leave Act (Fed-FMLA):** th"
+    },
+    {
+      "kind": "variable",
+      "name": "DC_APPLICABLE_E_G_SHORT_TERM",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g., short-term disability insurance, paid parental leave, paid ",
+      "source": "[insert as applicable, e.g., short-term disability insurance, paid parental leave, paid fa"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_EMPLOYERS_OFFER_SHORT_TERM_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided disability plan or paid family and medical leave progra",
+      "condition": "for employers that offer short-term disability, etc.",
+      "source": "[OPTIONAL for employers that offer short-term disability, etc.:** The use of any Company-p"
+    },
+    {
+      "kind": "variable",
+      "name": "DC_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ identify name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "DC_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_EXCEPT_AREAS_SPECIFICALLY_DESIGNATED_SMOKING",
+      "proposed_kind": "asked",
+      "gates": "** except in areas specifically designated as smoking areas. The Company has posted signs ",
+      "source": "[OPTIONAL:** except in areas specifically designated as smoking areas. The Company has pos"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DC_DESIGNATED_SMOKING_AREAS",
+      "proposed_kind": "asked",
+      "gates": "** or in designated smoking areas",
+      "source": "[OPTIONAL:** or in designated smoking areas**]"
+    }
+  ],
+  "unresolved": []
+}

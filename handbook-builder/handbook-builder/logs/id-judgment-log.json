@@ -1,0 +1,37 @@
+{
+  "state": "Idaho",
+  "code": "ID",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_ID_EMPLOYERS_FIVE_FEWER",
+      "proposed_kind": "asked",
+      "gates": "** except in areas specifically designated as smoking areas. The Company has posted signs ",
+      "condition": "for employers with five or fewer employees",
+      "source": "[OPTIONAL for employers with five or fewer employees:** except in areas specifically desig",
+      "signoff": {
+        "final_name": "IF_ID_EMPLOYERS_FIVE_FEWER",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ID_EMPLOYERS_FIVE_FEWER",
+      "proposed_kind": "asked",
+      "gates": "** or in designated smoking areas",
+      "condition": "for employers with five or fewer employees",
+      "source": "[OPTIONAL for employers with five or fewer employees:** or in designated smoking areas**]",
+      "signoff": {
+        "final_name": "IF_ID_EMPLOYERS_FIVE_FEWER",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

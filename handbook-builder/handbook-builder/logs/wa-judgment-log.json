@@ -1,0 +1,1363 @@
+{
+  "state": "Washington",
+  "code": "WA",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_WA_LEAVE_ONLY_AVAILABLE_ADOPTIVE_STEPPARENTS",
+      "proposed_kind": "asked",
+      "gates": "** Leave is only available to adoptive or stepparents who are living with the child at the",
+      "source": "[OPTIONAL:** Leave is only available to adoptive or stepparents who are living with the ch"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NUMBER",
+      "default_class": "substantive",
+      "desc": "number",
+      "source": "[insert number]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_PROVIDED_PAID_TIME_OFF",
+      "default_class": "substantive",
+      "desc": "any applicable company-provided paid time off, such as sick leave, vacation or P",
+      "source": "[insert any applicable company-provided paid time off, such as sick leave, vacation or PTO"
+    },
+    {
+      "kind": "section_choice",
+      "name": "WA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Seattle)\" through the block before \"Paid Sick and Safe Leave (SeaTac)\""
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_ONE_TWO_THREE",
+      "default_class": "cosmetic",
+      "desc": "as applicable:** One **OR **Two **OR **Three**",
+      "source": "[insert as applicable:** One **OR **Two **OR **Three**]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_WA_TIER_ONE_TIER_TWO_EMPLOYERS",
+      "proposed_kind": "choose_one_group",
+      "gates": "Tier One and Tier Two Employers, insert:** 40**, Tier Three Employers, insert:** 30",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[insert one of the following options as applicable: Tier One and Tier Two Employers, inser"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_WA_TIER_ONE_EMPLOYERS_INSERT_40",
+      "proposed_kind": "choose_one_group",
+      "gates": "Tier One Employers, insert: **40**, Tier Two Employers, insert: **56**, Tier Three Employe",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[insert one of the following options, as applicable: Tier One Employers, insert: **40**, O"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{WA_NUMBER_UP_90TH}} **calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{WA_NUMBER_UP_90TH}} **calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_INCREMENT_TIME_USED_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the increment of time used in the timekeeping system",
+      "source": "[insert the increment of time used in the timekeeping system]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_TIER_ONE_TIER_TWO_EMPLOYERS",
+      "default_class": "cosmetic",
+      "desc": "for Tier One or Tier Two Employers only: **The employee's place of business has ",
+      "source": "[Insert for Tier One or Tier Two Employers only: **The employee's place of business has be"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_TIER_THREE_EMPLOYERS_ONLY_S",
+      "default_class": "cosmetic",
+      "desc": "for Tier Three Employers only:** The employee's place of business reduces operat",
+      "source": "[Insert for Tier Three Employers only:** The employee's place of business reduces operatio"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**To allow the employee to prepare for, or participate in, any judicial or administrative ",
+      "condition": "covered under the PSLL",
+      "source": "[Insert if covered under the PSLL: **To allow the employee to prepare for, or participate "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** , or a hate crime against,**",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** , or a hate crime against,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**a child's spouse,**",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL: **a child's spouse,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**Any individual who regularly resides in the employee's home or where the relationship cr",
+      "condition": "covered under the PSLL",
+      "source": "[Insert if covered under the PSLL: **Any individual who regularly resides in the employee'"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**; or a child's spouse**",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL: **; or a child's spouse**]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_AMOUNT_TIME_UP_10_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to 10 days'",
+      "source": "[insert amount of time up to 10 days']"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_MAKE_REASONABLE_EFFORT_SCHEDULE_USE",
+      "proposed_kind": "asked",
+      "gates": "**Employees must make a reasonable effort to schedule the use of sick leave in a manner th",
+      "source": "[OPTIONAL: **Employees must make a reasonable effort to schedule the use of sick leave in "
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**a statement from a qualifying professional affirming involvement in a qualifying immigra",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL: **a statement from a qualifying professional affirming "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**or any personally identifiable information about a person's immigration status or underl",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL: **or any personally identifiable information about a pe"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_WA_TIER_ONE_EMPLOYERS_INSERT_40",
+      "proposed_kind": "choose_one_group",
+      "gates": "Tier One Employers, insert: **40**, Tier Two Employers, insert:** 56**, Tier Three Employe",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[insert one of the following options, as applicable: Tier One Employers, insert: **40**, O"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "WA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Tacoma)\" through the block before \"Paid Sick Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "WA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{WA_NUMBER_UP_90TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{WA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_INCREMENT_TIME_USED_S_PAYROLL",
+      "default_class": "substantive",
+      "desc": "the increment of time used in the Company's payroll system and practices, not to",
+      "source": "[insert the increment of time used in the Company's payroll system and practices, not to e"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** or after the declaration of an emergency by a local or state government or agency, or b",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** or after the declaration of an emergency by a local o"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**To prepare for or participate in any judicial or administrative immigration proceeding i",
+      "condition": "covered under the PSLL",
+      "source": "[Insert if covered under the PSLL: **To prepare for or participate in any judicial or admi"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** , or a hate crime against,**",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** , or a hate crime against,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_ONLY_UNDER_PSLO",
+      "proposed_kind": "asked",
+      "gates": "** by another family or household member**",
+      "condition": "covered only under the PSLO",
+      "source": "[insert if covered only under the PSLO:** by another family or household member**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** a child's spouse,**",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** a child's spouse,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**Any individual who regularly resides in the employee's home or where the relationship cr",
+      "condition": "covered under the PSLL",
+      "source": "[Insert if covered under the PSLL: **Any individual who regularly resides in the employee'"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**For sick leave related to safe time, a \"family member\" means the employee's: Spouse; Reg",
+      "condition": "covered under the PSLL",
+      "source": "[Insert if covered under the PSLL: **For sick leave related to safe time, a \"family member"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_AMOUNT_TIME_UP_10_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to 10 days",
+      "source": "[insert amount of time up to 10 days]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_MAKE_REASONABLE_EFFORT_SCHEDULE_USE",
+      "proposed_kind": "asked",
+      "gates": "** Employees must make a reasonable effort to schedule the use of sick leave in a manner t",
+      "source": "[OPTIONAL:** Employees must make a reasonable effort to schedule the use of sick leave in "
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** a statement from a qualifying professional affirming involvement in a qualifying immigr",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** a statement from a qualifying professional affirming "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** or any personally identifiable information about a person's immigration status or under",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** or any personally identifiable information about a pe"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "WA_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Family and Medical Leave\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**Eligible employees under this policy do not include individuals who are covered under ei",
+      "condition": "applicable",
+      "source": "[Insert if applicable: **Eligible employees under this policy do not include individuals w"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "**cannot use sick leave until their **{{WA_NUMBER_UP_90TH}}** calendar day of employment w",
+      "source": "[OPTIONAL: **cannot use sick leave until their **{{WA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_INCREMENT_TIME_USED_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the increment of time used in the timekeeping system",
+      "source": "[insert the increment of time used in the timekeeping system]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_AMOUNT_TIME_UP_10_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to 10 days'",
+      "source": "[insert amount of time up to 10 days']"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CON_TACT_DETAILS_APPROPRIATE",
+      "default_class": "cosmetic",
+      "desc": "name/con tact details for appropriate company representative or department",
+      "source": "[insert name/con tact details for appropriate company representative or department ]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_50_MORE_WASHINGTON",
+      "proposed_kind": "derived",
+      "gates": "**a Company contribution and**",
+      "condition": "employers with 50 or more employees in Washington",
+      "source": "[insert for employers with 50 or more employees in Washington: **a Company contribution an"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_REASONABLE_PROCEDURES_PROVIDING_WRITTEN_NOTI",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing written notice, e.g., sending an email/text ",
+      "source": "[insert reasonable procedures for providing written notice, e.g., sending an email/text me"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_TAKING_WA_PFML_REQUIRED_PROVIDE",
+      "proposed_kind": "asked",
+      "gates": "**Employees taking WA PFML may be required to provide periodic reports regarding their sta",
+      "source": "[OPTIONAL: **Employees taking WA PFML may be required to provide periodic reports regardin"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+      "proposed_kind": "derived",
+      "gates": "**the federal Family and Medical Leave Act (FMLA) and**",
+      "condition": "employers with covered by the federal Family and Medical Leave Ac",
+      "source": "[insert for employers covered by the federal Family and Medical Leave Act (Fed-FMLA): **th"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave, PTO",
+      "source": "[insert, e.g., vacation, sick leave, PTO]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave, PTO",
+      "source": "[insert, e.g., vacation, sick leave, PTO]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_E_G_SHORT_TERM_DISABILITY",
+      "default_class": "substantive",
+      "desc": ", e.g., short-term disability insurance, vacation, sick leave, PTO, paid parenta",
+      "source": "[insert, e.g., short-term disability insurance, vacation, sick leave, PTO, paid parental l"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_ANOTHER_PAID_TIME_OFF_BANK",
+      "default_class": "substantive",
+      "desc": "another paid time off bank used for compliance with one of Washington's state or",
+      "source": "[or insert another paid time off bank used for compliance with one of Washington's state o"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave, PTO or other applicable Company-provided benefits",
+      "source": "[insert, e.g., vacation, sick leave, PTO or other applicable Company-provided benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_BENEFITS_NON_SUPPLEMENTAL",
+      "proposed_kind": "asked",
+      "gates": "** However, the following types of Company-provided benefits are non-supplemental and cann",
+      "condition": "any benefits are non-supplemental",
+      "source": "[Insert if any benefits are non-supplemental:** However, the following types of Company-pr"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_TAKES_EXPECTED_TAKE_WA_PFML",
+      "proposed_kind": "asked",
+      "gates": "**If an employee takes or is expected to take WA PFML continuously for more than two workw",
+      "source": "[OPTIONAL: **If an employee takes or is expected to take WA PFML continuously for more tha"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_NOT_COVERED_FED_FMLA",
+      "proposed_kind": "derived",
+      "gates": "**An employee will be deemed to have forfeited their right to WA PFML reinstatement if the",
+      "condition": "employers with that are not covered by the Fed-FMLA",
+      "source": "[Insert for employers that are not covered by the Fed-FMLA: **An employee will be deemed t"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COUNTING_QUALIFYING_FMLA_LEAVE_AGAINST",
+      "proposed_kind": "derived",
+      "gates": "**The Company will provide an employee with written notice regarding the impact of any Qua",
+      "condition": "employers with counting Qualifying FMLA Leave against WA PFML rei",
+      "source": "[Insert for employers counting Qualifying FMLA Leave against WA PFML reinstatement: **The "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_FED_FMLA",
+      "proposed_kind": "derived",
+      "gates": "**An employee will be deemed to have forfeited their right to WA PFML reinstatement if the",
+      "condition": "employers with that are covered by the Fed-FMLA",
+      "source": "[Insert for employers that are covered by the Fed-FMLA: **An employee will be deemed to ha"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_ONLY_PERMITTED_EMPLOYER_HAS_UNIFORMLY",
+      "proposed_kind": "asked",
+      "gates": ", only permitted if employer has a uniformly applied practice or policy requiring medical ",
+      "source": "[OPTIONAL, only permitted if employer has a uniformly applied practice or policy requiring"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, inclu",
+      "source": "[insert name/contact details for appropriate company representative or department, includi"
+    },
+    {
+      "kind": "section_choice",
+      "name": "WA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave (Seattle)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**Eligible employees under this policy do not include individuals who are covered under ei",
+      "condition": "applicable",
+      "source": "[Insert if applicable: **Eligible employees under this policy do not include individuals w"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_FOLLOWING_CHART_UNDER_BOTH_EMPLOYMENT",
+      "default_class": "substantive",
+      "desc": "the following chart under both the Employment Status/Tenure column and the Annua",
+      "source": "[Customize the following chart under both the Employment Status/Tenure column and the Annu"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_FULL_TIME_REGULARLY_SCHEDULED",
+      "default_class": "substantive",
+      "desc": "as applicable: **Full-Time (regularly scheduled to work at least 40 hours per we",
+      "source": "[Insert as applicable: **Full-Time (regularly scheduled to work at least 40 hours per week"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g. 56 hours",
+      "source": "[Insert applicable amount of hours, e.g. 56 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work at least 32 but fe",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work at least 32 but fewe"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g. 52 hours",
+      "source": "[Insert applicable amount of hours, e.g. 52 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work at least 20 but fe",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work at least 20 but fewe"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g., 44 hours",
+      "source": "[Insert applicable amount of hours, e.g., 44 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work fewer than 20 hour",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work fewer than 20 hours "
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g., 30 hours",
+      "source": "[Insert applicable amount of hours, e.g., 30 hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{WA_NUMBER_UP_90TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{WA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_INCREMENT_TIME_USED_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the increment of time used in the timekeeping system",
+      "source": "[insert the increment of time used in the timekeeping system]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_AMOUNT_TIME_UP_10_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to 10 days'",
+      "source": "[insert amount of time up to 10 days']"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "WA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Seattle)\" through the block before \"Paid Sick Leave (Tacoma)\""
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_ONE_TWO_THREE",
+      "default_class": "cosmetic",
+      "desc": "as applicable: **One **OR **Two** OR **Three**",
+      "source": "[insert as applicable: **One **OR **Two** OR **Three**]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_FOLLOWING_CHART_UNDER_BOTH_EMPLOYMENT",
+      "default_class": "substantive",
+      "desc": "the following chart under both the Employment Status/Tenure column and the Annua",
+      "source": "[Customize the following chart under both the Employment Status/Tenure column and the Annu"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_FULL_TIME_REGULARLY_SCHEDULED",
+      "default_class": "substantive",
+      "desc": "as applicable:** Full-Time (regularly scheduled to work at least 40 hours per we",
+      "source": "[Insert as applicable:** Full-Time (regularly scheduled to work at least 40 hours per week"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g. 80 hours",
+      "source": "[Insert applicable amount of hours, e.g. 80 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work at least 32 but fe",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work at least 32 but fewe"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g. 72 hours",
+      "source": "[Insert applicable amount of hours, e.g. 72 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work at least 20 but fe",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work at least 20 but fewe"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g. 60 hours",
+      "source": "[Insert applicable amount of hours, e.g. 60 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.: **Part-Time (regularly scheduled to work fewer than 20 hour",
+      "source": "[Insert as applicable, e.g.: **Part-Time (regularly scheduled to work fewer than 20 hours "
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g. 40 hours",
+      "source": "[Insert applicable amount of hours, e.g. 40 hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_WA_TIER_ONE_EMPLOYERS_INSERT_40",
+      "proposed_kind": "choose_one_group",
+      "gates": "Tier One Employers, insert: **40**, Tier Two Employers, insert: **56**, Tier Three Employe",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[insert one of the following options as applicable: Tier One Employers, insert: **40**, OR"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{WA_NUMBER_UP_90TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{WA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_INCREMENT_TIME_USED_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the increment of time used in the timekeeping system",
+      "source": "[insert the increment of time used in the timekeeping system]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_TIER_ONE_TIER_TWO_EMPLOYERS",
+      "default_class": "cosmetic",
+      "desc": "for Tier One or Tier Two Employers only : **The employee's place of business has",
+      "source": "[Insert for Tier One or Tier Two Employers only : **The employee's place of business has b"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_TIER_THREE_EMPLOYERS_ONLY_S",
+      "default_class": "cosmetic",
+      "desc": "for Tier Three Employers only:** The employee's place of business reduces operat",
+      "source": "[Insert for Tier Three Employers only:** The employee's place of business reduces operatio"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** To prepare for, or participate in, any judicial or administrative immigration proceedin",
+      "condition": "covered under the PSLL",
+      "source": "[Insert if covered under the PSLL:** To prepare for, or participate in, any judicial or ad"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** , or a hate crime against,**",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** , or a hate crime against,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**a child's spouse,**",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL: **a child's spouse,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**Any individual who regularly resides in the employee's home or where the relationship cr",
+      "condition": "covered under the PSLL",
+      "source": "[Insert if covered under the PSLL: **Any individual who regularly resides in the employee'"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** ; or a child's spouse**",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** ; or a child's spouse**]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_AMOUNT_TIME_UP_10_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to 10 days'",
+      "source": "[insert amount of time up to 10 days']"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_MAKE_REASONABLE_EFFORT_SCHEDULE_USE",
+      "proposed_kind": "asked",
+      "gates": "** Employees must make a reasonable effort to schedule the use of sick leave in a manner t",
+      "source": "[OPTIONAL:** Employees must make a reasonable effort to schedule the use of sick leave in "
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** a statement from a qualifying professional affirming involvement in a qualifying immigr",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** a statement from a qualifying professional affirming "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** or any personally identifiable information about a person's immigration status or under",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** or any personally identifiable information about a pe"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_WA_TIER_ONE_EMPLOYERS_INSERT_40",
+      "proposed_kind": "choose_one_group",
+      "gates": "Tier One Employers, insert: **40**, Tier Two Employers, insert: **56**, Tier Three Employe",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[insert one of the following, as applicable: Tier One Employers, insert: **40**, OR Tier T"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details  for appropriate company representative or department",
+      "source": "[insert name/contact details  for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "WA_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave (Tacoma)\" through the block before \"Pay Practices\""
+    },
+    {
+      "kind": "variable",
+      "name": "WA_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_FOLLOWING_CHART_UNDER_BOTH_EMPLOYMENT",
+      "default_class": "substantive",
+      "desc": "the following chart under both the Employment Status/Tenure column and the Annua",
+      "source": "[Customize the following chart under both the Employment Status/Tenure column and the Annu"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_FULL_TIME_REGULARLY_SCHEDULED",
+      "default_class": "substantive",
+      "desc": "as applicable:** Full-Time (regularly scheduled to work at least 40 hours per we",
+      "source": "[Insert as applicable:** Full-Time (regularly scheduled to work at least 40 hours per week"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g. 56 hours",
+      "source": "[Insert applicable amount of hours, e.g. 56 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work at least 32 but fe",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work at least 32 but fewe"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g. 52 hours",
+      "source": "[Insert applicable amount of hours, e.g. 52 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work at least 20 but fe",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work at least 20 but fewe"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g. 44 hours",
+      "source": "[Insert applicable amount of hours, e.g. 44 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work fewer than 20 hour",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work fewer than 20 hours "
+    },
+    {
+      "kind": "variable",
+      "name": "WA_APPLICABLE_AMOUNT_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable amount of hours, e.g. 30 hours",
+      "source": "[Insert applicable amount of hours, e.g. 30 hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NUMBER_UP_90TH",
+      "default_class": "substantive",
+      "desc": "a number up to 90th",
+      "source": "[insert a number up to 90th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{WA_NUMBER_UP_90TH}}** calendar day of employment ",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{WA_NUMBER_UP_90TH}}** calendar day of e"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_INCREMENT_TIME_USED_S_PAYROLL",
+      "default_class": "substantive",
+      "desc": "the increment of time used in the Company's payroll system and practices, not to",
+      "source": "[insert the increment of time used in the Company's payroll system and practices, not to e"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** or after the declaration of an emergency by a local or state government or agency, or b",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** or after the declaration of an emergency by a local o"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** To allow the employee to prepare for, or participate in, any judicial or administrative",
+      "condition": "covered under the PSLL",
+      "source": "[Insert if covered under the PSLL:** To allow the employee to prepare for, or participate "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** , or a hate crime against,**",
+      "condition": "covered under the PSLL",
+      "source": "[ insert if covered under the PSLL:** , or a hate crime against,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_ONLY_UNDER_PSLO",
+      "proposed_kind": "asked",
+      "gates": "** by another family or household member**",
+      "condition": "covered only under the PSLO",
+      "source": "[insert if covered only under the PSLO:** by another family or household member**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** a child's spouse,**",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** a child's spouse,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**Any individual who regularly resides in the employee's home or where the relationship cr",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL: **Any individual who regularly resides in the employee'"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "**For sick leave related to safe time, a \"family member\" means the employee's: Spouse; Reg",
+      "condition": "covered under the PSLL",
+      "source": "[Insert if covered under the PSLL: **For sick leave related to safe time, a \"family member"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_AMOUNT_TIME_UP_10_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to 10 days'",
+      "source": "[insert amount of time up to 10 days']"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_MAKE_REASONABLE_EFFORT_SCHEDULE_USE",
+      "proposed_kind": "asked",
+      "gates": "** Employees must make a reasonable effort to schedule the use of sick leave in a manner t",
+      "source": "[OPTIONAL:** Employees must make a reasonable effort to schedule the use of sick leave in "
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of p",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** a statement from a qualifying professional affirming involvement in a qualifying immigr",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** a statement from a qualifying professional affirming "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_COVERED_UNDER_PSLL",
+      "proposed_kind": "asked",
+      "gates": "** or any personally identifiable information about a person's immigration status or under",
+      "condition": "covered under the PSLL",
+      "source": "[insert if covered under the PSLL:** or any personally identifiable information about a pe"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_NONEXEMPT_RECORD_MEAL_REST_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal and rest breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal and rest breaks.**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_POLICY_DOES_NOT_APPLY_BONA",
+      "proposed_kind": "asked",
+      "gates": "** This policy does not apply to bona fide executive, administrative or professional emplo",
+      "source": "[OPTIONAL:** This policy does not apply to bona fide executive, administrative or professi"
+    },
+    {
+      "kind": "variable",
+      "name": "WA_METHOD_NOTIFICATION_E_G_PERSON",
+      "default_class": "cosmetic",
+      "desc": "method of notification, e.g., in-person conversation, telephone call, email, tex",
+      "source": "[insert method of notification, e.g., in-person conversation, telephone call, email, text "
+    },
+    {
+      "kind": "variable",
+      "name": "WA_METHOD_COMMUNICATION",
+      "default_class": "cosmetic",
+      "desc": "method of communication",
+      "source": "[insert method of communication]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_ALTERNATIVE",
+      "proposed_kind": "asked",
+      "gates": "** The Company will maintain an access-to-hours list that identifies employees' availabili",
+      "condition": "ALTERNATIVE",
+      "source": "[OPTIONAL ALTERNATIVE:** The Company will maintain an access-to-hours list that identifies"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WA_WASHINGTON_LAW_ALSO_PROHIBITS_DRIVERS",
+      "proposed_kind": "asked",
+      "gates": "** Washington law also prohibits drivers of commercial motor vehicles from using a handhel",
+      "source": "[OPTIONAL:** Washington law also prohibits drivers of commercial motor vehicles from using"
+    }
+  ],
+  "unresolved": []
+}

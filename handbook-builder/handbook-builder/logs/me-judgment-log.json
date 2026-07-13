@@ -1,0 +1,825 @@
+{
+  "state": "Maine",
+  "code": "ME",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "ME_NAMES_ADDRESSES_TELEPHONE_NUMBERS_SPECIFIC",
+      "default_class": "substantive",
+      "desc": "the names, addresses and telephone numbers of the specific person(s) to whom com",
+      "source": "[insert the names, addresses and telephone numbers of the specific person(s) to whom compl",
+      "signoff": {
+        "final_name": "ME_NAMES_ADDRESSES_TELEPHONE_NUMBERS_SPECIFIC",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_HEALTH_CARE_PROVIDERS_PRACTITIONERS_ENTITIES",
+      "proposed_kind": "asked",
+      "gates": "** The employee, acting in good faith and consistent with state and federal privacy laws, ",
+      "condition": "for health care providers, practitioners or entities",
+      "source": "[Include for health care providers, practitioners or entities:** The employee, acting in g",
+      "signoff": {
+        "final_name": "IF_ME_HEALTH_CARE_PROVIDERS_PRACTITIONERS_ENTITIES",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_MULTIPLE_APPROPRIATE_REPORTING_CHANNELS",
+      "default_class": "cosmetic",
+      "desc": "multiple appropriate reporting channels",
+      "source": "[insert multiple appropriate reporting channels]",
+      "signoff": {
+        "final_name": "ME_MULTIPLE_APPROPRIATE_REPORTING_CHANNELS",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NUMBER_GREATER_40",
+      "default_class": "substantive",
+      "desc": "number greater than 40",
+      "source": "[or insert number greater than 40]",
+      "signoff": {
+        "final_name": "ME_NUMBER_GREATER_40",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_NOTIFY_WHEN_USING_PAID_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "** Employees must notify the Company when using paid leave for this purpose**.",
+      "source": "[OPTIONAL:** Employees must notify the Company when using paid leave for this purpose**.]",
+      "signoff": {
+        "final_name": "IF_ME_NOTIFY_WHEN_USING_PAID_LEAVE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_PROVIDE_SAME_ADVANCE_NOTICE_CERTIFICATION",
+      "proposed_kind": "asked",
+      "gates": "** Employees must provide the same advance notice and certification of illness required wh",
+      "source": "[OPTIONAL:** Employees must provide the same advance notice and certification of illness r",
+      "signoff": {
+        "final_name": "IF_ME_PROVIDE_SAME_ADVANCE_NOTICE_CERTIFICATION",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_APPLY_INCLUDING_GROUP_LIFE_INSURANCE",
+      "default_class": "cosmetic",
+      "desc": "all that apply:** including any group life insurance, health insurance, disabili",
+      "source": "[insert all that apply:** including any group life insurance, health insurance, disability",
+      "signoff": {
+        "final_name": "ME_APPLY_INCLUDING_GROUP_LIFE_INSURANCE",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_ENTER_INTO_WRITTEN_AGREEMENT_REGARDING",
+      "proposed_kind": "asked",
+      "gates": "** The Company and an employee may enter into a written agreement regarding procedures to ",
+      "source": "[OPTIONAL:** The Company and an employee may enter into a written agreement regarding proc",
+      "signoff": {
+        "final_name": "IF_ME_ENTER_INTO_WRITTEN_AGREEMENT_REGARDING",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "or if the employee's regular employment is as a law enforcement officer, a utility worker ",
+      "condition": "applicable",
+      "source": "[insert if applicable: or if the employee's regular employment is as a law enforcement off",
+      "signoff": {
+        "final_name": "IF_ME_APPLICABLE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_AVAILABLE_PAID_TIME_OFF_SUCH",
+      "default_class": "substantive",
+      "desc": "available paid time off, such as vacation or sick time",
+      "source": "[insert available paid time off, such as vacation or sick time]",
+      "signoff": {
+        "final_name": "ME_AVAILABLE_PAID_TIME_OFF_SUCH",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_ENTER_INTO_WRITTEN_AGREEMENT_SETTING",
+      "proposed_kind": "asked",
+      "gates": "** The Company and the employee may enter into a written agreement, setting forth the proc",
+      "source": "[OPTIONAL:** The Company and the employee may enter into a written agreement, setting fort",
+      "signoff": {
+        "final_name": "IF_ME_ENTER_INTO_WRITTEN_AGREEMENT_SETTING",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "ME_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Earned Paid Leave\" through the block before \"Vacation\"",
+      "signoff": {
+        "final_name": "IF_ME_SECTION_ACCRUAL_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Earned Paid Leave\" through the block before \"Vacation\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_ANYTHING_OTHER_CALENDAR_YEAR_OTHERWISE",
+      "default_class": "substantive",
+      "desc": "if anything other than a calendar year. Otherwise, delete this definition and ch",
+      "source": "[define if anything other than a calendar year. Otherwise, delete this definition and chan",
+      "signoff": {
+        "final_name": "ME_ANYTHING_OTHER_CALENDAR_YEAR_OTHERWISE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]",
+      "signoff": {
+        "final_name": "ME_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NUMBER_UP_120TH",
+      "default_class": "substantive",
+      "desc": "a number up to 120th",
+      "source": "[insert a number up to 120th]",
+      "signoff": {
+        "final_name": "ME_NUMBER_UP_120TH",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_NEWLY_HIRED_CANNOT_USE_EARNED",
+      "proposed_kind": "asked",
+      "gates": "** Newly hired employees cannot use earned paid leave until their **{{ME_NUMBER_UP_120TH}}",
+      "source": "[OPTIONAL:** Newly hired employees cannot use earned paid leave until their **{{ME_NUMBER_",
+      "signoff": {
+        "final_name": "IF_ME_NEWLY_HIRED_CANNOT_USE_EARNED",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_INCREMENT_TIME_NOT_EXCEED_ONE",
+      "default_class": "substantive",
+      "desc": "increment of time, not to exceed one hour",
+      "source": "[insert increment of time, not to exceed one hour]",
+      "signoff": {
+        "final_name": "ME_INCREMENT_TIME_NOT_EXCEED_ONE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_PERIOD_REQUIRED_ADVANCE_NOTICE_NOT",
+      "default_class": "substantive",
+      "desc": "period of required advance notice, not to exceed four weeks",
+      "source": "[insert period of required advance notice, not to exceed four weeks]",
+      "signoff": {
+        "final_name": "ME_PERIOD_REQUIRED_ADVANCE_NOTICE_NOT",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "ME_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "timekeeping system",
+      "source": "[insert timekeeping system]",
+      "signoff": {
+        "final_name": "ME_TIMEKEEPING_SYSTEM",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "**According to the Company's timekeeping policies, employees should record their use of ea",
+      "source": "[OPTIONAL: **According to the Company's timekeeping policies, employees should record thei",
+      "signoff": {
+        "final_name": "IF_ME_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "ME_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Earned Paid Leave\" through the block before \"Paid Family and Medical Leave\"",
+      "signoff": {
+        "final_name": "IF_ME_SECTION_LUMP_SUM_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Earned Paid Leave\" through the block before \"Paid Family and Medical Leave\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_ANYTHING_OTHER_CALENDAR_YEAR_OTHERWISE",
+      "default_class": "substantive",
+      "desc": "if anything other than a calendar year. Otherwise, delete this definition and ch",
+      "source": "[define if anything other than a calendar year. Otherwise, delete this definition and chan",
+      "signoff": {
+        "final_name": "ME_ANYTHING_OTHER_CALENDAR_YEAR_OTHERWISE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]",
+      "signoff": {
+        "final_name": "ME_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NUMBER_UP_120TH",
+      "default_class": "substantive",
+      "desc": "a number up to 120th",
+      "source": "[insert a number up to 120th]",
+      "signoff": {
+        "final_name": "ME_NUMBER_UP_120TH",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_NEWLY_HIRED_CANNOT_USE_EARNED",
+      "proposed_kind": "asked",
+      "gates": "** Newly hired employees cannot use earned paid leave until their **{{ME_NUMBER_UP_120TH}}",
+      "source": "[OPTIONAL:** Newly hired employees cannot use earned paid leave until their **{{ME_NUMBER_",
+      "signoff": {
+        "final_name": "IF_ME_NEWLY_HIRED_CANNOT_USE_EARNED",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_INCREMENT_TIME_NOT_EXCEED_ONE",
+      "default_class": "substantive",
+      "desc": "increment of time, not to exceed one hour",
+      "source": "[insert increment of time, not to exceed one hour]",
+      "signoff": {
+        "final_name": "ME_INCREMENT_TIME_NOT_EXCEED_ONE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_PERIOD_REQUIRED_ADVANCE_NOTICE_NOT",
+      "default_class": "substantive",
+      "desc": "period of required advance notice, not to exceed four weeks",
+      "source": "[insert period of required advance notice, not to exceed four weeks]",
+      "signoff": {
+        "final_name": "ME_PERIOD_REQUIRED_ADVANCE_NOTICE_NOT",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "ME_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]",
+      "signoff": {
+        "final_name": "ME_TIMEKEEPING_SYSTEM",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of e",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei",
+      "signoff": {
+        "final_name": "IF_ME_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_15_MORE_MAINE",
+      "proposed_kind": "derived",
+      "gates": "**a Company contribution and**",
+      "condition": "employers with 15 or more employees in Maine",
+      "source": "[insert for employers with 15 or more employees in Maine: **a Company contribution and**]",
+      "signoff": {
+        "final_name": "IF_ME_15_MORE_MAINE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_INCREMENT_ONE_HOUR_ONE_WORKDAY",
+      "default_class": "substantive",
+      "desc": "increment of one hour to one workday",
+      "source": "[ insert increment of one hour to one workday]",
+      "signoff": {
+        "final_name": "ME_INCREMENT_ONE_HOUR_ONE_WORKDAY",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "method and contact details for providing written notice",
+      "source": "[insert method and contact details for providing written notice]",
+      "signoff": {
+        "final_name": "ME_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+      "proposed_kind": "derived",
+      "gates": "** the federal Family and Medical Leave Act (Fed-FMLA),**",
+      "condition": "employers with covered by the federal Family and Medical Leave Ac",
+      "source": "[insert for employers covered by the federal Family and Medical Leave Act (Fed-FMLA):** th",
+      "signoff": {
+        "final_name": "IF_ME_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_COVERED_FED_FMLA",
+      "proposed_kind": "derived",
+      "gates": "** Fed-FMLA or**",
+      "condition": "employers with covered by the Fed-FMLA",
+      "source": "[insert for employers covered by the Fed-FMLA:** Fed-FMLA or**]",
+      "signoff": {
+        "final_name": "IF_ME_COVERED_FED_FMLA",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_E_G_SHORT_TERM_DISABILITY",
+      "default_class": "substantive",
+      "desc": ", e.g., short-term disability insurance, paid parental leave, paid family caregi",
+      "source": "[insert, e.g., short-term disability insurance, paid parental leave, paid family caregiver",
+      "signoff": {
+        "final_name": "ME_E_G_SHORT_TERM_DISABILITY",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_COVERED_FED_FMLA",
+      "proposed_kind": "derived",
+      "gates": "** Fed-FMLA or**",
+      "condition": "employers with covered by the Fed-FMLA",
+      "source": "[insert for employers covered by the Fed-FMLA:** Fed-FMLA or**]",
+      "signoff": {
+        "final_name": "IF_ME_COVERED_FED_FMLA",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_EMPLOYERS_OFFER_SHORT_TERM_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided disability plan or paid family and medical leave progra",
+      "condition": "for employers that offer short-term disability, paid parenta",
+      "source": "[OPTIONAL for employers that offer short-term disability, paid parental leave, etc.:** The",
+      "signoff": {
+        "final_name": "IF_ME_EMPLOYERS_OFFER_SHORT_TERM_DISABILITY",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave, PTO or any other Company paid time off benefits]",
+      "signoff": {
+        "final_name": "ME_E_G_VACATION_SICK_LEAVE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave, PTO or any other Company paid time off benefits]",
+      "signoff": {
+        "final_name": "ME_E_G_VACATION_SICK_LEAVE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave, PTO or any other Company paid time off benefits]",
+      "signoff": {
+        "final_name": "ME_E_G_VACATION_SICK_LEAVE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_OPTION_1_PROVIDED_PAID_TIME_OFF_INCLUDING",
+      "proposed_kind": "choose_one",
+      "gates": "** Company-provided paid time off, including **{{ME_E_G_VACATION_SICK_LEAVE}}**, **cannot*",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1:** Company-provided paid time off, including **{{ME_E_G_VACATION_SICK_LEAVE}}**,",
+      "signoff": {
+        "final_name": "IF_ME_OPTION_1_PROVIDED_PAID_TIME_OFF_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave, PTO or any other Company paid time off benefits]",
+      "signoff": {
+        "final_name": "ME_E_G_VACATION_SICK_LEAVE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_OPTION_2_CHOOSE_USE_PROVIDED_PAID_TIME",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may choose to use Company-provided paid time off, including **{{ME_E_G_VACATIO",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2: **Employees may choose to use Company-provided paid time off, including **{{ME_",
+      "signoff": {
+        "final_name": "IF_ME_OPTION_2_CHOOSE_USE_PROVIDED_PAID_TIME",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_ME_PROVIDED_PAID_TIME_OFF_INCLUDING",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_ME_OPTION_1_PROVIDED_PAID_TIME_OFF_INCLUDING}} ** Company-provided paid time of",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following options, as applicable:** **{{#IF_ME_OPTION_1_PROVIDED_PAID_T",
+      "signoff": {
+        "final_name": "CHOOSE_ONE_ME_PROVIDED_PAID_TIME_OFF_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "ME_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_NONEXEMPT_RECORD_SUCH_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "All nonexempt employees must record such breaks.",
+      "source": "[OPTIONAL**: All nonexempt employees must record such breaks.**]",
+      "signoff": {
+        "final_name": "IF_ME_NONEXEMPT_RECORD_SUCH_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_VIOLATION_MAINE_LAW_PERSON_WHO",
+      "proposed_kind": "asked",
+      "gates": "** It is a violation of Maine law for a person who has been issued a learner's permit to o",
+      "source": "[OPTIONAL:** It is a violation of Maine law for a person who has been issued a learner's p",
+      "signoff": {
+        "final_name": "IF_ME_VIOLATION_MAINE_LAW_PERSON_WHO",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ME_MAINE_LAW_PROHIBITS_COMMERCIAL_DRIVERS",
+      "proposed_kind": "asked",
+      "gates": "** Maine law prohibits commercial drivers from texting or using a handheld mobile telephon",
+      "source": "[OPTIONAL:** Maine law prohibits commercial drivers from texting or using a handheld mobil",
+      "signoff": {
+        "final_name": "IF_ME_MAINE_LAW_PROHIBITS_COMMERCIAL_DRIVERS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,1822 @@
+{
+  "state": "New York",
+  "code": "NY",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "NY_CONTACT_INFORMATION",
+      "default_class": "cosmetic",
+      "desc": "contact information",
+      "source": "[insert contact information]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPROPRIATE_TITLE_DEPARTMENT_WHOM_COMPLAINTS",
+      "default_class": "cosmetic",
+      "desc": "appropriate company title or department to whom complaints should be directed",
+      "source": "[or insert appropriate company title or department to whom complaints should be directed]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_WHERE_CAN_OBTAIN_COMPLAINT_FORM",
+      "default_class": "cosmetic",
+      "desc": "where employees can obtain the complaint form (e.g., attached to the anti-discri",
+      "source": "[insert where employees can obtain the complaint form (e.g., attached to the anti-discrimi"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_TITLE_DESIGNATED_REPRESENTATIVE_CONTACT_DETA",
+      "default_class": "cosmetic",
+      "desc": "title of a designated company representative or contact details for a complaint ",
+      "source": "[insert title of a designated company representative or contact details for a complaint ho"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_INDIVIDUALS_CAN_ALSO_CONTACT_TOWN",
+      "proposed_kind": "asked",
+      "gates": "Individuals can also contact the town, city or county in which they live or work to find o",
+      "source": "[OPTIONAL**: Individuals can also contact the town, city or county in which they live or w"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_ADDITIONAL_INFORMATION_INCLUDING_PHYSICAL_LO",
+      "proposed_kind": "asked",
+      "gates": "Additional information, including the physical location of agency offices and the rules an",
+      "source": "[OPTIONAL**: Additional information, including the physical location of agency offices and"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPROPRIATE_TERM_E_G_POLICY",
+      "default_class": "cosmetic",
+      "desc": "appropriate term (e.g., policy, handbook, New York Handbook Supplement)",
+      "source": "[insert appropriate term (e.g., policy, handbook, New York Handbook Supplement)]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_COMMON_AREA_ELECTRONIC_SITE_WHERE",
+      "default_class": "cosmetic",
+      "desc": "common area or electronic site where the notice is posted",
+      "source": "[indicate common area or electronic site where the notice is posted]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_LEAST_TWO_INTERNAL_RECIPIENT_NAMES",
+      "default_class": "cosmetic",
+      "desc": "at least two internal recipient names with contact information OR \"any member of",
+      "source": "[insert at least two internal recipient names with contact information OR \"any member of t"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_D_PRIOR_REPORT_S_HAVE",
+      "proposed_kind": "asked",
+      "gates": "** D. Prior Report(s) - Have you reported your concerns to anyone else at the Company? If ",
+      "source": "[OPTIONAL:** D. Prior Report(s) - Have you reported your concerns to anyone else at the Co"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CONTACT_INFORMATION",
+      "default_class": "cosmetic",
+      "desc": "contact information",
+      "source": "[insert contact information]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPROPRIATE_TITLE_DEPARTMENT_WHOM_COMPLAINTS",
+      "default_class": "cosmetic",
+      "desc": "appropriate company title or department to whom complaints should be directed",
+      "source": "[or insert appropriate company title or department to whom complaints should be directed]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_WHERE_CAN_OBTAIN_COMPLAINT_FORM",
+      "default_class": "cosmetic",
+      "desc": "where employees can obtain the complaint form (e.g., attached to the anti-discri",
+      "source": "[insert where employees can obtain the complaint form (e.g., attached to the anti-discrimi"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_TITLE_DESIGNATED_REPRESENTATIVE_CONTACT_DETA",
+      "default_class": "cosmetic",
+      "desc": "title of a designated company representative or contact details for a complaint ",
+      "source": "[insert title of a designated company representative or contact details for a complaint ho"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_INDIVIDUALS_CAN_ALSO_CONTACT_TOWN",
+      "proposed_kind": "asked",
+      "gates": "Individuals can also contact the town, city or county in which they live or work to find o",
+      "source": "[OPTIONAL**: Individuals can also contact the town, city or county in which they live or w"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_ADDITIONAL_INFORMATION_INCLUDING_PHYSICAL_LO",
+      "proposed_kind": "asked",
+      "gates": "Additional information, including the physical location of agency offices and the rules an",
+      "source": "[OPTIONAL**: Additional information, including the physical location of agency offices and"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_LOCATION_RELEVANT_POLICIES",
+      "default_class": "cosmetic",
+      "desc": "location of relevant policies",
+      "source": "[insert location of relevant policies]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_APPROPRIATE_REPRESENTATIVE_DEPARTMENT",
+      "default_class": "cosmetic",
+      "desc": "name of appropriate company representative or department",
+      "source": "[insert name of appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NUMBER_DAYS",
+      "default_class": "substantive",
+      "desc": "number of days",
+      "source": "[insert number of days]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_APPROPRIATE_REPRESENTATIVE_DEPARTMENT",
+      "default_class": "cosmetic",
+      "desc": "name of appropriate company representative or department",
+      "source": "[insert name of appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "paid or unpaid",
+      "source": "[insert paid or unpaid]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "paid or unpaid",
+      "source": "[insert paid or unpaid]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NY_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid and Unpaid Sick Leave (New York City)\" through the block before \"Sick Leave (New York City)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_NEW_YORK_CITY",
+      "proposed_kind": "asked",
+      "gates": "** in New York City",
+      "source": "[OPTIONAL:** in New York City**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_BENEFIT_YEAR_2026_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "**benefit year **OR** 2026 calendar year**",
+      "source": "[ insert **benefit year **OR** 2026 calendar year**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_MINIMUM_INCREMENT_TIME_NOT",
+      "default_class": "substantive",
+      "desc": "a reasonable minimum increment of time, not to exceed four hours",
+      "source": "[insert a reasonable minimum increment of time, not to exceed four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NUMBER_UP_SEVEN",
+      "default_class": "substantive",
+      "desc": "a number up to seven",
+      "source": "[insert a number up to seven]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_NOTICE_INCLU",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice that includes both verbal and written",
+      "source": "[insert reasonable procedures for providing notice that includes both verbal and written m"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department (e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department (e.g., H"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_WRITTEN_CONF",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing written confirmation/verification documents ",
+      "source": "[insert reasonable procedures for providing written confirmation/verification documents (e"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department (e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department (e.g., H"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_VERIFICATION",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing verification documents (e.g., via email to {",
+      "source": "[insert reasonable procedures for providing verification documents (e.g., via email to {{N"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_DOCUMENTATIO",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL",
+      "source": "[insert reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL_A"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_PAYMENT_USE_PAID_SICK_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "**Payment for use of paid sick leave may be withheld until the employee has submitted the ",
+      "source": "[OPTIONAL: **Payment for use of paid sick leave may be withheld until the employee has sub"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NY_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Sick Leave (New York City)\" through the block before \"Bereavement Leave\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_NEW_YORK_CITY",
+      "proposed_kind": "asked",
+      "gates": "** in New York City",
+      "source": "[OPTIONAL:** in New York City**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_BENEFIT_YEAR_2026_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "** benefit year **OR** 2026 calendar year**",
+      "source": "[insert** benefit year **OR** 2026 calendar year**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_MINIMUM_INCREMENT_TIME_NOT",
+      "default_class": "substantive",
+      "desc": "a reasonable minimum increment of time, not to exceed four hours",
+      "source": "[insert a reasonable minimum increment of time, not to exceed four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NUMBER_UP_SEVEN",
+      "default_class": "substantive",
+      "desc": "a number up to seven",
+      "source": "[insert a number up to seven]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_NOTICE_INCLU",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice that includes both verbal and written",
+      "source": "[insert reasonable procedures for providing notice that includes both verbal and written m"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department (e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department (e.g., H"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_WRITTEN_CONF",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing written confirmation/verification documents ",
+      "source": "[insert reasonable procedures for providing written confirmation/verification documents (e"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department (e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department (e.g., H"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_VERIFICATION",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing verification documents (e.g., via email to {",
+      "source": "[insert reasonable procedures for providing verification documents (e.g., via email to {{N"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_DOCUMENTATIO",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL",
+      "source": "[insert reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL_A"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_NOT_SELF_INSURED",
+      "proposed_kind": "asked",
+      "gates": "and the insurance carrier",
+      "condition": "if not self-insured",
+      "source": "[include if not self-insured: and the insurance carrier]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EITHER_THIRD_PARTY_PROVIDER_NEW",
+      "default_class": "cosmetic",
+      "desc": "either a third-party provider or the New York State Insurance Fund or the Compan",
+      "source": "[insert either a third-party provider or the New York State Insurance Fund or the Company]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_ADDITIONAL_FORMAT_DESIGNATED_CARRIER_SELF",
+      "default_class": "cosmetic",
+      "desc": "additional format designated by the carrier or a self-insured employer,",
+      "source": "[insert additional format designated by the carrier or a self-insured employer,]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_OTHER_DESIGNATED_FORMAT",
+      "default_class": "cosmetic",
+      "desc": "other designated format",
+      "source": "[insert other designated format]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_NY_OTHER_DESIGNATED_FORMAT",
+      "proposed_kind": "asked",
+      "gates": "or {{NY_OTHER_DESIGNATED_FORMAT}}",
+      "source": "[OPTIONAL: or {{NY_OTHER_DESIGNATED_FORMAT}}]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_FOLLOWING_APPLICABLE_PARTICIPANT_WORK_EXPERI",
+      "default_class": "cosmetic",
+      "desc": "any of the following as applicable: as a participant in a work experience progra",
+      "source": "[insert any of the following as applicable: as a participant in a work experience program "
+    },
+    {
+      "kind": "variable",
+      "name": "NY_S_CHOSEN_REGULAR_CONSECUTIVE_12",
+      "default_class": "substantive",
+      "desc": "the Company's chosen regular and consecutive 12-month period (e.g., calendar yea",
+      "source": "[insert the Company's chosen regular and consecutive 12-month period (e.g., calendar year,"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_SPECIFIC_NOTICE_PROCEDURE_WHICH_CAN",
+      "default_class": "cosmetic",
+      "desc": "the specific notice procedure, which can include oral, written, electronic or ot",
+      "source": "[insert the specific notice procedure, which can include oral, written, electronic or othe"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_WHO_CANNOT_GIVE_REASONABLE_ADVANCE",
+      "proposed_kind": "asked",
+      "gates": "** An employee who cannot give reasonable advance notice must provide certification suppor",
+      "source": "[OPTIONAL:** An employee who cannot give reasonable advance notice must provide certificat"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_UNNAMED",
+      "default_class": "cosmetic",
+      "desc": "\"may\" or \"must\"",
+      "source": "[insert \"may\" or \"must\"]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_PROVIDED_PAID_TIME_OFF",
+      "default_class": "substantive",
+      "desc": "any applicable company-provided paid time off, such as sick leave, vacation or P",
+      "source": "[insert any applicable company-provided paid time off, such as sick leave, vacation or PTO"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CALENDAR_YEAR_ANOTHER_REGULAR_CONSECUTIVE",
+      "default_class": "substantive",
+      "desc": "calendar year or another regular, consecutive 12-month period of time such as ta",
+      "source": "[insert calendar year or another regular, consecutive 12-month period of time such as tax "
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_MINIMUM_INCREMENT_TIME_NOT",
+      "default_class": "substantive",
+      "desc": "a reasonable minimum increment of time, not to exceed four hours",
+      "source": "[insert a reasonable minimum increment of time, not to exceed four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CALENDAR_YEAR_ANOTHER_REGULAR_CONSECUTIVE",
+      "default_class": "substantive",
+      "desc": "calendar year or another regular, consecutive 12-month period of time such as ta",
+      "source": "[insert calendar year or another regular, consecutive 12-month period of time such as tax "
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CALENDAR_YEAR_ANOTHER_REGULAR_CONSECUTIVE",
+      "default_class": "substantive",
+      "desc": "calendar year or another regular, consecutive 12-month period of time such as ta",
+      "source": "[insert calendar year or another regular, consecutive 12-month period of time such as tax "
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CALENDAR_YEAR_ANOTHER_REGULAR_CONSECUTIVE",
+      "default_class": "substantive",
+      "desc": "calendar year or another regular, consecutive 12-month period of time such as ta",
+      "source": "[insert calendar year or another regular, consecutive 12-month period of time such as tax "
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_MINIMUM_INCREMENT_TIME_NOT",
+      "default_class": "substantive",
+      "desc": "a reasonable minimum increment of time, not to exceed four hours",
+      "source": "[insert a reasonable minimum increment of time, not to exceed four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CALENDAR_YEAR_ANOTHER_REGULAR_CONSECUTIVE",
+      "default_class": "substantive",
+      "desc": "calendar year or another regular, consecutive 12-month period of time such as ta",
+      "source": "[insert calendar year or another regular, consecutive 12-month period of time such as tax "
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CALENDAR_YEAR_ANOTHER_REGULAR_CONSECUTIVE",
+      "default_class": "substantive",
+      "desc": "calendar year or another regular, consecutive 12-month period of time such as ta",
+      "source": "[insert calendar year or another regular, consecutive 12-month period of time such as tax "
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CALENDAR_YEAR_ANOTHER_REGULAR_CONSECUTIVE",
+      "default_class": "substantive",
+      "desc": "calendar year or another regular, consecutive 12-month period of time such as ta",
+      "source": "[insert calendar year or another regular, consecutive 12-month period of time such as tax "
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_MINIMUM_INCREMENT_TIME_NOT",
+      "default_class": "substantive",
+      "desc": "a reasonable minimum increment of time, not to exceed four hours",
+      "source": "[insert a reasonable minimum increment of time, not to exceed four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CALENDAR_YEAR_ANOTHER_REGULAR_CONSECUTIVE",
+      "default_class": "substantive",
+      "desc": "calendar year or another regular, consecutive 12-month period of time such as ta",
+      "source": "[insert calendar year or another regular, consecutive 12-month period of time such as tax "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_EMPLOYER_COVERED_FEDERAL_FMLA",
+      "proposed_kind": "asked",
+      "gates": "** (e.g., the federal FMLA)**",
+      "condition": "employer is covered by the federal FMLA",
+      "source": "[insert if employer is covered by the federal FMLA:** (e.g., the federal FMLA)**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CALENDAR_YEAR_ANOTHER_REGULAR_CONSECUTIVE",
+      "default_class": "substantive",
+      "desc": "calendar year or another regular, consecutive 12-month period of time such as ta",
+      "source": "[insert calendar year or another regular, consecutive 12-month period of time such as tax "
+    },
+    {
+      "kind": "section_choice",
+      "name": "NY_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid and Unpaid Sick Leave (New York City)\" through the block before \"Paid and Unpaid Sick Leave (New York City)\""
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_NEW_YORK_CITY",
+      "proposed_kind": "asked",
+      "gates": "** in New York City",
+      "source": "[OPTIONAL:** in New York City**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year Otherwise, delete this definit",
+      "source": "[insert definition if anything other than a calendar year Otherwise, delete this definitio"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_BENEFIT_YEAR_2026_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "**benefit year **OR** 2026 calendar year**",
+      "source": "[ insert **benefit year **OR** 2026 calendar year**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_MINIMUM_INCREMENT_TIME_NOT",
+      "default_class": "substantive",
+      "desc": "a reasonable minimum increment of time, not to exceed four hours",
+      "source": "[insert a reasonable minimum increment of time, not to exceed four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NUMBER_UP_SEVEN",
+      "default_class": "substantive",
+      "desc": "a number up to seven",
+      "source": "[insert a number up to seven]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_NOTICE_INCLU",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice that includes both verbal and written",
+      "source": "[insert reasonable procedures for providing notice that includes both verbal and written m"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department (e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department (e.g., H"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_WRITTEN_CONF",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing written confirmation/verification documents ",
+      "source": "[insert reasonable procedures for providing written confirmation/verification documents (e"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department (e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department (e.g., H"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_VERIFICATION",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing verification documents (e.g., via email to {",
+      "source": "[insert reasonable procedures for providing verification documents (e.g., via email to {{N"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_DOCUMENTATIO",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL",
+      "source": "[insert reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL_A"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_PAYMENT_USE_PAID_SICK_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "**Payment for use of paid sick leave may be withheld until the employee has submitted the ",
+      "source": "[OPTIONAL: **Payment for use of paid sick leave may be withheld until the employee has sub"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NY_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid and Unpaid Sick Leave (New York City)\" through the block before \"Sick Leave (New York City)\""
+    },
+    {
+      "kind": "variable",
+      "name": "NY_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEA",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEAR:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_BENEFIT_YEAR_2026_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "**benefit year **OR** 2026 calendar year**",
+      "source": "[insert **benefit year **OR** 2026 calendar year**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and insert other written or electronic medium",
+      "source": "[OPTIONAL: **and insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_MINIMUM_INCREMENT_TIME_NOT",
+      "default_class": "substantive",
+      "desc": "a reasonable minimum increment of time, not to exceed four hours",
+      "source": "[insert a reasonable minimum increment of time, not to exceed four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NUMBER_UP_SEVEN",
+      "default_class": "substantive",
+      "desc": "a number up to seven",
+      "source": "[insert a number up to seven]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+      "default_class": "cosmetic",
+      "desc": "name/contact information for appropriate company representative",
+      "source": "[insert name/contact information for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_NOTICE_INCLU",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice that includes both verbal and written",
+      "source": "[insert reasonable procedures for providing notice that includes both verbal and written m"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+      "default_class": "cosmetic",
+      "desc": "name/contact information for appropriate company representative or department (e",
+      "source": "[insert name/contact information for appropriate company representative or department (e.g"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_WRITTEN_CONF",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing written confirmation/verification documents ",
+      "source": "[insert reasonable procedures for providing written confirmation/verification documents (e"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+      "default_class": "cosmetic",
+      "desc": "name/contact information for appropriate company representative or department (e",
+      "source": "[insert name/contact information for appropriate company representative or department (e.g"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_VERIFICATION",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing verification documents (e.g., via email to {",
+      "source": "[insert reasonable procedures for providing verification documents (e.g., via email to {{N"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_DOCUMENTATIO",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL",
+      "source": "[insert reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL_A"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_PAYMENT_USE_SICK_LEAVE_WITHHELD",
+      "proposed_kind": "asked",
+      "gates": "**Payment for use of sick leave may be withheld until the employee has submitted the reque",
+      "source": "[OPTIONAL: **Payment for use of sick leave may be withheld until the employee has submitte"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NY_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Sick Leave (New York City)\" through the block before \"Paid and Unpaid Sick Leave (New York City)\""
+    },
+    {
+      "kind": "variable",
+      "name": "NY_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEA",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEAR:** For employees"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_MINIMUM_INCREMENT_TIME_NOT",
+      "default_class": "substantive",
+      "desc": "a reasonable minimum increment of time, not to exceed four hours",
+      "source": "[insert a reasonable minimum increment of time, not to exceed four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NUMBER_UP_SEVEN",
+      "default_class": "substantive",
+      "desc": "a number up to seven",
+      "source": "[insert a number up to seven]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+      "default_class": "cosmetic",
+      "desc": "name/contact information for appropriate company representative",
+      "source": "[insert name/contact information for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_NOTICE_INCLU",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice that includes both verbal and written",
+      "source": "[insert reasonable procedures for providing notice that includes both verbal and written m"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+      "default_class": "cosmetic",
+      "desc": "name/contact information for appropriate company representative or department (e",
+      "source": "[insert name/contact information for appropriate company representative or department (e.g"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_WRITTEN_CONF",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing written confirmation/verification documents ",
+      "source": "[insert reasonable procedures for providing written confirmation/verification documents (e"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+      "default_class": "cosmetic",
+      "desc": "name/contact information for appropriate company representative or department (e",
+      "source": "[insert name/contact information for appropriate company representative or department (e.g"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_VERIFICATION",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing verification documents (e.g., via email to {",
+      "source": "[insert reasonable procedures for providing verification documents (e.g., via email to {{N"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_DOCUMENTATIO",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL",
+      "source": "[insert reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL_A"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_OPTION_2_SHOULD_SUBMIT_VERIFICATION_DOCUMENTS_REQUEST",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees should submit verification documents requested by the Company to **{{NY_NAME_C",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - **Employees should submit verification documents requested by the Company to *"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NY_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid and Unpaid Sick Leave (New York City)\" through the block before \"Paid Prenatal Personal Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "NY_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEA",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEAR:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_BENEFIT_YEAR_2026_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "**benefit year **OR** 2026 calendar year**",
+      "source": "[ insert **benefit year **OR** 2026 calendar year**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_MINIMUM_INCREMENT_TIME_NOT",
+      "default_class": "substantive",
+      "desc": "a reasonable minimum increment of time, not to exceed four hours",
+      "source": "[insert a reasonable minimum increment of time, not to exceed four hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NUMBER_UP_SEVEN",
+      "default_class": "substantive",
+      "desc": "a number up to seven",
+      "source": "[insert a number up to seven]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+      "default_class": "cosmetic",
+      "desc": "name/contact information for appropriate company representative",
+      "source": "[insert name/contact information for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_NOTICE_INCLU",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice that includes both verbal and written",
+      "source": "[insert reasonable procedures for providing notice that includes both verbal and written m"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+      "default_class": "cosmetic",
+      "desc": "name/contact information for appropriate company representative or department (e",
+      "source": "[insert name/contact information for appropriate company representative or department (e.g"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_WRITTEN_CONF",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing written confirmation/verification documents ",
+      "source": "[insert reasonable procedures for providing written confirmation/verification documents (e"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_INFORMATION_APPROPRIATE_REPRESE",
+      "default_class": "cosmetic",
+      "desc": "name/contact information for appropriate company representative or department (e",
+      "source": "[insert name/contact information for appropriate company representative or department (e.g"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_VERIFICATION",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing verification documents (e.g., via email to {",
+      "source": "[insert reasonable procedures for providing verification documents (e.g., via email to {{N"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_EMAIL_ADDRESS",
+      "default_class": "cosmetic",
+      "desc": "email address",
+      "source": "[insert email address]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_DOCUMENTATIO",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL",
+      "source": "[insert reasonable procedures for providing documentation (e.g., via email to {{NY_EMAIL_A"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_PAYMENT_USE_PAID_SICK_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "**Payment for use of paid sick leave may be withheld until the employee has submitted the ",
+      "source": "[OPTIONAL: **Payment for use of paid sick leave may be withheld until the employee has sub"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g. ",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g. th"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_NOTICE_WHICH",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, which should include both verbal and",
+      "source": "[explain reasonable procedures for providing notice, which should include both verbal and "
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_VACATION_PAID_TIME_OFF",
+      "default_class": "substantive",
+      "desc": "as applicable: **vacation, paid time off (PTO)**",
+      "source": "[insert as applicable: **vacation, paid time off (PTO)**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "paid **or **unpaid",
+      "source": "[**paid **or **unpaid**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_NY_PAID_UNPAID_SICK",
+      "default_class": "substantive",
+      "desc": "as applicable: {{NY_PAID_UNPAID}}** sick leave**",
+      "source": "[insert as applicable: {{NY_PAID_UNPAID}}** sick leave**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_VACATION_PTO_PAID_SICK",
+      "default_class": "substantive",
+      "desc": "as applicable: **vacation, PTO or paid sick leave**",
+      "source": "[insert as applicable: **vacation, PTO or paid sick leave**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_FED_FMLA_NEW_YORK",
+      "default_class": "substantive",
+      "desc": "as applicable:** the Fed-FMLA, New York\u2019s Paid Family Leave Benefits Law (PFLBL)",
+      "source": "[insert as applicable:** the Fed-FMLA, New York\u2019s Paid Family Leave Benefits Law (PFLBL)**"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_SHORT_TERM_DISABILITY_INSURANCE",
+      "default_class": "substantive",
+      "desc": "as applicable: short-term disability insurance benefits and/or other prenatal pa",
+      "source": "[insert as applicable: short-term disability insurance benefits and/or other prenatal pay "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_ALLOWING_USE_PPPL_SUPPLEMENT_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "**It is an employee\u2019s responsibility to apply for any applicable benefits for which the em",
+      "condition": "allowing use of PPPL to supplement disability",
+      "source": "[Insert if allowing use of PPPL to supplement disability: **It is an employee\u2019s responsibi"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert  name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g. ",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g. th"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_REASONABLE_PROCEDURES_PROVIDING_NOTICE_WHICH",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, which should include both verbal and",
+      "source": "[explain reasonable procedures for providing notice, which should include both verbal and "
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_VACATION_PAID_TIME_OFF",
+      "default_class": "substantive",
+      "desc": "as applicable: **vacation, paid time off (PTO)**",
+      "source": "[insert as applicable: **vacation, paid time off (PTO)**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_PAID_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": "as applicable: **paid sick leave**",
+      "source": "[insert as applicable: **paid sick leave**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_VACATION_PTO_PAID_SICK",
+      "default_class": "substantive",
+      "desc": "as applicable: **vacation, PTO or paid sick leave**",
+      "source": "[insert as applicable: **vacation, PTO or paid sick leave**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_FED_FMLA_NEW_YORK",
+      "default_class": "substantive",
+      "desc": "as applicable:** the Fed-FMLA, New York's Paid Family Leave Benefits Law (PFLBL)",
+      "source": "[insert as applicable:** the Fed-FMLA, New York's Paid Family Leave Benefits Law (PFLBL)**"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPLICABLE_SHORT_TERM_DISABILITY_INSURANCE",
+      "default_class": "substantive",
+      "desc": "as applicable: **short-term disability insurance benefits and/or other prenatal ",
+      "source": "[insert as applicable: **short-term disability insurance benefits and/or other prenatal pa"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_ALLOWING_USE_PPPL_SUPPLEMENT_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "**It is an employee's responsibility to apply for any applicable benefits for which the em",
+      "condition": "allowing use of PPPL to supplement disability",
+      "source": "[Insert if allowing use of PPPL to supplement disability: **It is an employee's responsibi"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_OTHER_THOSE_WORKING_CONNECTION_S",
+      "proposed_kind": "asked",
+      "gates": "** other than those working in, or in connection with, the Company's factories",
+      "source": "[OPTIONAL:** other than those working in, or in connection with, the Company's factories**"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_NONEXEMPT_PROHIBITED_PERFORMING_WORK_WHILE",
+      "proposed_kind": "asked",
+      "gates": "** Nonexempt employees are prohibited from performing any work while on a lactation break,",
+      "source": "[Optional:** Nonexempt employees are prohibited from performing any work while on a lactat"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_LOCATION",
+      "default_class": "cosmetic",
+      "desc": "location",
+      "source": "[insert location]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_HAS_DEDICATED_LACTATION_ROOM",
+      "proposed_kind": "asked",
+      "gates": "** The lactation room is located **{{NY_LOCATION}}**.**",
+      "condition": "the Company has a dedicated lactation room",
+      "source": "[Insert if the Company has a dedicated lactation room:** The lactation room is located **{"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_DOES_NOT_HAVE_DEDICATED_LACTATION",
+      "proposed_kind": "asked",
+      "gates": "** Employees will be informed as soon as practicable when a lactation room or location has",
+      "condition": "the Company does not have a dedicated lactation room",
+      "source": "[Insert if the Company does not have a dedicated lactation room:** Employees will be infor"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_WORKPLACE_HAS_ELECTRICITY",
+      "proposed_kind": "asked",
+      "gates": "** an electrical outlet,**",
+      "condition": "the workplace has electricity",
+      "source": "[insert if the workplace has electricity:** an electrical outlet,**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_WORKPLACE_HAS_ACCESS_REFRIGERATION",
+      "proposed_kind": "asked",
+      "gates": "** and access to refrigeration to store the expressed milk**",
+      "condition": "the workplace has access to refrigeration",
+      "source": "[insert if the workplace has access to refrigeration:** and access to refrigeration to sto"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPROPRIATE_SUBMISSION_PROCEDURE",
+      "default_class": "cosmetic",
+      "desc": "appropriate submission procedure",
+      "source": "[insert appropriate submission procedure]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CONTACT_DETAILS_E_G_HUMAN",
+      "default_class": "cosmetic",
+      "desc": "contact details, e.g., \"Human Resources\"",
+      "source": "[insert contact details, e.g., \"Human Resources\"]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CONTACT_DETAILS",
+      "default_class": "cosmetic",
+      "desc": "contact details",
+      "source": "[insert contact details]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NUMBER_DAYS_NOT_EXCEED_30",
+      "default_class": "substantive",
+      "desc": "number of days, not to exceed 30",
+      "source": "[insert number of days, not to exceed 30]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_MEANS_TRANSMITTAL_INCLUDING_ELECTRONIC_MEANS",
+      "default_class": "cosmetic",
+      "desc": "means of transmittal, including electronic means",
+      "source": "[insert means of transmittal, including electronic means]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_PROCEDURE_OBTAINING_WRITTEN_CONSENT_INCLUDIN",
+      "default_class": "cosmetic",
+      "desc": "procedure for obtaining written consent (including via electronic transmission)",
+      "source": "[indicate procedure for obtaining written consent (including via electronic transmission)]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_USING_CALL_SHIFTS",
+      "proposed_kind": "asked",
+      "gates": "The Company will also provide schedule change premium pay to employees who are not called ",
+      "condition": "using on-call shifts",
+      "source": "[insert if using on-call shifts: The Company will also provide schedule change premium pay"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_TITLE_WRITTEN_PROGRESSIVE_DISCIPLINE_POLICY",
+      "default_class": "cosmetic",
+      "desc": "title of written progressive discipline policy",
+      "source": "[insert title of written progressive discipline policy]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_METHOD_WHICH_ADDITIONAL_SHIFTS_POSTED",
+      "default_class": "cosmetic",
+      "desc": "the method by which additional shifts will be posted (e.g., through a notice pos",
+      "source": "[insert the method by which additional shifts will be posted (e.g., through a notice poste"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_EMPLOYERS_50_MORE_FAST_FOOD",
+      "proposed_kind": "asked",
+      "gates": "** in the same borough as the location where the shifts will be worked",
+      "condition": "FOR EMPLOYERS WITH 50 OR MORE FAST FOOD ESTABLISHMENTS IN NE",
+      "source": "[OPTIONAL FOR EMPLOYERS WITH 50 OR MORE FAST FOOD ESTABLISHMENTS IN NEW YORK CITY:** in th"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_SAME_METHOD_WHICH_COMMUNICATED_OFFER",
+      "default_class": "cosmetic",
+      "desc": "same method by which the Company communicated the offer of additional shifts (e.",
+      "source": "[insert same method by which the Company communicated the offer of additional shifts (e.g."
+    },
+    {
+      "kind": "variable",
+      "name": "NY_MEANS_TRANSMITTAL_INCLUDING_ELECTRONIC_MEANS",
+      "default_class": "cosmetic",
+      "desc": "means of transmittal, including electronic means",
+      "source": "[insert means of transmittal, including electronic means]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_S_PREFERRED_CALENDAR_YEAR_E",
+      "default_class": "substantive",
+      "desc": "company's preferred \"calendar year,\" e.g., fiscal year, tax year, January 1 to D",
+      "source": "[insert company's preferred \"calendar year,\" e.g., fiscal year, tax year, January 1 to Dec"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_NONEXEMPT_PROHIBITED_PERFORMING_WORK_WHILE",
+      "proposed_kind": "asked",
+      "gates": "** Nonexempt employees are prohibited from performing any work while on a lactation break,",
+      "source": "[Optional:** Nonexempt employees are prohibited from performing any work while on a lactat"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPROPRIATE_SUBMISSION_PROCEDURE",
+      "default_class": "cosmetic",
+      "desc": "appropriate submission procedure",
+      "source": "[insert appropriate submission procedure]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_CONTACT_DETAILS_E_G_HUMAN",
+      "default_class": "cosmetic",
+      "desc": "contact details, e.g. \u201cHuman Resources\u201d",
+      "source": "[insert contact details, e.g. \u201cHuman Resources\u201d]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_ADMINISTRATOR",
+      "default_class": "cosmetic",
+      "desc": "name of administrator",
+      "source": "[insert name of administrator]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_SELF_INSURED_COMPANIES_INSERT_COMPANIES",
+      "default_class": "cosmetic",
+      "desc": "for self-insured companies:** by the Company **OR insert for companies that use ",
+      "source": "[Insert for self-insured companies:** by the Company **OR insert for companies that use an"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_S_LEAVE_ADMINISTRATOR",
+      "default_class": "substantive",
+      "desc": "the name of the Company's leave administrator",
+      "source": "[insert the name of the Company's leave administrator]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "method and contact details for providing written notice",
+      "source": "[insert method and contact details for providing written notice]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_OPTION_1_SELF_INSURED_COMPANIES_INSERT_APPROPRIATE",
+      "proposed_kind": "choose_one",
+      "gates": "for self-insured companies:  insert appropriate method and contact for application for ben",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - for self-insured companies:  insert appropriate method and contact for applica"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_ADMINISTRATOR",
+      "default_class": "cosmetic",
+      "desc": "name of administrator",
+      "source": "[insert name of administrator]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_SELF_INSURED_COMPANIES_INSERT_COMPANIES",
+      "default_class": "cosmetic",
+      "desc": "for self-insured companies:** by the Company **OR insert for companies that use ",
+      "source": "[insert for self-insured companies:** by the Company **OR insert for companies that use an"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_USING_ACCRUAL_METHOD",
+      "proposed_kind": "derived",
+      "gates": "**accrued and**",
+      "condition": "employers with using the accrual method",
+      "source": "[insert for employers using the accrual method: **accrued and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_VACATION_SICK_LEAVE_PTO_OTHER",
+      "default_class": "substantive",
+      "desc": "vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, sick leave, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_USING_ACCRUAL_METHOD",
+      "proposed_kind": "derived",
+      "gates": "**accrued and**",
+      "condition": "employers with using the accrual method",
+      "source": "[insert for employers using the accrual method: **accrued and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_VACATION_SICK_LEAVE_PTO_OTHER",
+      "default_class": "substantive",
+      "desc": "vacation, sick leave, PTO, or any other Company paid time off benefits",
+      "source": "[insert vacation, sick leave, PTO, or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_VACATION_SICK_LEAVE_PTO_OTHER",
+      "default_class": "substantive",
+      "desc": "vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, sick leave, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_OPTION_1_PROVIDED_PAID_TIME_OFF_INCLUDING",
+      "proposed_kind": "choose_one",
+      "gates": "** Company-provided paid time off, including **{{NY_VACATION_SICK_LEAVE_PTO_OTHER}} cannot",
+      "condition": "",
+      "option_id": "1",
+      "source": "[OPTION 1:** Company-provided paid time off, including **{{NY_VACATION_SICK_LEAVE_PTO_OTHE"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_VACATION_SICK_LEAVE_PTO_OTHER",
+      "default_class": "substantive",
+      "desc": "vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, sick leave, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_OPTION_2_ALSO_USE_PROVIDED_PAID_TIME",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may also use Company-provided paid time off, including **{{NY_VACATION_SICK_LE",
+      "condition": "",
+      "option_id": "2",
+      "source": "[OPTION 2: **Employees may also use Company-provided paid time off, including **{{NY_VACAT"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_NY_PROVIDED_PAID_TIME_OFF_INCLUDING",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_NY_OPTION_1_PROVIDED_PAID_TIME_OFF_INCLUDING}} ** Company-provided paid time of",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements as applicable: ** **{{#IF_NY_OPTION_1_PROVIDED_PAI"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**and/or the insurance carrier/leave administrator**",
+      "condition": "applicable",
+      "source": "[insert if applicable: **and/or the insurance carrier/leave administrator**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_FEDERAL_FMLA_COVERED_EMPLOYERS_FEDERAL",
+      "default_class": "substantive",
+      "desc": "for federal FMLA-covered employers:** the federal Family and Medical Leave Act a",
+      "source": "[insert for federal FMLA-covered employers:** the federal Family and Medical Leave Act and"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_SHORT_TERM_DISABILITY_INSURANCE_SALARY",
+      "default_class": "substantive",
+      "desc": "short-term disability insurance, salary continuation or any other Company-provid",
+      "source": "[insert short-term disability insurance, salary continuation or any other Company-provided"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_EMPLOYER_OFFERS_SHORT_TERM_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided disability plan or paid medical leave program, includin",
+      "condition": "- if employer offers short-term disability, etc.",
+      "source": "[OPTIONAL - if employer offers short-term disability, etc.:** The use of any Company-provi"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department , incl",
+      "source": "[insert name/contact details for appropriate company representative or department , includ"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_OWNED_VEHICLES",
+      "proposed_kind": "asked",
+      "gates": "** and in company-owned vehicles",
+      "source": "[OPTIONAL:** and in company-owned vehicles**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_LANGUAGE_COMMERCIAL_DRIVERS_EMPLOYED",
+      "proposed_kind": "asked",
+      "gates": "** New York law prohibits commercial drivers from using mobile phones and portable electro",
+      "condition": "language if commercial drivers are employed",
+      "source": "[OPTIONAL language if commercial drivers are employed:** New York law prohibits commercial"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_OPTION_1_MODEL_AIRBORNE_INFECTIOUS_DISEASE_EXPOSURE",
+      "proposed_kind": "choose_one",
+      "gates": "**Model Airborne Infectious Disease Exposure Prevention Plan",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - **Model Airborne Infectious Disease Exposure Prevention Plan**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NY_OPTION_2_UNNAMED",
+      "proposed_kind": "choose_one",
+      "gates": "the appropriate industry-specific model plan:** Agriculture; Construction; Delivery Servic",
+      "condition": "-",
+      "source": "[Option 2 - insert the appropriate industry-specific model plan:** Agriculture; Constructi"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_COMPLETE_ONE_FOLLOWING_ADDENDUM_ORGANIZATION",
+      "default_class": "cosmetic",
+      "desc": "and complete one of the following as an addendum to the organization's employee ",
+      "source": "[insert and complete one of the following as an addendum to the organization's employee ha"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_RELEVANT_POLICY_SUCH_ELECTRONIC_RESOURCES",
+      "default_class": "cosmetic",
+      "desc": "relevant policy, such as Electronic Resources",
+      "source": "[insert relevant policy, such as Electronic Resources]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_APPROPRIATE_CONTACT_INFORMATION",
+      "default_class": "cosmetic",
+      "desc": "appropriate contact information",
+      "source": "[insert appropriate contact information]"
+    },
+    {
+      "kind": "variable",
+      "name": "NY_S_NAME",
+      "default_class": "cosmetic",
+      "desc": "Company's Name",
+      "source": "[insert Company's Name]"
+    }
+  ],
+  "unresolved": [
+    "[employers with fewer than 50 fast food establishments in New York City should insert** in New York City**]"
+  ]
+}

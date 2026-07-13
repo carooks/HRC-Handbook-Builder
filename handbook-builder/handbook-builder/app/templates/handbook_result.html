@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block page_title %}{{ company }} Handbook{% endblock %}
+{% block page_subtitle %}Generated handbook{% endblock %}
+{% block content %}
+
+<div style="margin-bottom: 20px;">
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+    <div>
+      <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+        <i class="ti ti-book" style="font-size: 14px; color: var(--blue);"></i>
+        <div style="font-size: 12px; font-weight: 600; color: var(--navy);">{{ company }} Handbook</div>
+      </div>
+      <div style="font-size: 8px; color: #64748b;">Ready for delivery</div>
+    </div>
+    <div style="display: flex; gap: 6px;">
+      <button type="button" onclick="downloadMd()" style="background: var(--blue); color: white; border-radius: 6px; padding: 4px 8px; font-size: 8px; font-weight: 500; cursor: pointer;">
+        <i class="ti ti-download" style="font-size: 8px; margin-right: 2px;"></i>Download
+      </button>
+      <a href="/clients" style="background: white; border: 1px solid #cbd5e1; color: #334155; border-radius: 6px; padding: 4px 8px; font-size: 8px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;">Back</a>
+    </div>
+  </div>
+
+  <!-- Handbook preview -->
+  <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; overflow: hidden;">
+    <div style="font-family: 'Georgia', serif; line-height: 1.6; color: #0f172a; font-size: 11px;">
+      {{ html|safe }}
+    </div>
+  </div>
+
+  <!-- Hidden markdown for download -->
+  <textarea id="raw" style="display: none;">{{ md }}</textarea>
+</div>
+
+<script>
+function downloadMd() {
+  const md = document.getElementById('raw').value;
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '{{ company|replace(" ", "_") }}_handbook.md';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+
+{% endblock %}

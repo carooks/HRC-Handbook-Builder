@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+{% block page_title %}{{ client.name }}{% endblock %}
+{% block page_subtitle %}Client profile & handbooks{% endblock %}
+{% block content %}
+
+<div style="margin-bottom: 20px;">
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+    <div>
+      <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+        <i class="ti ti-building" style="font-size: 14px; color: var(--blue);"></i>
+        <div style="font-size: 12px; font-weight: 600; color: var(--navy);">{{ client.name }}</div>
+      </div>
+      <div style="font-size: 8px; color: #64748b;">Created {{ client.created_at[:10] if client.created_at else 'N/A' }}</div>
+    </div>
+    <button type="button" onclick="startHandbookWizard()" style="background: var(--navy); color: white; border-radius: 6px; padding: 4px 8px; font-size: 8px; font-weight: 500; cursor: pointer;">+ New handbook</button>
+  </div>
+
+  <!-- Handbooks section -->
+  <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-bottom: 1px solid #f1f5f9;">
+      <i class="ti ti-book" style="font-size: 10px; color: #1b87bc;"></i>
+      <div style="font-size: 8px; font-weight: 500; color: var(--navy);">Handbooks</div>
+    </div>
+
+    {% if client.handbooks %}
+      {% for hb in client.handbooks %}
+      <div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='white'">
+        <i class="ti ti-book" style="font-size: 10px; color: #1b87bc;"></i>
+        <div style="flex: 1;">
+          <div style="font-size: 8px; font-weight: 500; color: #0f172a;">{{ hb.base_template|upper }} Handbook</div>
+          <div style="font-size: 7px; color: #64748b;">Generated {{ hb.created_at[:10] }}</div>
+        </div>
+        <span style="font-size: 7px; padding: 2px 6px; border-radius: 3px; background: {% if hb.is_final %}#e7f6ec{% else %}#e0e7ff{% endif %}; color: {% if hb.is_final %}#065f46{% else %}#1e40af{% endif %};">{% if hb.is_final %}Final{% else %}Draft{% endif %}</span>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div style="padding: 20px; text-align: center;">
+        <i class="ti ti-inbox" style="font-size: 24px; color: #cbd5e1; display: block; margin-bottom: 8px;"></i>
+        <p style="font-size: 8px; color: #64748b; margin: 0;">No handbooks yet</p>
+        <button type="button" onclick="startHandbookWizard()" style="background: var(--navy); color: white; border-radius: 6px; padding: 4px 8px; font-size: 8px; font-weight: 500; cursor: pointer; margin-top: 8px;">Create first handbook</button>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Handbook Wizard Modal -->
+<div id="wizardModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50;">
+  <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+    <div style="background: white; border-radius: 8px; padding: 20px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h2 style="margin: 0; font-size: 12px; font-weight: 600; color: var(--navy);">New Handbook</h2>
+        <button type="button" onclick="closeWizard()" style="background: none; border: none; font-size: 16px; color: #64748b; cursor: pointer;">×</button>
+      </div>
+
+      <!-- Progress indicator -->
+      <div style="display: flex; gap: 4px; margin-bottom: 14px;">
+        <div id="step1-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--navy); cursor: pointer;" onclick="goToStep(1)"></div>
+        <div id="step2-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; cursor: pointer;" onclick="goToStep(2)"></div>
+        <div id="step3-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; cursor: pointer;" onclick="goToStep(3)"></div>
+        <div id="step4-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; cursor: pointer;" onclick="goToStep(4)"></div>
+      </div>
+
+      <form id="wizardForm">
+        <!-- Step 1: Intake Form Upload -->
+        <div id="step1" style="display: block;">
+          <p style="font-size: 9px; font-weight: 600; color: var(--navy); margin-bottom: 8px;">Step 1: Upload Intake Form</p>
+          <p style="font-size: 8px; color: #64748b; margin-bottom: 8px;">Upload client intake form (Excel or PDF)</p>
+          <label style="display: block; margin-bottom: 12px;">
+            <input type="file" id="intakeFile" accept=".xlsx,.pdf" style="width: 100%; padding: 4px 6px; border: 1px dashed #cbd5e1; border-radius: 4px; font-size: 7px;">
+          </label>
+          <p id="intake-status" style="font-size: 7px; color: #64748b; margin-bottom: 12px;"></p>
+
+          <div style="display: flex; gap: 6px; justify-content: flex-end;">
+            <button type="button" onclick="closeWizard()" style="background: white; border: 1px solid #cbd5e1; color: #334155; border-radius: 4px; padding: 4px 8px; font-size: 7px; font-weight: 500; cursor: pointer;">Cancel</button>
+            <button type="button" onclick="goToStep(2)" style="background: var(--navy); color: white; border-radius: 4px; padding: 4px 8px; font-size: 7px; font-weight: 500; cursor: pointer;">Next</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Roster Upload -->
+        <div id="step2" style="display: none;">
+          <p style="font-size: 9px; font-weight: 600; color: var(--navy); margin-bottom: 8px;">Step 2: Upload Employee Roster</p>
+          <p style="font-size: 8px; color: #64748b; margin-bottom: 8px;">Upload Excel file with employee locations (optional)</p>
+          <label style="display: block; margin-bottom: 12px;">
+            <input type="file" id="rosterFile" accept=".xlsx" style="width: 100%; padding: 4px 6px; border: 1px dashed #cbd5e1; border-radius: 4px; font-size: 7px;">
+          </label>
+          <p id="roster-status" style="font-size: 7px; color: #64748b; margin-bottom: 12px;"></p>
+
+          <div style="display: flex; gap: 6px; justify-content: flex-end;">
+            <button type="button" onclick="goToStep(1)" style="background: white; border: 1px solid #cbd5e1; color: #334155; border-radius: 4px; padding: 4px 8px; font-size: 7px; font-weight: 500; cursor: pointer;">Back</button>
+            <button type="button" onclick="goToStep(3)" style="background: var(--navy); color: white; border-radius: 4px; padding: 4px 8px; font-size: 7px; font-weight: 500; cursor: pointer;">Next</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Existing Handbook Upload -->
+        <div id="step3" style="display: none;">
+          <p style="font-size: 9px; font-weight: 600; color: var(--navy); margin-bottom: 8px;">Step 3: Upload Existing Handbook</p>
+          <p style="font-size: 8px; color: #64748b; margin-bottom: 8px;">Upload current handbook for comparison (optional)</p>
+          <label style="display: block; margin-bottom: 12px;">
+            <input type="file" id="handbookFile" accept=".pdf,.docx" style="width: 100%; padding: 4px 6px; border: 1px dashed #cbd5e1; border-radius: 4px; font-size: 7px;">
+          </label>
+          <p id="handbook-status" style="font-size: 7px; color: #64748b; margin-bottom: 12px;"></p>
+
+          <div style="display: flex; gap: 6px; justify-content: flex-end;">
+            <button type="button" onclick="goToStep(2)" style="background: white; border: 1px solid #cbd5e1; color: #334155; border-radius: 4px; padding: 4px 8px; font-size: 7px; font-weight: 500; cursor: pointer;">Back</button>
+            <button type="button" onclick="goToStep(4)" style="background: var(--navy); color: white; border-radius: 4px; padding: 4px 8px; font-size: 7px; font-weight: 500; cursor: pointer;">Next</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Select Base & States -->
+        <div id="step4" style="display: none;">
+          <p style="font-size: 9px; font-weight: 600; color: var(--navy); margin-bottom: 8px;">Step 4: Configure Handbook</p>
+
+          <label style="display: block; margin-bottom: 10px;">
+            <span style="font-size: 8px; font-weight: 600; color: var(--navy);">Base Template</span>
+            <select name="base_template" style="width: 100%; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 7px; margin-top: 4px; box-sizing: border-box;">
+              <option value="national">National Template</option>
+              {% for state in states %}
+              <option value="{{ state.code }}">{{ state.name }} Template</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label style="display: block; margin-bottom: 12px;">
+            <span style="font-size: 8px; font-weight: 600; color: var(--navy);">Company Name</span>
+            <input type="text" name="company_name" placeholder="Enter company name" style="width: 100%; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 7px; margin-top: 4px; box-sizing: border-box;" required>
+          </label>
+
+          <div style="margin-bottom: 12px; padding: 8px; background: #f9fafb; border-radius: 4px;">
+            <p style="font-size: 8px; font-weight: 600; color: var(--navy); margin: 0 0 6px 0;">Select states for addenda:</p>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;">
+              {% for state in states %}
+              <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                <input type="checkbox" name="selected_states" value="{{ state.code }}">
+                <span style="font-size: 7px; color: #0f172a;">{{ state.code }}</span>
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 6px; justify-content: flex-end;">
+            <button type="button" onclick="goToStep(3)" style="background: white; border: 1px solid #cbd5e1; color: #334155; border-radius: 4px; padding: 4px 8px; font-size: 7px; font-weight: 500; cursor: pointer;">Back</button>
+            <button type="button" onclick="submitWizard()" style="background: var(--navy); color: white; border-radius: 4px; padding: 4px 8px; font-size: 7px; font-weight: 500; cursor: pointer;">Generate Handbook</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentStep = 1;
+let wizardState = {
+  intakeFile: null,
+  intakeData: {},
+  rosterFile: null,
+  rosterData: {},
+  handbookFile: null
+};
+
+function goToStep(step) {
+  document.getElementById(`step${currentStep}`).style.display = 'none';
+  document.getElementById(`step${step}`).style.display = 'block';
+
+  // Update progress dots
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById(`step${i}-dot`).style.background = i <= step ? 'var(--navy)' : '#cbd5e1';
+  }
+
+  currentStep = step;
+}
+
+function startHandbookWizard() {
+  document.getElementById('wizardModal').style.display = 'block';
+  wizardState = { intakeFile: null, intakeData: {}, rosterFile: null, rosterData: {}, handbookFile: null };
+  currentStep = 1;
+  goToStep(1);
+}
+
+function closeWizard() {
+  document.getElementById('wizardModal').style.display = 'none';
+  document.getElementById('wizardForm').reset();
+  wizardState = { intakeFile: null, intakeData: {}, rosterFile: null, rosterData: {}, handbookFile: null };
+  currentStep = 1;
+}
+
+async function uploadFile(fileInputId, fileType) {
+  const input = document.getElementById(fileInputId);
+  const file = input.files[0];
+  if (!file) return;
+
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('file_type', fileType);
+
+  try {
+    const res = await fetch('/wizard/{{ client.id }}/upload', {
+      method: 'POST',
+      body: formData
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      // Store the parsed columns for later reference
+      if (fileType === 'intake_xlsx') {
+        wizardState.intakeFile = data.file_path;
+        wizardState.intakeData = { COMPANY_NAME: '' }; // Will be filled in step 4
+        document.getElementById('intake-status').textContent = `✓ Uploaded: ${file.name}`;
+      } else if (fileType === 'roster_xlsx') {
+        wizardState.rosterFile = data.file_path;
+        wizardState.rosterData = {};
+        document.getElementById('roster-status').textContent = `✓ Uploaded: ${file.name}`;
+      } else if (fileType === 'handbook_pdf') {
+        wizardState.handbookFile = data.file_path;
+        document.getElementById('handbook-status').textContent = `✓ Uploaded: ${file.name}`;
+      }
+    } else {
+      alert('Error uploading file');
+    }
+  } catch (err) {
+    alert('Error: ' + err.message);
+  }
+}
+
+// Auto-upload on file selection
+document.addEventListener('change', async function(e) {
+  if (e.target.id === 'intakeFile') {
+    await uploadFile('intakeFile', 'intake_xlsx');
+  } else if (e.target.id === 'rosterFile') {
+    await uploadFile('rosterFile', 'roster_xlsx');
+  } else if (e.target.id === 'handbookFile') {
+    await uploadFile('handbookFile', 'handbook_pdf');
+  }
+});
+
+async function submitWizard() {
+  const form = document.getElementById('wizardForm');
+  const baseTemplate = form.querySelector('select[name="base_template"]').value;
+  const companyName = form.querySelector('input[name="company_name"]').value;
+  const selectedStates = Array.from(form.querySelectorAll('input[name="selected_states"]:checked')).map(el => el.value);
+
+  if (!companyName) {
+    alert('Please enter a company name');
+    return;
+  }
+
+  // Merge company name with any parsed intake data
+  const intakeData = { ...wizardState.intakeData, COMPANY_NAME: companyName };
+
+  const payload = {
+    base_template: baseTemplate,
+    selected_states: selectedStates,
+    intake_data: intakeData,
+    roster_data: wizardState.rosterData
+  };
+
+  try {
+    const res = await fetch('/wizard/{{ client.id }}/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      window.location.reload();
+    } else {
+      alert('Error generating handbook');
+    }
+  } catch (err) {
+    alert('Error: ' + err.message);
+  }
+}
+</script>
+
+{% endblock %}

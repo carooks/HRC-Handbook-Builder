@@ -1,0 +1,49 @@
+{
+  "state": "North Dakota",
+  "code": "ND",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "ND_SCHEDULE_HOW_VACATION_ACCRUE",
+      "default_class": "substantive",
+      "desc": "schedule of how vacation will accrue",
+      "source": "[insert schedule of how vacation will accrue]",
+      "signoff": {
+        "final_name": "ND_SCHEDULE_HOW_VACATION_ACCRUE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ND_DISCRETION_ALLOW_NONEXEMPT_MAKE_UP",
+      "proposed_kind": "asked",
+      "gates": "The Company may, in its discretion, allow a nonexempt employee to make up the amount of ti",
+      "source": "[OPTIONAL**: The Company may, in its discretion, allow a nonexempt employee to make up the",
+      "signoff": {
+        "final_name": "IF_ND_DISCRETION_ALLOW_NONEXEMPT_MAKE_UP",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_ND_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL**: All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_ND_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

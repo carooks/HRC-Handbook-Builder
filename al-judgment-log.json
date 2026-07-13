@@ -1,0 +1,51 @@
+{
+  "state": "Alabama",
+  "code": "AL",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "AL_POLICY_REFERENCE",
+      "default_class": "cosmetic",
+      "default": "National Handbook",
+      "source": "[insert name of policy or National Handbook]",
+      "note": "policy cross-reference"
+    },
+    {
+      "kind": "variable",
+      "name": "AL_SAME_PERIOD_PAID_LEAVE_PROVIDED",
+      "default_class": "substantive",
+      "desc": "the same period of paid leave provided to biological parents for the birth and c",
+      "source": "[or insert the same period of paid leave provided to biological parents for the birth and "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_AL_CHILD_PLACED_ADOPTION_TWO_PAID",
+      "proposed_kind": "asked",
+      "gates": "** If a child is placed for adoption with two Company employees, this paid leave is only a",
+      "source": "[Optional:** If a child is placed for adoption with two Company employees, this paid leave"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_AL_PROVIDE_PAID_LEAVE_BIRTH_CARE",
+      "proposed_kind": "derived",
+      "gates": "** Employees who are adoptive parents will be allowed up to two weeks **{{AL_SAME_PERIOD_P",
+      "condition": "employers with that provide paid leave for the birth and care of ",
+      "source": "[Insert for employers that provide paid leave for the birth and care of a child born to an"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_AL_EXCEPT_AREAS_SPECIFICALLY_DESIGNATED_SMOKING",
+      "proposed_kind": "asked",
+      "gates": "** except in areas specifically designated as smoking areas. The Company has posted signs ",
+      "source": "[OPTIONAL:** except in areas specifically designated as smoking areas. The Company has pos"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_AL_DESIGNATED_SMOKING_AREAS",
+      "proposed_kind": "asked",
+      "gates": "or in designated smoking areas",
+      "source": "[OPTIONAL**: or in designated smoking areas**]"
+    }
+  ],
+  "unresolved": []
+}

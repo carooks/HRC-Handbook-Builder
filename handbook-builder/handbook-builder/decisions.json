@@ -1,0 +1,22 @@
+{
+  "smoking_area_merge": {
+    "decided": "2026-07-09",
+    "note": "Each listed state had the smoking-area clause split into two flags bracketing two fragments of the same sentence (EXCEPT_AREAS + DESIGNATED_SMOKING_AREAS). Human decision: merge each pair into one flag IF_<ST>_DESIGNATED_SMOKING_AREAS so intake cannot answer them inconsistently. Prose unchanged. (Idaho already single via a shared 'five or fewer employees' condition.)",
+    "states": [
+      "AL",
+      "GA",
+      "MO",
+      "NC",
+      "NH",
+      "OK",
+      "SC",
+      "TX",
+      "VA"
+    ],
+    "merged_name": "IF_<ST>_DESIGNATED_SMOKING_AREAS"
+  },
+  "source_closes": {
+    "_note": "Human-confirmed (2026-07-10) fixes for sources missing a directive's closing ']'. Each inserts ']' relative to a contiguous text anchor; preservation is the safety net (a wrong spot changes prose and fails the oracle). Only anchors that produce a clean gate+preservation result are kept here; the rest (CT/DC/MD/PA/NE/RI/WA) proved too tag-entangled to anchor reliably and are better fixed by adding the ']' in the source .doc.",
+    "NV": [{"where": "after", "anchor": "using paid leave"}]
+  }
+}

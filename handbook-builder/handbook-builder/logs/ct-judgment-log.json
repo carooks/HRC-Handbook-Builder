@@ -1,0 +1,465 @@
+{
+  "state": "Connecticut",
+  "code": "CT",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "CT_METHOD_DETERMINING_12_MONTH_PERIOD",
+      "default_class": "substantive",
+      "desc": "method for determining the 12-month period,** i.e., the calendar year; a fixed 1",
+      "source": "[insert method for determining the 12-month period,** i.e., the calendar year; a fixed 12-"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_LANGUAGE_USING_ROLLING_BACKWARD_METHOD",
+      "default_class": "substantive",
+      "desc": "this language if using the rolling backward method:** the 12-month period is mea",
+      "source": "[insert this language if using the rolling backward method:** the 12-month period is measu"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_LANGUAGE_USING_ROLLING_FORWARD_METHOD",
+      "default_class": "substantive",
+      "desc": "this language if using the rolling forward method:** the 12-month period is meas",
+      "source": "[insert this language if using the rolling forward method:** the 12-month period is measur"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_LANGUAGE_USING_CALENDAR_YEAR_METHOD",
+      "default_class": "substantive",
+      "desc": "this language if using the calendar year method:** the 12-month period begins ea",
+      "source": "[insert this language if using the calendar year method:** the 12-month period begins each"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_FISCAL_YEAR_START_DATE_S",
+      "default_class": "substantive",
+      "desc": "fiscal year start date or the employee's anniversary date, etc.",
+      "source": "[insert fiscal year start date or the employee's anniversary date, etc.]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_REQUESTS_INTERMITTENT_REDUCED_SCHEDULE_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "**Requests for intermittent or reduced schedule leave for the birth or placement of a chil",
+      "source": "[OPTIONAL: **Requests for intermittent or reduced schedule leave for the birth or placemen"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_WHO_HAS_BEEN_APPROVED_INTERMITTENT",
+      "proposed_kind": "asked",
+      "gates": "**If an employee who has been approved for intermittent leave seeks leave time that is unf",
+      "source": "[OPTIONAL: **If an employee who has been approved for intermittent leave seeks leave time "
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NUMBER_NO_LESS_15",
+      "default_class": "substantive",
+      "desc": "a number that is no less than 15",
+      "source": "[insert a number that is no less than 15]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_OPTION_UNNAMED_UNNAMED",
+      "proposed_kind": "choose_one",
+      "gates": "",
+      "condition": "",
+      "option_id": "A",
+      "source": "[Option A:]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_OPTION_B_UNNAMED",
+      "proposed_kind": "choose_one",
+      "gates": "",
+      "condition": "",
+      "option_id": "B",
+      "source": "[Option B:]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_CHOOSE_OPTION_B_CUSTOMIZE_CT",
+      "proposed_kind": "asked",
+      "gates": "(Choose Option A or B or customize) {{#IF_CT_OPTION_UNNAMED_UNNAMED}} {{/IF_CT_OPTION_UNNA",
+      "source": "[Optional (Choose Option A or B or customize) {{#IF_CT_OPTION_UNNAMED_UNNAMED}} {{/IF_CT_O"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_UNNAMED",
+      "default_class": "cosmetic",
+      "desc": "** may **or** must**",
+      "source": "[insert:** may **or** must**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_REQUIRING_USE_PAID_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "** , although employees will be allowed to retain two weeks of vacation or equivalent paid",
+      "condition": "requiring use of paid leave",
+      "source": "[insert if requiring use of paid leave:** , although employees will be allowed to retain t"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_OPTION_1_WHO_REQUESTING_PFML_BENEFITS_CONJUNCTION",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees who are requesting PFML benefits in conjunction with a CTFMLA leave will be a",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1:** Employees who are requesting PFML benefits in conjunction with a CTFMLA leave"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_OPTION_2_SICK_LEAVE_VACATION_SIMILAR_PROVIDED",
+      "proposed_kind": "choose_one",
+      "gates": "** Sick leave, vacation and similar Company-provided paid time off cannot be used simultan",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2:** Sick leave, vacation and similar Company-provided paid time off cannot be use"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_APPROPRIATE_CONTACT_INCLUDING_TELEPHONE_NUMB",
+      "default_class": "substantive",
+      "desc": "appropriate Company contact, including telephone number or electronic portal",
+      "source": "[identify appropriate Company contact, including telephone number or electronic portal]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_APPROPRIATE_CONTACT_INCLUDING_TELEPHONE_NUMB",
+      "default_class": "substantive",
+      "desc": "appropriate Company contact, including telephone number or electronic portal",
+      "source": "[identify appropriate Company contact, including telephone number or electronic portal]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_REQUEST_PREGNANCY_RELATED_LEAVE_SUPPORTED",
+      "proposed_kind": "asked",
+      "gates": "** Any request for pregnancy-related leave must be supported by a certification issued by ",
+      "source": "[OPTIONAL:** Any request for pregnancy-related leave must be supported by a certification "
+    },
+    {
+      "kind": "variable",
+      "name": "CT_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "** and **insert other written or electronic medium",
+      "source": "[OPTIONAL:** and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NUMBER_UP_120TH",
+      "default_class": "substantive",
+      "desc": "a number up to 120th",
+      "source": "[insert a number up to 120th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{CT_NUMBER_UP_120TH}}** day of employment with the",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{CT_NUMBER_UP_120TH}}** day of employmen"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g. ",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g. th"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g.,",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g., t"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "method and contact details for providing written notice",
+      "source": "[insert method and contact details for providing written notice]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_OPTION_1_ALSO_USE_BUT_TWO_WEEKS",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees must also use all but two weeks of their Company-provided paid time off, incl",
+      "condition": "for employers that require use of other PTO during PFML",
+      "option_id": "1",
+      "source": "[Option 1 (for employers that require use of other PTO during PFML) -** Employees must als"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_OPTION_2_ALSO_USE_PROVIDED_PAID_TIME",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees may also use Company-provided paid time off, including **{{CT_E_G_VACATION_SI",
+      "condition": "for employers that do not require use of other PTO during PF",
+      "option_id": "2",
+      "source": "[Option 2 (for employers that do not require use of other PTO during PFML) -** Employees m"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_CT_ALSO_USE_BUT_TWO_WEEKS",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_CT_OPTION_1_ALSO_USE_BUT_TWO_WEEKS}} ** Employees must also use all but two wee",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_CT_OPTION_1_ALSO_USE_BUT"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+      "proposed_kind": "derived",
+      "gates": "** the federal Family and Medical Leave Act,**",
+      "condition": "employers with covered by the federal Family and Medical Leave Ac",
+      "source": "[insert for employers covered by the federal Family and Medical Leave Act (Fed-FMLA):** th"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_E_G_SHORT_TERM_DISABILITY",
+      "default_class": "substantive",
+      "desc": ", e.g., short-term disability insurance, paid parental leave, paid family caregi",
+      "source": "[insert, e.g., short-term disability insurance, paid parental leave, paid family caregiver"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_EMPLOYERS_OFFER_SHORT_TERM_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided disability plan or paid family and medical leave progra",
+      "condition": "for employers that offer short-term disability, etc.",
+      "source": "[OPTIONAL for employers that offer short-term disability, etc.:** The use of any Company-p"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_INSERT_OTHER_WRITTEN_ELECTRONIC_MEDIUM",
+      "proposed_kind": "asked",
+      "gates": "**and **insert other written or electronic medium",
+      "source": "[OPTIONAL: **and **insert other written or electronic medium]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NUMBER_UP_120TH",
+      "default_class": "substantive",
+      "desc": "a number up to 120th",
+      "source": "[insert a number up to 120th]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "**cannot use sick leave until their **{{CT_NUMBER_UP_120TH}}** day of employment with the ",
+      "source": "[OPTIONAL: **cannot use sick leave until their **{{CT_NUMBER_UP_120TH}}** day of employmen"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g. ",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g. th"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department, e.g. ",
+      "source": "[insert name/contact details for appropriate company representative or department, e.g. th"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative/department",
+      "source": "[insert name/contact details for appropriate company representative/department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL: All nonexempt employees must record their meal breaks.]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "** Employees may also be entitled under the Lactation Accommodation policy set forth in th",
+      "condition": "if applicable",
+      "source": "[Add if applicable:** Employees may also be entitled under the Lactation Accommodation pol"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_TYPES_ELECTRONIC_MONITORING_SUCH_MONITORING",
+      "default_class": "cosmetic",
+      "desc": "all types of electronic monitoring, such as monitoring of email, instant message",
+      "source": "[insert all types of electronic monitoring, such as monitoring of email, instant messages,"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_RELEVANT_POLICIES_SUCH_BUSINESS_EQUIPMENT",
+      "default_class": "cosmetic",
+      "desc": "relevant policies, such as the Business Equipment and Information Systems Usage",
+      "source": "[insert relevant policies, such as the Business Equipment and Information Systems Usage]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_EXCEPT_AREAS_SPECIFICALLY_DESIGNATED_SMOKING",
+      "proposed_kind": "asked",
+      "gates": "** except in areas specifically designated as smoking areas. The Company has posted signs ",
+      "source": "[OPTIONAL:** except in areas specifically designated as smoking areas. The Company has pos"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_HEALTH_CARE_INSTITUTIONS_RETAIL_ESTABLISHMEN",
+      "default_class": "cosmetic",
+      "desc": "for health care institutions, retail establishments accessed by the public, rest",
+      "source": "[INSERT for health care institutions, retail establishments accessed by the public, restau"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_CT_DESIGNATED_SMOKING_AREAS",
+      "proposed_kind": "asked",
+      "gates": "** or in designated smoking areas",
+      "source": "[OPTIONAL:** or in designated smoking areas**]"
+    },
+    {
+      "kind": "variable",
+      "name": "CT_COMPARABLE_POLICY",
+      "default_class": "cosmetic",
+      "desc": "comparable IT policy",
+      "source": "[or insert comparable IT policy]"
+    }
+  ],
+  "unresolved": []
+}

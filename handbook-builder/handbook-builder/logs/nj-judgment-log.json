@@ -1,0 +1,642 @@
+{
+  "state": "New Jersey",
+  "code": "NJ",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "NJ_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_50_MORE",
+      "proposed_kind": "derived",
+      "gates": "**and the federal Family and Medical Leave Act (Fed-FMLA). When both the Fed-FMLA and NJFL",
+      "condition": "employers with 50 or more employees",
+      "source": "[insert for employers with 50 or more employees: **and the federal Family and Medical Leav"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_50_MORE",
+      "proposed_kind": "derived",
+      "gates": "**The following policy addresses employee rights under the NJFLA. Employees should refer t",
+      "condition": "employers with 50 or more employees",
+      "source": "[Insert for employers with 50 or more employees: **The following policy addresses employee"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_METHOD_DETERMINING_24_MONTH_PERIOD",
+      "default_class": "substantive",
+      "desc": "method for determining the 24-month period, e.g., the calendar year; a fixed 12-",
+      "source": "[insert method for determining the 24-month period, e.g., the calendar year; a fixed 12-mo"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_50_MORE",
+      "proposed_kind": "derived",
+      "gates": "**When a leave is covered by both the Fed-FMLA and the NJFLA, the leave will simultaneousl",
+      "condition": "employers with 50 or more employees",
+      "source": "[Insert for employers with 50 or more employees: **When a leave is covered by both the Fed"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_NOTICE_WRITING_EXCEPT_PROVIDE_ORAL",
+      "proposed_kind": "asked",
+      "gates": "** Notice must be in writing, except that employees may provide oral notice in emergency s",
+      "source": "[OPTIONAL:** Notice must be in writing, except that employees may provide oral notice in e"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_CONSISTENT_POLICY_REGARDING_OTHER_LEAVES",
+      "proposed_kind": "asked",
+      "gates": "** Employees wishing to return to work prior to a leave's prearranged end date may do so i",
+      "condition": "if consistent with policy regarding other leaves of absence ",
+      "source": "[OPTIONAL if consistent with policy regarding other leaves of absence or if the employer h"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_REQUIRED_SUBMIT_DOCUMENTATION_VERIFYING_NEED",
+      "proposed_kind": "asked",
+      "gates": "** Employees are required to submit documentation verifying the need for leave, such as: A",
+      "source": "[OPTIONAL:** Employees are required to submit documentation verifying the need for leave, "
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_AVAILABLE_PAID_TIME_OFF_SUCH",
+      "default_class": "substantive",
+      "desc": "available paid time off, such as paid sick and safe time, vacation, personal or ",
+      "source": "[insert available paid time off, such as paid sick and safe time, vacation, personal or ot"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_50_MORE",
+      "proposed_kind": "derived",
+      "gates": "** When applicable, time off under this policy will run concurrently with a leave of absen",
+      "condition": "employers with 50 or more employees",
+      "source": "[Insert for employers with 50 or more employees:** When applicable, time off under this po"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_30_49",
+      "proposed_kind": "derived",
+      "gates": "**When applicable, time off under this policy will run concurrently with a leave of absenc",
+      "condition": "employers with 30-49 employees",
+      "source": "[Insert for employers with 30-49 employees: **When applicable, time off under this policy "
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_AVAILABLE_PAID_TIME_OFF_SUCH",
+      "default_class": "substantive",
+      "desc": "available paid time off, such as vacation or sick time",
+      "source": "[insert available paid time off, such as vacation or sick time]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NJ_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_HOSPITAL_SYSTEMS_LICENSED_HEALTH_CARE",
+      "default_class": "substantive",
+      "desc": "for hospital systems and licensed health care facilities:** Eligible employees d",
+      "source": "[Insert for hospital systems and licensed health care facilities:** Eligible employees do "
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NUMBER_UP_120",
+      "default_class": "substantive",
+      "desc": "a number up to 120",
+      "source": "[insert a number up to 120]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{NJ_NUMBER_UP_120}}**th calendar day of employment",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{NJ_NUMBER_UP_120}}**th calendar day of "
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_CHOSEN_INCREMENT_NOT_EXCEED_NUMBER",
+      "default_class": "substantive",
+      "desc": "chosen increment, not to exceed the number of hours the employee was scheduled t",
+      "source": "[insert chosen increment, not to exceed the number of hours the employee was scheduled to "
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_AMOUNT_TIME_UP_SEVEN_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to seven days\u2019",
+      "source": "[insert amount of time up to seven days\u2019]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company\u2019s timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company\u2019s timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_DATES",
+      "default_class": "cosmetic",
+      "desc": "dates",
+      "source": "[insert dates]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_NOT_ALLOWED_USE_SICK_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "**Employees are not allowed to use sick leave for foreseeable absences on the following da",
+      "source": "[OPTIONAL: **Employees are not allowed to use sick leave for foreseeable absences on the f"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_ONE_BLACKOUT_DATES",
+      "proposed_kind": "asked",
+      "gates": "** or on one of the Blackout Dates",
+      "source": "[OPTIONAL:** or on one of the Blackout Dates**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NJ_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Pay Practices\""
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_HOSPITAL_SYSTEMS_LICENSED_HEALTH_CARE",
+      "default_class": "substantive",
+      "desc": "for hospital systems and licensed health care facilities: **Eligible employees d",
+      "source": "[Insert for hospital systems and licensed health care facilities: **Eligible employees do "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_APPLICABLE",
+      "proposed_kind": "asked",
+      "gates": "**and Carryover**",
+      "condition": "applicable",
+      "source": "[Insert if applicable: **and Carryover**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_ANYTHING_OTHER_CALENDAR_YEAR_OTHERWISE",
+      "default_class": "substantive",
+      "desc": "if anything other than a calendar year. Otherwise, delete this definition and ch",
+      "source": "[define if anything other than a calendar year. Otherwise, delete this definition and chan"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_OPTION_1_CARRY_OVER_UP_40_HOURS",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may carry over up to 40 hours of unused paid sick leave from one benefit year ",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1: **Employees may carry over up to 40 hours of unused paid sick leave from one be"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_OPTION_2_PAID_SICK_LEAVE_REMAINS_UNUSED",
+      "proposed_kind": "choose_one",
+      "gates": "**Paid sick leave that remains unused at the end of a benefit year will be cashed out to t",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2: **Paid sick leave that remains unused at the end of a benefit year will be cash"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_NJ_CARRY_OVER_UP_40_HOURS",
+      "proposed_kind": "choose_one_group",
+      "gates": "{{#IF_NJ_OPTION_1_CARRY_OVER_UP_40_HOURS}} **Employees may carry over up to 40 hours of un",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:\n{{#IF_NJ_OPTION_1_CARRY_OVER_UP_40"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including employee paystubs",
+      "source": "[insert method by which review is available, including employee paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NUMBER_UP_120",
+      "default_class": "substantive",
+      "desc": "a number up to 120",
+      "source": "[insert a number up to 120]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_CANNOT_USE_SICK_LEAVE_UNTIL",
+      "proposed_kind": "asked",
+      "gates": "** cannot use sick leave until their **{{NJ_NUMBER_UP_120}}**th calendar day of employment",
+      "source": "[OPTIONAL:** cannot use sick leave until their **{{NJ_NUMBER_UP_120}}**th calendar day of "
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_CHOSEN_INCREMENT_NOT_EXCEED_NUMBER",
+      "default_class": "substantive",
+      "desc": "chosen increment, not to exceed the number of hours the employee was scheduled t",
+      "source": "[insert chosen increment, not to exceed the number of hours the employee was scheduled to "
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_AMOUNT_TIME_UP_SEVEN_DAYS",
+      "default_class": "substantive",
+      "desc": "amount of time up to seven days'",
+      "source": "[insert amount of time up to seven days']"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice (e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice (e.g., calling an absence line or sendi"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_DATES",
+      "default_class": "cosmetic",
+      "desc": "dates",
+      "source": "[insert dates]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_NOT_ALLOWED_USE_SICK_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "**Employees are not allowed to use sick leave for foreseeable absences on the following da",
+      "source": "[OPTIONAL: **Employees are not allowed to use sick leave for foreseeable absences on the f"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_ONE_BLACKOUT_DATES",
+      "proposed_kind": "asked",
+      "gates": "**or on one of the Blackout Dates",
+      "source": "[OPTIONAL: **or on one of the Blackout Dates**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "method and contact details for providing written notice",
+      "source": "[insert method and contact details for providing written notice]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_OPTION_1_PROVIDED_PAID_TIME_OFF_INCLUDING",
+      "proposed_kind": "choose_one",
+      "gates": "** Company-provided paid time off, including **{{NJ_E_G_VACATION_SICK_LEAVE}}**, **cannot*",
+      "condition": "for employers that do not allow use of PTO during leave",
+      "option_id": "1",
+      "source": "[Option 1 (for employers that do not allow use of PTO during leave) -** Company-provided p"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_OPTION_2_ALSO_USE_PROVIDED_PAID_TIME",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may also use Company-provided paid time off, including **{{NJ_E_G_VACATION_SIC",
+      "condition": "for employers that allow use of PTO during leave",
+      "option_id": "2",
+      "source": "[Option 2 (for employers that allow use of PTO during leave) - **Employees may also use Co"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_NJ_PROVIDED_PAID_TIME_OFF_INCLUDING",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_NJ_OPTION_1_PROVIDED_PAID_TIME_OFF_INCLUDING}} ** Company-provided paid time of",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_NJ_OPTION_1_PROVIDED_PAI"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_COVERED_FEDERAL_FAMILY_MEDICAL_LEAVE",
+      "proposed_kind": "derived",
+      "gates": "**the federal Family and Medical Leave Act,**",
+      "condition": "employers with covered by the federal Family and Medical Leave Ac",
+      "source": "[insert for employers covered by the federal Family and Medical Leave Act (Fed-FMLA): **th"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_E_G_PAID_PARENTAL_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., paid parental leave, paid family caregiver leave or any other Company-pr",
+      "source": "[insert, e.g., paid parental leave, paid family caregiver leave or any other Company-provi"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_EMPLOYERS_OFFER_PAID_FAMILY_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided paid family leave program, including **{{NJ_E_G_PAID_PA",
+      "condition": "for employers that offer paid family leave",
+      "source": "[OPTIONAL for employers that offer paid family leave:** The use of any Company-provided pa"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_ELIGIBLE_RETURN_WORK_REDUCED_BASIS",
+      "proposed_kind": "asked",
+      "gates": "** Employees may be eligible to return to work on a reduced basis while recovering from a ",
+      "source": "[ OPTIONAL:** Employees may be eligible to return to work on a reduced basis while recover"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_CONTACT_LEAVE_ADMINISTRATION",
+      "default_class": "substantive",
+      "desc": "Company contact for leave administration",
+      "source": "[insert Company contact for leave administration]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_APPROPRIATE_METHOD_CONTACT_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "appropriate method and contact for providing written notice",
+      "source": "[identify appropriate method and contact for providing written notice]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_USING_ACCRUAL_METHOD",
+      "proposed_kind": "derived",
+      "gates": "**accrued and**",
+      "condition": "employers with using the accrual method",
+      "source": "[insert for employers using the accrual method: **accrued and**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_USING_ACCRUAL_METHOD",
+      "proposed_kind": "derived",
+      "gates": "**accrued and**",
+      "condition": "employers with using the accrual method",
+      "source": "[insert for employers using the accrual method: **accrued and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_VACATION_PTO_OTHER_PAID_TIME",
+      "default_class": "substantive",
+      "desc": "vacation, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_OPTION_1_EMPLOYERS_SEPARATE_NJ_SICK_BANKS",
+      "proposed_kind": "choose_one",
+      "gates": "FOR EMPLOYERS WITH SEPARATE NJ SICK BANKS THAT REQUIRE USE OF OTHER PTO DURING THE WAITING",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1- FOR EMPLOYERS WITH SEPARATE NJ SICK BANKS THAT REQUIRE USE OF OTHER PTO DURING "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_USING_ACCRUAL_METHOD",
+      "proposed_kind": "derived",
+      "gates": "**accrued and**",
+      "condition": "employers with using the accrual method",
+      "source": "[insert for employers using the accrual method: **accrued and**]"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_VACATION_PTO_OTHER_PAID_TIME",
+      "default_class": "substantive",
+      "desc": "vacation, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_OPTION_2_EMPLOYERS_SEPARATE_NJ_SICK_BANKS",
+      "proposed_kind": "choose_one",
+      "gates": "FOR EMPLOYERS WITH SEPARATE NJ SICK BANKS THAT DO NOT REQUIRE USE OF ANY PTO DURING THE WA",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - FOR EMPLOYERS WITH SEPARATE NJ SICK BANKS THAT DO NOT REQUIRE USE OF ANY PTO D"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_USING_ACCRUAL_METHOD",
+      "proposed_kind": "derived",
+      "gates": "**accrued and**",
+      "condition": "employers with using the accrual method",
+      "source": "[insert for employers using the accrual method: **accrued and**]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_OPTION_3_EMPLOYERS_COMBINED_PTO_BANKS_CHOOSE",
+      "proposed_kind": "choose_one",
+      "gates": "FOR EMPLOYERS WITH COMBINED PTO BANKS:** Employees may choose, but will not be required, t",
+      "condition": "",
+      "option_id": "3",
+      "source": "[Option 3 - FOR EMPLOYERS WITH COMBINED PTO BANKS:** Employees may choose, but will not be"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_NJ_EMPLOYERS_SEPARATE_NJ_SICK_BANKS",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_NJ_OPTION_1_EMPLOYERS_SEPARATE_NJ_SICK_BANKS}} FOR EMPLOYERS WITH SEPARATE NJ S",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements as applicable:** **{{#IF_NJ_OPTION_1_EMPLOYERS_SEP"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_VACATION_SICK_LEAVE_PTO_OTHER",
+      "default_class": "substantive",
+      "desc": "vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, sick leave, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_OPTION_1_PROVIDED_PAID_TIME_OFF_INCLUDING",
+      "proposed_kind": "choose_one",
+      "gates": "** Company-provided paid time off, including **{{NJ_VACATION_SICK_LEAVE_PTO_OTHER}} cannot",
+      "condition": "",
+      "option_id": "1",
+      "source": "[OPTION 1:** Company-provided paid time off, including **{{NJ_VACATION_SICK_LEAVE_PTO_OTHE"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_VACATION_SICK_LEAVE_PTO_OTHER",
+      "default_class": "substantive",
+      "desc": "vacation, sick leave, PTO or any other Company paid time off benefits",
+      "source": "[insert vacation, sick leave, PTO or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_OPTION_2_ALSO_USE_PROVIDED_PAID_TIME",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may also use Company-provided paid time off, including **{{NJ_VACATION_SICK_LE",
+      "condition": "",
+      "option_id": "2",
+      "source": "[OPTION 2: **Employees may also use Company-provided paid time off, including **{{NJ_VACAT"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_NJ_PROVIDED_PAID_TIME_OFF_INCLUDING",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_NJ_OPTION_1_PROVIDED_PAID_TIME_OFF_INCLUDING}} ** Company-provided paid time of",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements as applicable:** **{{#IF_NJ_OPTION_1_PROVIDED_PAID"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_FEDERAL_FAMILY_MEDICAL_LEAVE_ACT",
+      "default_class": "substantive",
+      "desc": "for federal Family and Medical Leave Act-covered employers:** the federal Family",
+      "source": "[insert for federal Family and Medical Leave Act-covered employers:** the federal Family a"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_SHORT_TERM_DISABILITY_INSURANCE_SALARY",
+      "default_class": "substantive",
+      "desc": "short-term disability insurance, salary continuation or any other Company-provid",
+      "source": "[insert short-term disability insurance, salary continuation or any other Company-provided"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NJ_EMPLOYER_OFFERS_SHORT_TERM_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided disability plan or paid medical leave program, includin",
+      "condition": "- if employer offers short-term disability, etc.",
+      "source": "[OPTIONAL - if employer offers short-term disability, etc.:** The use of any Company-provi"
+    },
+    {
+      "kind": "variable",
+      "name": "NJ_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]"
+    }
+  ],
+  "unresolved": []
+}

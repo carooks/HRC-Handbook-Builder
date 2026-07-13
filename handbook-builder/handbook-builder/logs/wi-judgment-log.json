@@ -1,0 +1,106 @@
+{
+  "state": "Wisconsin",
+  "code": "WI",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "WI_NUMBER",
+      "default_class": "substantive",
+      "desc": "number",
+      "source": "[insert number]",
+      "signoff": {
+        "final_name": "WI_NUMBER",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WI_INCLUDE_ONLY_ALLOWS_OTHER_LEAVES",
+      "proposed_kind": "asked",
+      "gates": "WFMLA leave may be taken intermittently in **{{WI_NUMBER}}**-hour increments.",
+      "condition": "- include only if the Company allows any other leaves to be ",
+      "source": "[OPTIONAL - include only if the Company allows any other leaves to be taken in less than f",
+      "signoff": {
+        "final_name": "IF_WI_INCLUDE_ONLY_ALLOWS_OTHER_LEAVES",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "WI_INCREMENT_EQUAL_SHORTEST_INCREMENT_EMPLOYER",
+      "default_class": "substantive",
+      "desc": "an increment that is equal to the shortest increment the employer allows for any",
+      "source": "[insert an increment that is equal to the shortest increment the employer allows for any o",
+      "signoff": {
+        "final_name": "WI_INCREMENT_EQUAL_SHORTEST_INCREMENT_EMPLOYER",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "WI_INCREMENT_TIME_EQUAL_SHORTEST_NOTICE",
+      "default_class": "substantive",
+      "desc": "increment of time equal to the shortest notice employees must give for taking an",
+      "source": "[insert increment of time equal to the shortest notice employees must give for taking any ",
+      "signoff": {
+        "final_name": "WI_INCREMENT_TIME_EQUAL_SHORTEST_NOTICE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WI_WHO_SEEK_LEAVE_UNDER_POLICY",
+      "proposed_kind": "asked",
+      "gates": "** Employees who seek leave under this policy must provide a certification issued by the h",
+      "source": "[OPTIONAL:** Employees who seek leave under this policy must provide a certification issue",
+      "signoff": {
+        "final_name": "IF_WI_WHO_SEEK_LEAVE_UNDER_POLICY",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WI_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_WI_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_WI_WISCONSIN_LAW_ALSO_MAKES_UNLAWFUL",
+      "proposed_kind": "asked",
+      "gates": "** Wisconsin law also makes it unlawful to drive a commercial motor vehicle while using a ",
+      "source": "[OPTIONAL:** Wisconsin law also makes it unlawful to drive a commercial motor vehicle whil",
+      "signoff": {
+        "final_name": "IF_WI_WISCONSIN_LAW_ALSO_MAKES_UNLAWFUL",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,544 @@
+{
+  "state": "Nebraska",
+  "code": "NE",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "NE_NAME_POLICY_E_G_PARENTAL",
+      "default_class": "substantive",
+      "desc": "name of policy, e.g., parental leave",
+      "source": "[insert name of policy, e.g., parental leave]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_EMPLOYERS_COVERED_FEDERAL_FAMILY_MEDICAL",
+      "proposed_kind": "asked",
+      "gates": "** Where applicable, leave taken under this policy will run concurrently with leave taken ",
+      "condition": "FOR EMPLOYERS COVERED BY THE FEDERAL FAMILY AND MEDICAL LEAV",
+      "source": "[OPTIONAL FOR EMPLOYERS COVERED BY THE FEDERAL FAMILY AND MEDICAL LEAVE ACT:** Where appli"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_EMPLOYERS_COVERED_FEDERAL_FAMILY_MEDICAL",
+      "proposed_kind": "asked",
+      "gates": "** Where applicable, leave taken under this policy will run concurrently with leave taken ",
+      "condition": "FOR EMPLOYERS COVERED BY THE FEDERAL FAMILY AND MEDICAL LEAV",
+      "source": "[ OPTIONAL FOR EMPLOYERS COVERED BY THE FEDERAL FAMILY AND MEDICAL LEAVE ACT:** Where appl"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_EMPLOYERS_COVERED_FEDERAL_FAMILY_MEDICAL",
+      "proposed_kind": "asked",
+      "gates": "** Where applicable, leave taken under this policy will run concurrently with leave taken ",
+      "condition": "FOR EMPLOYERS COVERED BY THE FEDERAL FAMILY AND MEDICAL LEAV",
+      "source": "[OPTIONAL FOR EMPLOYERS COVERED BY THE FEDERAL FAMILY AND MEDICAL LEAVE ACT:** Where appli"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_HOWEVER_DEDUCT_AMOUNT_PAID_COUNTY",
+      "proposed_kind": "asked",
+      "gates": "** However, the Company will deduct any amount paid to the employee by the county for the ",
+      "source": "[OPTIONAL:** However, the Company will deduct any amount paid to the employee by the count"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NE_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "NE_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_SMALLER_EITHER_ONE_HOUR_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **one hour** OR the smallest increment the company's payr",
+      "source": "[insert the smaller of either: **one hour** OR the smallest increment the company's payrol"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line, email",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line, email/t"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_PURSUANT_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** Pursuant to the Company's timekeeping policies, employees should record their use of pa",
+      "source": "[OPTIONAL:** Pursuant to the Company's timekeeping policies, employees should record their"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NE_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "NE_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_SMALLER_EITHER_ONE_HOUR_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **one hour** OR the smallest increment the company's payr",
+      "source": "[insert the smaller of either: **one hour** OR the smallest increment the company's payrol"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line, email",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line, email/t"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_PURSUANT_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** Pursuant to the Company's timekeeping policies, employees should record their use of pa",
+      "source": "[OPTIONAL:** Pursuant to the Company's timekeeping policies, employees should record their"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NE_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\""
+    },
+    {
+      "kind": "variable",
+      "name": "NE_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_FOLLOWING_CHART_UNDER_BOTH_EMPLOYMENT",
+      "default_class": "substantive",
+      "desc": "the following chart under both the Employment Status/Tenure column and the Annua",
+      "source": "[Customize the following chart under both the Employment Status/Tenure column and the Annu"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_E_G_FULL_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Full-Time (regularly scheduled to work at least 40 hours ",
+      "source": "[Insert as applicable, e.g.:** Full-Time (regularly scheduled to work at least 40 hours pe"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 40 hours",
+      "source": "[Insert applicable number of hours, e.g., 40 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work at least 20 but fe",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work at least 20 but fewe"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 40 hours",
+      "source": "[Insert applicable number of hours, e.g., 40 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work at least 10 but fe",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work at least 10 but fewe"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 36 hours",
+      "source": "[Insert applicable number of hours, e.g., 36 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work fewer than 10 hour",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work fewer than 10 hours "
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 18 hours",
+      "source": "[Insert applicable number of hours, e.g., 18 hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEA",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEAR:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEA",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEAR:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_OPTION_2_ANNUAL_GRANT_YEAR_END_CASH",
+      "proposed_kind": "choose_one",
+      "gates": "Annual Grant With Year-End Cash Out** The Company provides an annual grant of 40 hours of ",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - Annual Grant With Year-End Cash Out** The Company provides an annual grant of "
+    },
+    {
+      "kind": "variable",
+      "name": "NE_SMALLER_EITHER_ONE_HOUR_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **one hour** OR the smallest increment the company's payr",
+      "source": "[insert the smaller of either: **one hour** OR the smallest increment the company's payrol"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line, email",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line, email/t"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_PURSUANT_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** Pursuant to the Company's timekeeping policies, employees should record their use of pa",
+      "source": "[OPTIONAL:** Pursuant to the Company's timekeeping policies, employees should record their"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "section_choice",
+      "name": "NE_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Pay Practices\""
+    },
+    {
+      "kind": "variable",
+      "name": "NE_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_FOLLOWING_CHART_UNDER_BOTH_EMPLOYMENT",
+      "default_class": "substantive",
+      "desc": "the following chart under both the Employment Status/Tenure column and the Annua",
+      "source": "[Customize the following chart under both the Employment Status/Tenure column and the Annu"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_E_G_FULL_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Full-Time (regularly scheduled to work at least 40 hours ",
+      "source": "[Insert as applicable, e.g.:** Full-Time (regularly scheduled to work at least 40 hours pe"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 56 hours",
+      "source": "[Insert applicable number of hours, e.g., 56 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work at least 20 but fe",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work at least 20 but fewe"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 56 hours",
+      "source": "[Insert applicable number of hours, e.g., 56 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work at least 10 but fe",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work at least 10 but fewe"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 36 hours",
+      "source": "[Insert applicable number of hours, e.g., 36 hours]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_E_G_PART_TIME",
+      "default_class": "substantive",
+      "desc": "as applicable, e.g.:** Part-Time (regularly scheduled to work fewer than 10 hour",
+      "source": "[Insert as applicable, e.g.:** Part-Time (regularly scheduled to work fewer than 10 hours "
+    },
+    {
+      "kind": "variable",
+      "name": "NE_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 18 hours",
+      "source": "[Insert applicable number of hours, e.g., 18 hours]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEA",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEAR:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for paid sick leave under this policy after the start",
+      "condition": "employers with USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEA",
+      "source": "[INSERT FOR EMPLOYERS USING A BENEFIT YEAR OTHER THAN AN ANNIVERSARY YEAR:** For employees"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_OPTION_2_ANNUAL_GRANT_YEAR_END_CASH",
+      "proposed_kind": "choose_one",
+      "gates": "Annual Grant With Year-End Cash Out** The Company provides an annual grant of 56 hours of ",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - Annual Grant With Year-End Cash Out** The Company provides an annual grant of "
+    },
+    {
+      "kind": "variable",
+      "name": "NE_SMALLER_EITHER_ONE_HOUR_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **one hour** OR the smallest increment the company's payr",
+      "source": "[insert the smaller of either: **one hour** OR the smallest increment the company's payrol"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line, email",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line, email/t"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_PURSUANT_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** Pursuant to the Company's timekeeping policies, employees should record their use of pa",
+      "source": "[OPTIONAL:** Pursuant to the Company's timekeeping policies, employees should record their"
+    },
+    {
+      "kind": "variable",
+      "name": "NE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NE_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]"
+    }
+  ],
+  "unresolved": []
+}

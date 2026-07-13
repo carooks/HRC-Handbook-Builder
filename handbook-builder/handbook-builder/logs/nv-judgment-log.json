@@ -1,0 +1,206 @@
+{
+  "state": "Nevada",
+  "code": "NV",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "NV_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "paid or unpaid",
+      "source": "[insert paid or unpaid]",
+      "signoff": {
+        "final_name": "NV_PAID_UNPAID",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NV_EMPLOYER_COVERED_FMLA",
+      "proposed_kind": "asked",
+      "gates": "** If the reason for using leave is also a qualifying reason under the federal Family and ",
+      "condition": "employer is covered by the FMLA",
+      "source": "[Insert if employer is covered by the FMLA:** If the reason for using leave is also a qual",
+      "signoff": {
+        "final_name": "IF_NV_EMPLOYER_COVERED_FMLA",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NV_BENEFIT_YEAR_365_DAY_PERIOD",
+      "default_class": "substantive",
+      "desc": "benefit year - the 365-day period used to calculate accrual (e.g., calendar year",
+      "source": "[insert benefit year - the 365-day period used to calculate accrual (e.g., calendar year, ",
+      "signoff": {
+        "final_name": "NV_BENEFIT_YEAR_365_DAY_PERIOD",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NV_MINIMUM_INCREMENT_LEAVE_USE_ONE",
+      "default_class": "substantive",
+      "desc": "minimum increment of leave that an employee may use at any one time, not to exce",
+      "source": "[insert minimum increment of leave that an employee may use at any one time, not to exceed",
+      "signoff": {
+        "final_name": "NV_MINIMUM_INCREMENT_LEAVE_USE_ONE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NV_NUMBER_DAYS_BETWEEN_THREE_FIVE",
+      "default_class": "substantive",
+      "desc": "number of days, between three and five",
+      "source": "[insert number of days, between three and five]",
+      "signoff": {
+        "final_name": "NV_NUMBER_DAYS_BETWEEN_THREE_FIVE",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NV_METHOD_CONTACT_E_G_CALL",
+      "default_class": "substantive",
+      "desc": "method of contact, e.g., call-in procedure, calling a designated phone number",
+      "source": "[insert method of contact, e.g., call-in procedure, calling a designated phone number]",
+      "signoff": {
+        "final_name": "NV_METHOD_CONTACT_E_G_CALL",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NV_WHEN_NEED_LEAVE_FORESEEABLE_SUCH",
+      "proposed_kind": "asked",
+      "gates": "** When the need for leave is foreseeable, such as when an employee is going on vacation o",
+      "source": "[Optional:** When the need for leave is foreseeable, such as when an employee is going on ",
+      "signoff": {
+        "final_name": "IF_NV_WHEN_NEED_LEAVE_FORESEEABLE_SUCH",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NV_BENEFIT_YEAR_E_G_CALENDAR",
+      "default_class": "substantive",
+      "desc": "benefit year (e.g., calendar year, anniversary year or fiscal year)",
+      "source": "[insert benefit year (e.g., calendar year, anniversary year or fiscal year)]",
+      "signoff": {
+        "final_name": "NV_BENEFIT_YEAR_E_G_CALENDAR",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NV_BENEFIT_YEAR_E_G_CALENDAR",
+      "default_class": "substantive",
+      "desc": "benefit year (e.g., calendar year, anniversary year or fiscal year)",
+      "source": "[insert benefit year (e.g., calendar year, anniversary year or fiscal year)]",
+      "signoff": {
+        "final_name": "NV_BENEFIT_YEAR_E_G_CALENDAR",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NV_EMPLOYER_COVERED_FMLA",
+      "proposed_kind": "asked",
+      "gates": "This policy does not extend the amount of leave to which an employee may be entitled under",
+      "condition": "employer is covered by the FMLA",
+      "source": "[Insert if employer is covered by the FMLA: This policy does not extend the amount of leav",
+      "signoff": {
+        "final_name": "IF_NV_EMPLOYER_COVERED_FMLA",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NV_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative",
+      "source": "[insert name/contact details for appropriate company representative]",
+      "signoff": {
+        "final_name": "NV_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "NV_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "NV_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NV_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL: All nonexempt employees must record their meal breaks.]",
+      "signoff": {
+        "final_name": "IF_NV_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_NV_FEWER_50",
+      "proposed_kind": "derived",
+      "gates": "The Company reserves the right not to provide the accommodations described in this policy,",
+      "condition": "employers with fewer than 50 employees**",
+      "source": "[Insert for employers with fewer than 50 employees**: The Company reserves the right not t",
+      "signoff": {
+        "final_name": "IF_NV_FEWER_50",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default + source ] fix confirmed (provisional, pending consultant)",
+        "date": "2026-07-10"
+      }
+    }
+  ],
+  "unresolved": []
+}

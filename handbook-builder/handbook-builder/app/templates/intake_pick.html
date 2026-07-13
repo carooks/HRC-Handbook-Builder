@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Client intake — Handbook Builder{% endblock %}
+{% block subtitle %}pick a registered state to build a client handbook{% endblock %}
+{% block content %}
+<h1>Client intake</h1>
+<p class="lead">Choose a registered state template. You'll answer its options and values, and get a
+finished handbook for the client.</p>
+<div class="pickgrid">
+  {% for s in states %}
+    <a class="pick" href="/intake/{{ s.code }}"><span class="pcode">{{ s.code }}</span>{{ s.name }}</a>
+  {% endfor %}
+</div>
+{% if not states %}<p class="empty">No registered states yet.</p>{% endif %}
+{% endblock %}

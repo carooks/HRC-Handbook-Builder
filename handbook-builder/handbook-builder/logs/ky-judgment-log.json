@@ -1,0 +1,63 @@
+{
+  "state": "Kentucky",
+  "code": "KY",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "KY_SIX_WEEKS_LONGER_HAS_ESTABLISHED",
+      "default_class": "substantive",
+      "desc": "six weeks or longer if the Company has an established policy providing more than",
+      "source": "[insert six weeks or longer if the Company has an established policy providing more than s",
+      "signoff": {
+        "final_name": "KY_SIX_WEEKS_LONGER_HAS_ESTABLISHED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_KY_WHERE_THEY_OVERLAP_LEAVE_TAKEN",
+      "proposed_kind": "asked",
+      "gates": "Where they overlap, leave taken under this policy will run concurrently with leave taken u",
+      "source": "[OPTIONAL**: Where they overlap, leave taken under this policy will run concurrently with ",
+      "signoff": {
+        "final_name": "IF_KY_WHERE_THEY_OVERLAP_LEAVE_TAKEN",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_KY_NONEXEMPT_RECORD_MEAL_REST_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal and rest breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal and rest breaks.**]",
+      "signoff": {
+        "final_name": "IF_KY_NONEXEMPT_RECORD_MEAL_REST_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_KY_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL**: All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_KY_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

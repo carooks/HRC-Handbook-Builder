@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} handbook — {{ company }}{% endblock %}
+{% block subtitle %}<a href="/intake/{{ code }}">← edit answers</a>{% endblock %}
+{% block content %}
+<div class="result-head">
+  <h1>{{ name }} Supplement — {{ company }}</h1>
+  <div class="actions">
+    <button class="primary" onclick="downloadMd()">Download .md</button>
+    <a class="btn" href="/intake/{{ code }}">Edit answers</a>
+    <span class="msg ok">Generated. Review before delivery.</span>
+  </div>
+</div>
+<textarea id="raw" hidden>{{ md }}</textarea>
+<article class="handbook">{{ html|safe }}</article>
+<script>
+function downloadMd() {
+  const t = document.getElementById("raw").value;
+  const b = new Blob([t], {type:"text/markdown"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = "{{ code }}_{{ company|replace(' ','_') }}_supplement.md";
+  a.click();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,1209 @@
+{
+  "state": "Michigan",
+  "code": "MI",
+  "proposals": [
+    {
+      "kind": "section_choice",
+      "name": "MI_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\"",
+      "signoff": {
+        "final_name": "IF_MI_SECTION_ACCRUAL_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti",
+      "signoff": {
+        "final_name": "MI_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]",
+      "signoff": {
+        "final_name": "MI_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NUMBER_UP_120TH",
+      "default_class": "substantive",
+      "desc": "a number up to 120th",
+      "source": "[insert a number up to 120th]",
+      "signoff": {
+        "final_name": "MI_NUMBER_UP_120TH",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_HIRED_AFTER_FEBRUARY_21_2025",
+      "proposed_kind": "asked",
+      "gates": "** hired after February 21, 2025, cannot use sick leave until their **{{MI_NUMBER_UP_120TH",
+      "source": "[OPTIONAL:** hired after February 21, 2025, cannot use sick leave until their **{{MI_NUMBE",
+      "signoff": {
+        "final_name": "IF_MI_HIRED_AFTER_FEBRUARY_21_2025",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_SMALLER_EITHER_HOURLY_INCREMENTS_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **hourly increments** OR the smallest increment that the ",
+      "source": "[insert the smaller of either: **hourly increments** OR the smallest increment that the em",
+      "signoff": {
+        "final_name": "MI_SMALLER_EITHER_HOURLY_INCREMENTS_SMALLEST",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one",
+      "gates": "**If the need to use sick leave is unforeseeable, employees must provide notice to **{{MI_",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - **If the need to use sick leave is unforeseeable, employees must provide notic",
+      "signoff": {
+        "final_name": "IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_ANOTHER_POLICY",
+      "default_class": "cosmetic",
+      "desc": "name of another Company policy",
+      "source": "[insert name of another Company policy]",
+      "signoff": {
+        "final_name": "MI_NAME_ANOTHER_POLICY",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_OPTION_2_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one",
+      "gates": "** If the need to use sick leave is unforeseeable, employees must provide notice in accord",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 -** If the need to use sick leave is unforeseeable, employees must provide notic",
+      "signoff": {
+        "final_name": "IF_MI_OPTION_2_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_MI_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE}} **If the need to use sick leave",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_MI_OPTION_1_NEED_USE_SIC",
+      "signoff": {
+        "final_name": "CHOOSE_ONE_MI_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]",
+      "signoff": {
+        "final_name": "MI_TIMEKEEPING_SYSTEM",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei",
+      "signoff": {
+        "final_name": "IF_MI_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department ]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "MI_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\"",
+      "signoff": {
+        "final_name": "IF_MI_SECTION_LUMP_SUM_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_FULL_TIME",
+      "proposed_kind": "asked",
+      "gates": "**full-time",
+      "source": "[OPTIONAL: **full-time**]",
+      "signoff": {
+        "final_name": "IF_MI_FULL_TIME",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti",
+      "signoff": {
+        "final_name": "MI_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_PART_TIME_CHOOSE_PRORATE",
+      "proposed_kind": "derived",
+      "gates": "**However, the Company will grant a prorated amount of sick leave to part-time employees, ",
+      "condition": "employers with part-time employees that choose to prorate",
+      "source": "[Insert for employers with part-time employees that choose to prorate: **However, the Comp",
+      "signoff": {
+        "final_name": "IF_MI_PART_TIME_CHOOSE_PRORATE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_FOLLOWING_CHART_UNDER_BOTH_EMPLOYMENT",
+      "default_class": "substantive",
+      "desc": "the following chart under both the Employment Status/Tenure column and the Annua",
+      "source": "[Customize the following chart under both the Employment Status/Tenure column and the Annu",
+      "signoff": {
+        "final_name": "MI_FOLLOWING_CHART_UNDER_BOTH_EMPLOYMENT",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_APPLICABLE_FULL_TIME_REGULARLY_SCHEDULED",
+      "default_class": "substantive",
+      "desc": "as applicable:** Full-Time (regularly scheduled to work at least 40 hours per we",
+      "source": "[Insert as applicable:** Full-Time (regularly scheduled to work at least 40 hours per week",
+      "signoff": {
+        "final_name": "MI_APPLICABLE_FULL_TIME_REGULARLY_SCHEDULED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_APPLICABLE_PART_TIME_REGULARLY_SCHEDULED",
+      "default_class": "substantive",
+      "desc": "as applicable:** Part-Time (regularly scheduled to work fewer than 20 hours per ",
+      "source": "[Insert as applicable:** Part-Time (regularly scheduled to work fewer than 20 hours per we",
+      "signoff": {
+        "final_name": "MI_APPLICABLE_PART_TIME_REGULARLY_SCHEDULED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 36 hours",
+      "source": "[Insert applicable number of hours, e.g., 36 hours]",
+      "signoff": {
+        "final_name": "MI_APPLICABLE_NUMBER_HOURS_E_G",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees",
+      "signoff": {
+        "final_name": "IF_MI_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]",
+      "signoff": {
+        "final_name": "MI_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_SMALLER_EITHER_HOURLY_INCREMENTS_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **hourly increments** OR the smallest increment that the ",
+      "source": "[insert the smaller of either: **hourly increments** OR the smallest increment that the em",
+      "signoff": {
+        "final_name": "MI_SMALLER_EITHER_HOURLY_INCREMENTS_SMALLEST",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one",
+      "gates": "** If the need to use sick leave is unforeseeable, employees must provide notice to **{{MI",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 -** If the need to use sick leave is unforeseeable, employees must provide notic",
+      "signoff": {
+        "final_name": "IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_ANOTHER_POLICY",
+      "default_class": "cosmetic",
+      "desc": "name of another Company policy",
+      "source": "[insert name of another Company policy]",
+      "signoff": {
+        "final_name": "MI_NAME_ANOTHER_POLICY",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_OPTION_2_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one",
+      "gates": "**If the need to use sick leave is unforeseeable, employees must provide notice in accorda",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - **If the need to use sick leave is unforeseeable, employees must provide notic",
+      "signoff": {
+        "final_name": "IF_MI_OPTION_2_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_MI_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE}} ** If the need to use sick leav",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_MI_OPTION_1_NEED_USE_SIC",
+      "signoff": {
+        "final_name": "CHOOSE_ONE_MI_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]",
+      "signoff": {
+        "final_name": "MI_TIMEKEEPING_SYSTEM",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei",
+      "signoff": {
+        "final_name": "IF_MI_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department ]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "MI_SECTION_LUMP_SUM_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Lump Sum Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Lump Sum Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\"",
+      "signoff": {
+        "final_name": "IF_MI_SECTION_LUMP_SUM_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick Leave\" through the block before \"Paid Sick Leave\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_FULL_TIME",
+      "proposed_kind": "asked",
+      "gates": "**full-time",
+      "source": "[OPTIONAL: **full-time**]",
+      "signoff": {
+        "final_name": "IF_MI_FULL_TIME",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti",
+      "signoff": {
+        "final_name": "MI_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_PART_TIME_CHOOSE_PRORATE",
+      "proposed_kind": "derived",
+      "gates": "**However, the Company will grant a prorated amount of sick leave to part-time employees, ",
+      "condition": "employers with part-time employees that choose to prorate",
+      "source": "[Insert for employers with part-time employees that choose to prorate: **However, the Comp",
+      "signoff": {
+        "final_name": "IF_MI_PART_TIME_CHOOSE_PRORATE",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_FOLLOWING_CHART_UNDER_BOTH_EMPLOYMENT",
+      "default_class": "substantive",
+      "desc": "the following chart under both the Employment Status/Tenure column and the Annua",
+      "source": "[Customize the following chart under both the Employment Status/Tenure column and the Annu",
+      "signoff": {
+        "final_name": "MI_FOLLOWING_CHART_UNDER_BOTH_EMPLOYMENT",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_APPLICABLE_FULL_TIME_REGULARLY_SCHEDULED",
+      "default_class": "substantive",
+      "desc": "as applicable:** Full-Time (regularly scheduled to work at least 40 hours per we",
+      "source": "[Insert as applicable:** Full-Time (regularly scheduled to work at least 40 hours per week",
+      "signoff": {
+        "final_name": "MI_APPLICABLE_FULL_TIME_REGULARLY_SCHEDULED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_APPLICABLE_PART_TIME_REGULARLY_SCHEDULED",
+      "default_class": "substantive",
+      "desc": "as applicable: **Part-Time (regularly scheduled to work at least 32 but fewer th",
+      "source": "[Insert as applicable: **Part-Time (regularly scheduled to work at least 32 but fewer than",
+      "signoff": {
+        "final_name": "MI_APPLICABLE_PART_TIME_REGULARLY_SCHEDULED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 68 hours",
+      "source": "[Insert applicable number of hours, e.g., 68 hours]",
+      "signoff": {
+        "final_name": "MI_APPLICABLE_NUMBER_HOURS_E_G",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_APPLICABLE_PART_TIME_REGULARLY_SCHEDULED",
+      "default_class": "substantive",
+      "desc": "as applicable:** Part-Time (regularly scheduled to work at least 20 but fewer th",
+      "source": "[Insert as applicable:** Part-Time (regularly scheduled to work at least 20 but fewer than",
+      "signoff": {
+        "final_name": "MI_APPLICABLE_PART_TIME_REGULARLY_SCHEDULED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g. 56 hours",
+      "source": "[Insert applicable number of hours, e.g. 56 hours]",
+      "signoff": {
+        "final_name": "MI_APPLICABLE_NUMBER_HOURS_E_G",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_APPLICABLE_PART_TIME_REGULARLY_SCHEDULED",
+      "default_class": "substantive",
+      "desc": "as applicable:** Part-Time (regularly scheduled to work fewer than 20 hours per ",
+      "source": "[Insert as applicable:** Part-Time (regularly scheduled to work fewer than 20 hours per we",
+      "signoff": {
+        "final_name": "MI_APPLICABLE_PART_TIME_REGULARLY_SCHEDULED",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_APPLICABLE_NUMBER_HOURS_E_G",
+      "default_class": "substantive",
+      "desc": "applicable number of hours, e.g., 36 hours",
+      "source": "[Insert applicable number of hours, e.g., 36 hours]",
+      "signoff": {
+        "final_name": "MI_APPLICABLE_NUMBER_HOURS_E_G",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+      "proposed_kind": "derived",
+      "gates": "** For employees who become eligible for sick leave under this policy after the start of t",
+      "condition": "employers with using a benefit year other than an anniversary yea",
+      "source": "[Insert for employers using a benefit year other than an anniversary year:** For employees",
+      "signoff": {
+        "final_name": "IF_MI_USING_BENEFIT_YEAR_OTHER_ANNIVERSARY",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]",
+      "signoff": {
+        "final_name": "MI_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_SMALLER_EITHER_HOURLY_INCREMENTS_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **hourly increments** OR the smallest increment that the ",
+      "source": "[insert the smaller of either: **hourly increments** OR the smallest increment that the em",
+      "signoff": {
+        "final_name": "MI_SMALLER_EITHER_HOURLY_INCREMENTS_SMALLEST",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one",
+      "gates": "**If the need to use sick leave is unforeseeable, employees must provide notice to **{{MI_",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 - **If the need to use sick leave is unforeseeable, employees must provide notic",
+      "signoff": {
+        "final_name": "IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_ANOTHER_POLICY",
+      "default_class": "cosmetic",
+      "desc": "name of another Company policy",
+      "source": "[insert name of another Company policy]",
+      "signoff": {
+        "final_name": "MI_NAME_ANOTHER_POLICY",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_OPTION_2_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one",
+      "gates": "**If the need to use sick leave is unforeseeable, employees must provide notice in accorda",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 - **If the need to use sick leave is unforeseeable, employees must provide notic",
+      "signoff": {
+        "final_name": "IF_MI_OPTION_2_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_MI_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE}} **If the need to use sick leave",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_MI_OPTION_1_NEED_USE_SIC",
+      "signoff": {
+        "final_name": "CHOOSE_ONE_MI_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]",
+      "signoff": {
+        "final_name": "MI_TIMEKEEPING_SYSTEM",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei",
+      "signoff": {
+        "final_name": "IF_MI_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "section_choice",
+      "name": "MI_SECTION_ACCRUAL_METHOD",
+      "proposed_kind": "section_select",
+      "label": "Accrual Method",
+      "note": "section-level choose-one; extent AUTO-PROPOSED (labeled heading -> next same/higher heading) \u2014 must be human-CONFIRMED before register",
+      "source": "[Accrual Method]",
+      "assumed_extent": "heading \"Paid Sick Leave\" through the block before \"Pay Practices\"",
+      "signoff": {
+        "final_name": "IF_MI_SECTION_ACCRUAL_METHOD",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "extent_confirmed": true,
+        "final_extent": "heading \"Paid Sick Leave\" through the block before \"Pay Practices\"",
+        "by": "chad.rooks@onedigital.com confirmed section extent",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+      "default_class": "substantive",
+      "desc": "definition if anything other than a calendar year. Otherwise, delete this defini",
+      "source": "[insert definition if anything other than a calendar year. Otherwise, delete this definiti",
+      "signoff": {
+        "final_name": "MI_DEFINITION_ANYTHING_OTHER_CALENDAR_YEAR",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+      "default_class": "substantive",
+      "desc": "method by which review is available, including their paystubs",
+      "source": "[insert method by which review is available, including their paystubs]",
+      "signoff": {
+        "final_name": "MI_METHOD_WHICH_REVIEW_AVAILABLE_INCLUDING",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NUMBER_UP_120TH",
+      "default_class": "substantive",
+      "desc": "a number up to 120th",
+      "source": "[insert a number up to 120th]",
+      "signoff": {
+        "final_name": "MI_NUMBER_UP_120TH",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_HIRED_AFTER_FEBRUARY_21_2025",
+      "proposed_kind": "asked",
+      "gates": "** hired after February 21, 2025, cannot use sick leave until their **{{MI_NUMBER_UP_120TH",
+      "source": "[OPTIONAL:** hired after February 21, 2025, cannot use sick leave until their **{{MI_NUMBE",
+      "signoff": {
+        "final_name": "IF_MI_HIRED_AFTER_FEBRUARY_21_2025",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_SMALLER_EITHER_HOURLY_INCREMENTS_SMALLEST",
+      "default_class": "substantive",
+      "desc": "the smaller of either: **hourly increments** OR the smallest increment that the ",
+      "source": "[insert the smaller of either: **hourly increments** OR the smallest increment that the em",
+      "signoff": {
+        "final_name": "MI_SMALLER_EITHER_HOURLY_INCREMENTS_SMALLEST",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[insert name/contact details for appropriate company representative or department]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one",
+      "gates": "If the need to use sick leave is unforeseeable, employees must provide notice to **{{MI_NA",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 ** - If the need to use sick leave is unforeseeable, employees must provide noti",
+      "signoff": {
+        "final_name": "IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_ANOTHER_POLICY",
+      "default_class": "cosmetic",
+      "desc": "name of another Company policy",
+      "source": "[insert name of another Company policy]",
+      "signoff": {
+        "final_name": "MI_NAME_ANOTHER_POLICY",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+      "default_class": "cosmetic",
+      "desc": "reasonable procedures for providing notice, e.g., calling an absence line or sen",
+      "source": "[insert reasonable procedures for providing notice, e.g., calling an absence line or sendi",
+      "signoff": {
+        "final_name": "MI_REASONABLE_PROCEDURES_PROVIDING_NOTICE_E",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_OPTION_2_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one",
+      "gates": "If the need to use sick leave is unforeseeable, employees must provide notice in accordanc",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 **- If the need to use sick leave is unforeseeable, employees must provide notic",
+      "signoff": {
+        "final_name": "IF_MI_OPTION_2_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_MI_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_MI_OPTION_1_NEED_USE_SICK_LEAVE_UNFORESEEABLE}} If the need to use sick leave i",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_MI_OPTION_1_NEED_USE_SIC",
+      "signoff": {
+        "final_name": "CHOOSE_ONE_MI_NEED_USE_SICK_LEAVE_UNFORESEEABLE",
+        "final_class": "substantive",
+        "default": "INTAKE SELECT",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_TIMEKEEPING_SYSTEM",
+      "default_class": "substantive",
+      "desc": "the timekeeping system",
+      "source": "[insert the timekeeping system]",
+      "signoff": {
+        "final_name": "MI_TIMEKEEPING_SYSTEM",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+      "proposed_kind": "asked",
+      "gates": "** According to the Company's timekeeping policies, employees should record their use of s",
+      "source": "[OPTIONAL:** According to the Company's timekeeping policies, employees should record thei",
+      "signoff": {
+        "final_name": "IF_MI_ACCORDING_S_TIMEKEEPING_POLICIES_SHOULD",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department ]",
+      "signoff": {
+        "final_name": "MI_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MI_PUBLIC",
+      "proposed_kind": "asked",
+      "gates": "public",
+      "source": "[OPTIONAL**: public**]",
+      "signoff": {
+        "final_name": "IF_MI_PUBLIC",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-10"
+      }
+    }
+  ],
+  "unresolved": []
+}

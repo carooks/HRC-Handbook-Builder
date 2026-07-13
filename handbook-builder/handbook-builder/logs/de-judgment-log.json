@@ -1,0 +1,300 @@
+{
+  "state": "Delaware",
+  "code": "DE",
+  "proposals": [
+    {
+      "kind": "flag",
+      "name": "IF_DE_MOST_INSTANCES_ONLY_INSPECT_PERSONNEL",
+      "proposed_kind": "asked",
+      "gates": "In most instances, employees may only inspect their personnel file once every calendar yea",
+      "source": "[OPTIONAL**: In most instances, employees may only inspect their personnel file once every"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_MULTIPLE_APPROPRIATE_REPORTING_CHANNELS",
+      "default_class": "cosmetic",
+      "desc": "multiple appropriate reporting channels",
+      "source": "[insert multiple appropriate reporting channels]"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_RELEVANT_POSITIONS_FIELDS_PUBLIC_SAFETY",
+      "default_class": "cosmetic",
+      "desc": "relevant positions in the fields of public safety, corrections, transportation, ",
+      "source": "[insert relevant positions in the fields of public safety, corrections, transportation, he"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_WHO_CRITICAL_NEED_POSITIONS_NOT",
+      "proposed_kind": "asked",
+      "gates": "** Employees who are in critical need positions are not eligible for this leave. For purpo",
+      "source": "[OPTIONAL:** Employees who are in critical need positions are not eligible for this leave."
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_WHERE_APPLICABLE_TIME_TAKEN_UNDER",
+      "proposed_kind": "asked",
+      "gates": "Where applicable, time taken under this policy due to an injury will run concurrently with",
+      "source": "[OPTIONAL**: Where applicable, time taken under this policy due to an injury will run conc"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_OPTION_1_PFML_NOT_TAKEN_INTERMITTENTLY_REDUCED",
+      "proposed_kind": "choose_one",
+      "gates": "**PFML may not be taken intermittently or on a reduced schedule basis.",
+      "condition": "if employer prohibits intermittent or reduced schedule bondi",
+      "option_id": "1",
+      "source": "[Option 1 (if employer prohibits intermittent or reduced schedule bonding leave) - **PFML "
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_OPTION_2_CONSIDER_REQUESTS_TAKE_PFML_INTERMITTENTLY",
+      "proposed_kind": "choose_one",
+      "gates": "**The Company will consider requests to take PFML intermittently or on a reduced schedule ",
+      "condition": "if employer limits intermittent or reduced schedule bonding ",
+      "option_id": "2",
+      "source": "[Option 2 (if employer limits intermittent or reduced schedule bonding leave) - **The Comp"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_OPTION_3_TAKE_PFML_INTERMITTENT_BASIS_I",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may take PFML on an intermittent basis (i.e., taking leave in blocks of time) ",
+      "condition": "if employer allows intermittent or reduced schedule bonding ",
+      "option_id": "3",
+      "source": "[Option 3 (if employer allows intermittent or reduced schedule bonding leave) - **Employee"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_DE_PFML_NOT_TAKEN_INTERMITTENTLY_REDUCED",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_DE_OPTION_1_PFML_NOT_TAKEN_INTERMITTENTLY_REDUCED}} **PFML may not be taken int",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_DE_OPTION_1_PFML_NOT_TAK"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "method and contact details for providing written notice",
+      "source": "[identify method and contact details for providing written notice]"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave (if available for parental bonding under the terms ",
+      "source": "[insert, e.g., vacation, sick leave (if available for parental bonding under the terms of "
+    },
+    {
+      "kind": "variable",
+      "name": "DE_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_OPTION_1_HOWEVER_PROVIDED_PAID_TIME_OFF",
+      "proposed_kind": "choose_one",
+      "gates": "** However, Company-provided paid time off, including **{{DE_E_G_VACATION_SICK_LEAVE}}**, ",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 -** However, Company-provided paid time off, including **{{DE_E_G_VACATION_SICK_"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave  ( if available for parental bonding under the term",
+      "source": "[insert, e.g., vacation, sick leave  ( if available for parental bonding under the terms o"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_OPTION_2_ALSO_CHOOSE_USE_PROVIDED_PAID",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees may also choose to use Company-provided paid time off, including **{{DE_E_G_V",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 -** Employees may also choose to use Company-provided paid time off, including *"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_DE_HOWEVER_PROVIDED_PAID_TIME_OFF",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_DE_OPTION_1_HOWEVER_PROVIDED_PAID_TIME_OFF}} ** However, Company-provided paid ",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_DE_OPTION_1_HOWEVER_PROV"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_COVERED_FED_FMLA",
+      "proposed_kind": "derived",
+      "gates": "** the federal Family and Medical Leave Act and**",
+      "condition": "employers with covered by Fed-FMLA",
+      "source": "[insert for employers covered by Fed-FMLA:** the federal Family and Medical Leave Act and*"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_EMPLOYERS_OFFER_PAID_PARENTAL_LEAVE",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided paid parental leave will run concurrently with PFML, an",
+      "condition": "for employers that offer paid parental leave",
+      "source": "[OPTIONAL for employers that offer paid parental leave:** The use of any Company-provided "
+    },
+    {
+      "kind": "variable",
+      "name": "DE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_OPTION_1_MEDICALLY_NECESSARY_LEAVE_RELATED_FAMILY",
+      "proposed_kind": "choose_one",
+      "gates": "**If medically necessary, or for leave related to a family member's covered active militar",
+      "condition": "if employer prohibits intermittent or reduced schedule bondi",
+      "option_id": "1",
+      "source": "[Option 1 (if employer prohibits intermittent or reduced schedule bonding leave) - **If me"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_OPTION_2_MEDICALLY_NECESSARY_LEAVE_RELATED_FAMILY",
+      "proposed_kind": "choose_one",
+      "gates": "**If medically necessary, or for leave related to a family member's covered active militar",
+      "condition": "if employer limits intermittent or reduced schedule bonding ",
+      "option_id": "2",
+      "source": "[Option 2 (if employer limits intermittent or reduced schedule bonding leave) - **If medic"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_OPTION_3_TAKE_PFML_INTERMITTENT_BASIS_I",
+      "proposed_kind": "choose_one",
+      "gates": "**Employees may take PFML on an intermittent basis (i.e., taking leave in blocks of time) ",
+      "condition": "if employer allows intermittent or reduced schedule bonding ",
+      "option_id": "3",
+      "source": "[Option 3 (if employer allows intermittent or reduced schedule bonding leave) - **Employee"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_DE_MEDICALLY_NECESSARY_LEAVE_RELATED_FAMILY",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_DE_OPTION_1_MEDICALLY_NECESSARY_LEAVE_RELATED_FAMILY}} **If medically necessary",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_DE_OPTION_1_MEDICALLY_NE"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_METHOD_CONTACT_DETAILS_PROVIDING_WRITTEN",
+      "default_class": "cosmetic",
+      "desc": "method and contact details providing written notice",
+      "source": "[identify method and contact details providing written notice]"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave (if available for parental bonding under the terms ",
+      "source": "[insert, e.g., vacation, sick leave (if available for parental bonding under the terms of "
+    },
+    {
+      "kind": "variable",
+      "name": "DE_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave or any other Company paid time off benefits",
+      "source": "[insert, e.g., vacation, sick leave or any other Company paid time off benefits]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_OPTION_1_HOWEVER_PROVIDED_PAID_TIME_OFF",
+      "proposed_kind": "choose_one",
+      "gates": "** However, Company-provided paid time off, including **{{DE_E_G_VACATION_SICK_LEAVE}}**, ",
+      "condition": "",
+      "option_id": "1",
+      "source": "[Option 1 -** However, Company-provided paid time off, including **{{DE_E_G_VACATION_SICK_"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_E_G_VACATION_SICK_LEAVE",
+      "default_class": "substantive",
+      "desc": ", e.g., vacation, sick leave  ( if available for parental bonding under the term",
+      "source": "[insert, e.g., vacation, sick leave  ( if available for parental bonding under the terms o"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_OPTION_2_ALSO_CHOOSE_USE_PROVIDED_PAID",
+      "proposed_kind": "choose_one",
+      "gates": "** Employees may also choose to use Company-provided paid time off, including **{{DE_E_G_V",
+      "condition": "",
+      "option_id": "2",
+      "source": "[Option 2 -** Employees may also choose to use Company-provided paid time off, including *"
+    },
+    {
+      "kind": "flag",
+      "name": "CHOOSE_ONE_DE_HOWEVER_PROVIDED_PAID_TIME_OFF",
+      "proposed_kind": "choose_one_group",
+      "gates": "** **{{#IF_DE_OPTION_1_HOWEVER_PROVIDED_PAID_TIME_OFF}} ** However, Company-provided paid ",
+      "note": "mutually-exclusive option group; exactly one member selected at intake",
+      "source": "[Insert one of the following statements, as applicable:** **{{#IF_DE_OPTION_1_HOWEVER_PROV"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_E_G_SHORT_TERM_DISABILITY",
+      "default_class": "substantive",
+      "desc": ", e.g., short-term disability insurance, paid parental leave, paid family caregi",
+      "source": "[insert, e.g., short-term disability insurance, paid parental leave, paid family caregiver"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_EMPLOYERS_OFFER_SHORT_TERM_DISABILITY",
+      "proposed_kind": "asked",
+      "gates": "** The use of any Company-provided disability plan or paid family and medical leave progra",
+      "condition": "for employers that offer short-term disability, paid parenta",
+      "source": "[OPTIONAL for employers that offer short-term disability, paid parental leave, etc.:** The"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "variable",
+      "name": "DE_NAME_CONTACT_DETAILS_APPROPRIATE_REPRESENTAT",
+      "default_class": "cosmetic",
+      "desc": "name/contact details for appropriate company representative or department",
+      "source": "[ insert name/contact details for appropriate company representative or department]"
+    },
+    {
+      "kind": "flag",
+      "name": "IF_DE_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]"
+    }
+  ],
+  "unresolved": []
+}

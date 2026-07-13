@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}OneDigital Hub{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/tabler-icons.min.css">
+  <style>
+    :root {
+      --navy: #12395b;
+      --navy-dark: #0d2c47;
+      --blue: #2ba6de;
+      --orange: #f58220;
+      --green: #8dc63f;
+      --yellow: #fdb913;
+    }
+    body { font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    .od-logo { font-weight: 500; }
+    .od-logo-light { font-weight: 400; opacity: 0.9; }
+  </style>
+</head>
+<body class="bg-slate-50">
+  <!-- Top Navigation -->
+  <nav style="background: var(--navy); height: 44px; display: flex; align-items: center; padding: 0 14px; gap: 14px; color: white;">
+    <!-- Logo -->
+    <div style="display: flex; align-items: center; gap: 7px; flex-shrink: 0;">
+      <svg viewBox="0 0 40 44" style="width: 20px; height: 22px;" aria-hidden="true">
+        <path d="M20 2L4 11v10l16-9 16 9V11L20 2z" fill="#2ba6de"/>
+        <path d="M36 11v22l-8 4.5V15.5L36 11z" fill="#f58220"/>
+        <path d="M4 11v22l16 9 8-4.5-16-9V15.5L4 11z" fill="#8dc63f"/>
+        <path d="M28 37.5L20 42l-8-4.5 8-4.5 8 4.5z" fill="#fdb913"/>
+      </svg>
+      <span style="font-size: 11px;"><span class="od-logo">ONE</span><span class="od-logo-light">DIGITAL</span></span>
+      <span style="border-left: 1px solid #35617f; padding-left: 8px; font-size: 7px; letter-spacing: 0.14em; color: #8facc2; text-transform: uppercase;">HR consulting hub</span>
+    </div>
+
+    <!-- Menu -->
+    <div style="display: flex; flex: 1; justify-content: center; height: 44px; gap: 0;">
+      <a href="/" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12px; background: var(--navy-dark); position: relative; color: white; text-decoration: none; border-bottom: 2px solid var(--orange);">
+        <i class="ti ti-home" style="font-size: 12px;"></i>
+        <span style="font-size: 6px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px;">Home</span>
+      </a>
+      <a href="/clients" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12px; color: #b7cbd9; text-decoration: none; transition: color 0.2s;">
+        <i class="ti ti-users" style="font-size: 12px;"></i>
+        <span style="font-size: 6px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px;">Clients</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12px; color: #b7cbd9; text-decoration: none; transition: color 0.2s;">
+        <i class="ti ti-book" style="font-size: 12px;"></i>
+        <span style="font-size: 6px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px;">Handbooks</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12px; color: #b7cbd9; text-decoration: none; transition: color 0.2s;">
+        <i class="ti ti-heart" style="font-size: 12px;"></i>
+        <span style="font-size: 6px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px;">Leave cases</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12px; color: #5f84a0; text-decoration: none; transition: color 0.2s;">
+        <i class="ti ti-shield" style="font-size: 12px;"></i>
+        <span style="font-size: 6px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px;">Alerts</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12px; color: #5f84a0; text-decoration: none; transition: color 0.2s;">
+        <i class="ti ti-stack-2" style="font-size: 12px;"></i>
+        <span style="font-size: 6px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px;">Templates</span>
+      </a>
+    </div>
+
+    <!-- Right actions -->
+    <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+      <div style="display: flex; align-items: center; gap: 4px; background: var(--navy-dark); border: 1px solid #35617f; border-radius: 99px; padding: 3px 9px; color: #8facc2; font-size: 8px;">
+        <i class="ti ti-search" style="font-size: 9px;"></i>Search…
+      </div>
+      <i class="ti ti-bell" style="font-size: 12px; color: #b7cbd9;"></i>
+      <div style="width: 18px; height: 18px; border-radius: 50%; background: var(--blue); color: white; font-size: 7px; font-weight: 500; display: flex; align-items: center; justify-content: center;">CR</div>
+    </div>
+  </nav>
+
+  <!-- Subheader -->
+  <div style="background: white; border-bottom: 1px solid #e2e8f0; padding: 6px 16px; display: flex; justify-content: space-between; align-items: center;">
+    <span style="font-size: 10px; font-weight: 500; color: var(--navy);">{% block page_title %}Dashboard{% endblock %} <span style="font-weight: 400; color: #94a3b8;">· {% block page_subtitle %}HR consulting{% endblock %}</span></span>
+    <span style="font-size: 8px; color: #94a3b8;" id="date-display"></span>
+  </div>
+
+  <!-- Content -->
+  <main style="padding: 12px 16px;">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    // Set current date
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('date-display').textContent = new Date().toLocaleDateString('en-US', options);
+  </script>
+</body>
+</html>

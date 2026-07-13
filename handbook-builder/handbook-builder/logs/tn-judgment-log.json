@@ -1,0 +1,194 @@
+{
+  "state": "Tennessee",
+  "code": "TN",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "TN_POLICY_REFERENCE",
+      "default_class": "cosmetic",
+      "default": "National Handbook",
+      "source": "[insert name of policy or National Handbook]",
+      "note": "policy cross-reference",
+      "signoff": {
+        "final_name": "TN_POLICY_REFERENCE",
+        "final_class": "cosmetic",
+        "default": "National Handbook",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "TN_WITHOUT",
+      "default_class": "cosmetic",
+      "desc": "** with **or** without**",
+      "source": "[insert** with **or** without**]",
+      "signoff": {
+        "final_name": "TN_WITHOUT",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_TN_SUCH_VERIFICATION_INCLUDE_STATEMENT_COURT",
+      "proposed_kind": "asked",
+      "gates": "** Such verification may include a statement from the court that shows the number of hours",
+      "source": "[OPTIONAL:** Such verification may include a statement from the court that shows the numbe",
+      "signoff": {
+        "final_name": "IF_TN_SUCH_VERIFICATION_INCLUDE_STATEMENT_COURT",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_TN_OFF_HOUR_SHIFTS",
+      "proposed_kind": "derived",
+      "gates": "**Employees who work the night shift or hours preceding those in which court is normally h",
+      "condition": "employers with off-hour shifts",
+      "source": "[Insert for employers with off-hour shifts: **Employees who work the night shift or hours ",
+      "signoff": {
+        "final_name": "IF_TN_OFF_HOUR_SHIFTS",
+        "final_class": "substantive",
+        "default": "SIZE-GATED (by size)",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_TN_LESS_AMOUNT_COMPENSATION_RECEIVED_SERVING",
+      "proposed_kind": "asked",
+      "gates": "** less the amount of compensation received for serving as a juror. The Company may reques",
+      "source": "[OPTIONAL:** less the amount of compensation received for serving as a juror. The Company ",
+      "signoff": {
+        "final_name": "IF_TN_LESS_AMOUNT_COMPENSATION_RECEIVED_SERVING",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_TN_SUCH_VERIFICATION_INCLUDE_STATEMENT_COURT",
+      "proposed_kind": "asked",
+      "gates": "** Such verification may include a statement from the court that shows the number of hours",
+      "source": "[OPTIONAL:** Such verification may include a statement from the court that shows the numbe",
+      "signoff": {
+        "final_name": "IF_TN_SUCH_VERIFICATION_INCLUDE_STATEMENT_COURT",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_TN_OFF_HOUR_SHIFTS",
+      "proposed_kind": "derived",
+      "gates": "**Employees who work the night shift or hours preceding those in which court is normally h",
+      "condition": "employers with off-hour shifts",
+      "source": "[Insert for employers with off-hour shifts: **Employees who work the night shift or hours ",
+      "signoff": {
+        "final_name": "IF_TN_OFF_HOUR_SHIFTS",
+        "final_class": "substantive",
+        "default": "SIZE-GATED (by size)",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_TN_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_TN_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_TN_S_DISCRETION_WHOSE_PRIMARY_JOB",
+      "proposed_kind": "asked",
+      "gates": "** At the Company's discretion, employees whose primary job duties are serving food or bev",
+      "source": "[OPTIONAL:** At the Company's discretion, employees whose primary job duties are serving f",
+      "signoff": {
+        "final_name": "IF_TN_S_DISCRETION_WHOSE_PRIMARY_JOB",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_TN_NONEXEMPT_RECORD_MEAL_BREAKS",
+      "proposed_kind": "asked",
+      "gates": "** All nonexempt employees must record their meal breaks.",
+      "source": "[OPTIONAL:** All nonexempt employees must record their meal breaks.**]",
+      "signoff": {
+        "final_name": "IF_TN_NONEXEMPT_RECORD_MEAL_BREAKS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_TN_EMPLOYERS_THREE_FEWER",
+      "proposed_kind": "asked",
+      "gates": "** except in areas specifically designated as smoking areas. The Company has posted signs ",
+      "condition": "for employers with three or fewer employees",
+      "source": "[OPTIONAL for employers with three or fewer employees:** except in areas specifically desi",
+      "signoff": {
+        "final_name": "IF_TN_EMPLOYERS_THREE_FEWER",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_TN_EMPLOYERS_THREE_FEWER",
+      "proposed_kind": "asked",
+      "gates": "** or in designated smoking areas",
+      "condition": "for employers with three or fewer employees",
+      "source": "[OPTIONAL for employers with three or fewer employees:** or in designated smoking areas**]",
+      "signoff": {
+        "final_name": "IF_TN_EMPLOYERS_THREE_FEWER",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "variable",
+      "name": "TN_APPROPRIATE_REPORTING_MECHANISMS_SUCH_HR",
+      "default_class": "cosmetic",
+      "desc": "appropriate reporting mechanisms, such as HR",
+      "source": "[insert appropriate reporting mechanisms, such as HR]",
+      "signoff": {
+        "final_name": "TN_APPROPRIATE_REPORTING_MECHANISMS_SUCH_HR",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

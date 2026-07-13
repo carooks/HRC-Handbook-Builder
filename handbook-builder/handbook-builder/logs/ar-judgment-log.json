@@ -1,0 +1,64 @@
+{
+  "state": "Arkansas",
+  "code": "AR",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "AR_PAID_UNPAID",
+      "default_class": "substantive",
+      "desc": "paid or unpaid",
+      "source": "[insert paid or unpaid]",
+      "signoff": {
+        "final_name": "AR_PAID_UNPAID",
+        "final_class": "substantive",
+        "default": "INTAKE VALUE",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_AR_DISCRETION_ALLOW_NONEXEMPT_MAKE_UP",
+      "proposed_kind": "asked",
+      "gates": "The Company may, in its discretion, allow a nonexempt employee to make up the amount of ti",
+      "source": "[OPTIONAL**: The Company may, in its discretion, allow a nonexempt employee to make up the",
+      "signoff": {
+        "final_name": "IF_AR_DISCRETION_ALLOW_NONEXEMPT_MAKE_UP",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_AR_FEWER_50",
+      "proposed_kind": "derived",
+      "gates": "The Company reserves the right to not provide additional break time or a private location ",
+      "condition": "employers with fewer than 50 employees",
+      "source": "[Insert for employers with fewer than 50 employees: The Company reserves the right to not ",
+      "signoff": {
+        "final_name": "IF_AR_FEWER_50",
+        "final_class": "substantive",
+        "default": "SIZE-GATED (All EEs)",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_AR_ARKANSAS_LAW_ALSO_MAKES_UNLAWFUL",
+      "proposed_kind": "asked",
+      "gates": "** Arkansas law also makes it unlawful for drivers of commercial motor vehicles to text wh",
+      "source": "[OPTIONAL:** Arkansas law also makes it unlawful for drivers of commercial motor vehicles ",
+      "signoff": {
+        "final_name": "IF_AR_ARKANSAS_LAW_ALSO_MAKES_UNLAWFUL",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}

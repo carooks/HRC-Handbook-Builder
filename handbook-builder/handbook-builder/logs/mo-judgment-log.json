@@ -1,0 +1,50 @@
+{
+  "state": "Missouri",
+  "code": "MO",
+  "proposals": [
+    {
+      "kind": "variable",
+      "name": "MO_MULTIPLE_APPROPRIATE_REPORTING_CHANNELS",
+      "default_class": "cosmetic",
+      "desc": "multiple appropriate reporting channels",
+      "source": "[insert multiple appropriate reporting channels]",
+      "signoff": {
+        "final_name": "MO_MULTIPLE_APPROPRIATE_REPORTING_CHANNELS",
+        "final_class": "cosmetic",
+        "default": "",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MO_VEHICLES",
+      "proposed_kind": "asked",
+      "gates": "and in company vehicles",
+      "source": "[OPTIONAL: and in company vehicles]",
+      "signoff": {
+        "final_name": "IF_MO_VEHICLES",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    },
+    {
+      "kind": "flag",
+      "name": "IF_MO_DESIGNATED_SMOKING_AREAS",
+      "proposed_kind": "asked",
+      "gates": "** except in areas specifically designated as smoking areas. The Company has posted signs ",
+      "note": "MERGED smoking-area decision \u2014 was split into IF_MO_EXCEPT_AREAS_SPECIFICALLY_DESIGNATED_SMOKING + IF_MO_DESIGNATED_SMOKING_AREAS (two fragments of one sentence); collapsed per human decision 2026-07-09. Prose unchanged.",
+      "source": "[OPTIONAL:** except in areas specifically designated as smoking areas. The Company has pos",
+      "signoff": {
+        "final_name": "IF_MO_DESIGNATED_SMOKING_AREAS",
+        "final_class": "substantive",
+        "default": "off",
+        "by": "template-default (pending consultant confirmation)",
+        "date": "2026-07-09"
+      }
+    }
+  ],
+  "unresolved": []
+}
