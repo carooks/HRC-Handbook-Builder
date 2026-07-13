@@ -302,23 +302,74 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
   const effectiveFlag = (name) => (name in flagAnswers ? flagAnswers[name] : factFlags[name]?.value)
 
   // Collapse the flat unresolved lists into ~10-20 grouped controls.
+  //
+  // The grouped controls are built from a STABLE "universe" of items — the union
+  // of everything the renderer has ever reported unresolved for the current scope
+  // — NOT from the live `preview.unresolved` lists. Those lists shrink the instant
+  // an item is answered, which would unmount an input mid-typing (you could only
+  // ever type one character). Keeping items in the universe once discovered means
+  // the input/toggle stays mounted; its value reads from flagAnswers/
+  // variableOverrides (the source of truth), and the export gate independently
+  // reflects the real resolved state.
+  const [resolveUniverse, setResolveUniverse] = useState({ flags: [], vars: [] })
+
+  // Reset the universe whenever the scope that determines relevant items changes.
+  useEffect(() => {
+    setResolveUniverse({ flags: [], vars: [] })
+  }, [handbookType, selectedStates, intake])
+
+  // Grow the universe with any newly-seen unresolved items from the live preview.
+  useEffect(() => {
+    if (!preview?.unresolved) return
+    setResolveUniverse((prev) => {
+      const f = new Set(prev.flags)
+      const v = new Set(prev.vars)
+      for (const x of preview.unresolved.unresolvedFlags || []) f.add(x)
+      for (const x of preview.unresolved.missingRequired || []) v.add(x)
+      if (f.size === prev.flags.length && v.size === prev.vars.length) return prev
+      return { flags: [...f], vars: [...v] }
+    })
+  }, [preview])
+
   const grouped = useMemo(() => {
-    if (!preview?.unresolved) return null
+    if (!resolveUniverse.flags.length && !resolveUniverse.vars.length) return null
     return groupResolve({
-      flags: preview.unresolved.unresolvedFlags || [],
-      vars: preview.unresolved.missingRequired || [],
+      flags: resolveUniverse.flags,
+      vars: resolveUniverse.vars,
       registry: SUPP_REGISTRY,
       manifest: RENDER_MANIFEST,
       labelFlag: labelForFlag,
       labelVar: labelForVar,
     })
-  }, [preview])
+  }, [resolveUniverse])
 
   // Auto-decided facts relevant to the current draft (for the review list).
   const autoDecided = useMemo(
     () => Object.entries(factFlags).map(([name, f]) => ({ name, ...f })),
     [factFlags],
   )
+
+  // Live "still outstanding" sets (from the current preview) — used only to show
+  // progress on the grouped controls; the controls themselves come from the
+  // stable universe so inputs never unmount mid-edit.
+  const outstandingFlags = useMemo(
+    () => new Set(preview?.unresolved?.unresolvedFlags || []),
+    [preview],
+  )
+  const outstandingVars = useMemo(
+    () => new Set(preview?.unresolved?.missingRequired || []),
+    [preview],
+  )
+  const groupDone = {
+    pickOne: (g) => !g.options.some((o) => outstandingFlags.has(o.name)),
+    flags: (b) => !b.flags.some((f) => outstandingFlags.has(f.name)),
+    vars: (b) => !b.vars.some((v) => outstandingVars.has(v.name)),
+  }
+  const outstandingGroupCount = grouped
+    ? grouped.pickOne.filter((g) => !groupDone.pickOne(g)).length +
+      grouped.flagBuckets.filter((b) => !groupDone.flags(b)).length +
+      grouped.varBuckets.filter((b) => !groupDone.vars(b)).length
+    : 0
 
   const generate = async () => {
     setGenerating(true)
@@ -658,7 +709,9 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
 
                 {grouped && grouped.decisionCount > 0 && (
                   <p className="px-1 text-[11px] font-medium text-slate-500">
-                    {grouped.decisionCount} grouped decision{grouped.decisionCount === 1 ? '' : 's'} to resolve — one control settles many sections.
+                    {outstandingGroupCount > 0
+                      ? `${outstandingGroupCount} of ${grouped.decisionCount} grouped decisions still need attention — one control settles many sections.`
+                      : `All ${grouped.decisionCount} grouped decisions resolved.`}
                   </p>
                 )}
 
@@ -715,9 +768,13 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
                     <ul className="divide-y divide-slate-100">
                       {grouped.pickOne.map((g) => {
                         const chosen = g.options.find((o) => flagAnswers[o.name] === true)?.name
+                        const done = groupDone.pickOne(g)
                         return (
                           <li key={g.id} className="px-4 py-2.5">
-                            <p className="text-xs font-medium text-slate-700">{g.label}</p>
+                            <p className="flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                              {done && <Icon name="check" className="h-3.5 w-3.5 shrink-0 text-emerald-600" />}
+                              {g.label}
+                            </p>
                             <div className="mt-1.5 flex flex-wrap gap-1.5">
                               {g.options.map((o) => (
                                 <button
@@ -749,11 +806,12 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
                         const names = b.flags.map((f) => f.name)
                         const allIn = names.every((n) => flagAnswers[n] === true)
                         const allOut = names.every((n) => flagAnswers[n] === false)
+                        const done = groupDone.flags(b)
                         return (
                           <li key={b.id} className="px-4 py-2.5">
                             <div className="flex items-center justify-between gap-4">
                               <div className="min-w-0">
-                                <p className="text-xs font-medium text-slate-700">{b.label} <span className="text-slate-400">({b.flags.length})</span></p>
+                                <p className="flex items-center gap-1.5 text-xs font-medium text-slate-700">{done && <Icon name="check" className="h-3.5 w-3.5 shrink-0 text-emerald-600" />}{b.label} <span className="text-slate-400">({b.flags.length})</span></p>
                                 {b.hint && <p className="text-[11px] text-slate-400">{b.hint}</p>}
                               </div>
                               <div className="flex shrink-0 gap-1">
@@ -802,9 +860,10 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
                         const names = b.vars.map((v) => v.name)
                         const vals = names.map((n) => variableOverrides[n])
                         const common = vals.every((x) => x === vals[0]) ? (vals[0] || '') : ''
+                        const done = groupDone.vars(b)
                         return (
                           <li key={b.id} className="px-4 py-2.5">
-                            <label className="block text-xs font-medium text-slate-700">{b.label} <span className="text-slate-400">({b.vars.length})</span></label>
+                            <label className="flex items-center gap-1.5 text-xs font-medium text-slate-700">{done && <Icon name="check" className="h-3.5 w-3.5 shrink-0 text-emerald-600" />}{b.label} <span className="text-slate-400">({b.vars.length})</span></label>
                             <input
                               value={common}
                               onChange={(e) => setVarsBulk(names, e.target.value)}

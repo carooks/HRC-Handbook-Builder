@@ -169,6 +169,50 @@ export function buildFlagMap(contract, opts = {}) {
   return { flags, unresolvedFlags: [] }
 }
 
+// ---- section-choice preprocessing -----------------------------------------
+
+// The upstream compiler marks a whole section as one variant of a mutually-
+// exclusive choice by appending {{SECTION_CHOICE:NAME}} to its heading — but it
+// does NOT wrap the section boundaries (inline conditionals can't span headings).
+// Left as-is these markers render literally (they contain a ':' so the mustache
+// TAG_RE never matches them) and pollute the output. Here we convert each marker
+// into a real section wrapper for the flag IF_NAME spanning from the marked
+// heading to the next heading of the same-or-higher level. The existing renderer
+// then keeps the chosen variant, drops the others, and — when the choice is still
+// unresolved — leaves the wrapper raw so the export gate blocks and the flag is
+// surfaced as a (grouped) decision.
+const SECTION_CHOICE_HEADING = /^(#{1,6})\s+(.*?)\s*\{\{\s*SECTION_CHOICE:\s*([A-Za-z0-9_]+)\s*\}\}\s*(.*)$/
+const HEADING_LEVEL = /^(#{1,6})\s/
+
+function preprocessSectionChoices(text) {
+  const src = String(text || '')
+  if (!src.includes('SECTION_CHOICE')) return src
+  const lines = src.split(/\n/)
+  const out = []
+  let open = null // { flag, level }
+  const closeOpen = () => { if (open) { out.push(`{{/${open.flag}}}`); open = null } }
+  for (const line of lines) {
+    const mk = SECTION_CHOICE_HEADING.exec(line)
+    if (mk) {
+      const level = mk[1].length
+      const flag = mk[3].startsWith('IF_') ? mk[3] : `IF_${mk[3]}`
+      closeOpen()
+      out.push(`{{#${flag}}}`)
+      open = { flag, level }
+      const tail = mk[4] ? ` ${mk[4]}` : ''
+      out.push(`${mk[1]} ${mk[2]}${tail}`.replace(/\s+$/, ''))
+      continue
+    }
+    if (open) {
+      const hl = HEADING_LEVEL.exec(line)
+      if (hl && hl[1].length <= open.level) closeOpen()
+    }
+    out.push(line)
+  }
+  closeOpen()
+  return out.join('\n')
+}
+
 // ---- template parsing (nesting-aware) -------------------------------------
 
 function parse(text) {
@@ -260,7 +304,7 @@ export function renderText(text, contract, flagMap) {
     droppedFlags: new Set(),
     unresolvedFlags: new Set(),
   }
-  const tree = parse(String(text || ''))
+  const tree = parse(preprocessSectionChoices(String(text || '')))
   const out = renderNodes(tree.children, ctx, rec)
   return {
     text: out,
