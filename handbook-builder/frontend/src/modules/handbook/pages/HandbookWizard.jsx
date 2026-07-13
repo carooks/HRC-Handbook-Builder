@@ -10,6 +10,7 @@ import { reconcile, resolveStates, derivePolicyTriggers, derivePolicyChoicesFrom
 import { BASE_TEMPLATES, baseTemplateTitle } from '../lib/baseTemplates'
 import { assembleHandbook } from '../lib/handbookAssembly'
 import { manifest as RENDER_MANIFEST, registry as SUPP_REGISTRY } from '../lib/renderer'
+import { deriveFactFlags, groupResolve } from '../lib/resolveGrouping'
 
 // Human-readable label for an unresolved flag/variable, from the registry/manifest.
 function labelForFlag(name) {
@@ -224,6 +225,16 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
     EFFECTIVE_DATE: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
   }
 
+  // Facts already captured by the intake (city ordinances, headcount thresholds,
+  // industry) are decided from the contract rather than asked. The consultant can
+  // still override any of them; explicit answers in flagAnswers win.
+  const factFlags = useMemo(() => deriveFactFlags(intake, selectedStates), [intake, selectedStates])
+  const effectiveFlagAnswers = useMemo(() => {
+    const out = {}
+    for (const [name, f] of Object.entries(factFlags)) out[name] = f.value
+    return { ...out, ...flagAnswers }
+  }, [factFlags, flagAnswers])
+
   // Live-render the current selection on the Review step so the consultant can
   // see (and resolve) every outstanding flag/variable before export.
   useEffect(() => {
@@ -236,7 +247,7 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
       intake,
       defaults: genDefaults,
       variableOverrides,
-      flagAnswers,
+      flagAnswers: effectiveFlagAnswers,
       clientProfile: client || {},
     })
       .then((res) => {
@@ -249,7 +260,7 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
       cancelled = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, handbookType, selectedStates, intake, variableOverrides, flagAnswers])
+  }, [step, handbookType, selectedStates, intake, variableOverrides, effectiveFlagAnswers])
 
   const setFlagAnswer = (name, value) =>
     setFlagAnswers((prev) => {
@@ -260,6 +271,54 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
     })
   const setVariableOverride = (name, value) =>
     setVariableOverrides((prev) => ({ ...prev, [name]: value }))
+
+  // Set every flag in a group at once (bucket bulk-apply, or "clear" with undefined).
+  const setFlagsBulk = (names, value) =>
+    setFlagAnswers((prev) => {
+      const next = { ...prev }
+      for (const n of names) {
+        if (value === undefined) delete next[n]
+        else next[n] = value
+      }
+      return next
+    })
+  // Pick-one: choose one flag true, its siblings false.
+  const setPickOne = (options, chosenName) =>
+    setFlagAnswers((prev) => {
+      const next = { ...prev }
+      for (const o of options) next[o.name] = o.name === chosenName
+      return next
+    })
+  // Fan one answer out to every variable sharing an answer in a bucket.
+  const setVarsBulk = (names, value) =>
+    setVariableOverrides((prev) => {
+      const next = { ...prev }
+      for (const n of names) next[n] = value
+      return next
+    })
+
+  // The effective value shown for a flag: an explicit consultant answer wins,
+  // otherwise the auto-decided fact value (if any).
+  const effectiveFlag = (name) => (name in flagAnswers ? flagAnswers[name] : factFlags[name]?.value)
+
+  // Collapse the flat unresolved lists into ~10-20 grouped controls.
+  const grouped = useMemo(() => {
+    if (!preview?.unresolved) return null
+    return groupResolve({
+      flags: preview.unresolved.unresolvedFlags || [],
+      vars: preview.unresolved.missingRequired || [],
+      registry: SUPP_REGISTRY,
+      manifest: RENDER_MANIFEST,
+      labelFlag: labelForFlag,
+      labelVar: labelForVar,
+    })
+  }, [preview])
+
+  // Auto-decided facts relevant to the current draft (for the review list).
+  const autoDecided = useMemo(
+    () => Object.entries(factFlags).map(([name, f]) => ({ name, ...f })),
+    [factFlags],
+  )
 
   const generate = async () => {
     setGenerating(true)
@@ -275,7 +334,7 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
       intake,
       defaults: genDefaults,
       variableOverrides,
-      flagAnswers,
+      flagAnswers: effectiveFlagAnswers,
       clientProfile: client || {},
     })
 
@@ -597,53 +656,182 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
                   </div>
                 </div>
 
-                {preview.unresolved?.unresolvedFlags?.length > 0 && (
+                {grouped && grouped.decisionCount > 0 && (
+                  <p className="px-1 text-[11px] font-medium text-slate-500">
+                    {grouped.decisionCount} grouped decision{grouped.decisionCount === 1 ? '' : 's'} to resolve — one control settles many sections.
+                  </p>
+                )}
+
+                {/* Auto-decided from intake facts (reviewable, overridable) */}
+                {autoDecided.length > 0 && (
+                  <details className="rounded-lg border border-slate-200">
+                    <summary className="cursor-pointer list-none px-4 py-2.5 text-xs font-semibold text-slate-700">
+                      Auto-decided from your intake ({autoDecided.length}) — click to review
+                    </summary>
+                    <ul className="divide-y divide-slate-100 border-t border-slate-100">
+                      {autoDecided.map(({ name, label, reason }) => {
+                        const val = effectiveFlag(name)
+                        const overridden = name in flagAnswers
+                        return (
+                          <li key={name} className="flex items-center justify-between gap-4 px-4 py-2.5">
+                            <div className="min-w-0">
+                              <p className="truncate text-xs font-medium text-slate-700">{label}</p>
+                              <p className="truncate text-[11px] text-slate-400">{reason}</p>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-1">
+                              <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${val ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
+                                {val ? 'Included' : 'Excluded'}
+                              </span>
+                              {[['Include', true], ['Exclude', false]].map(([lbl, v]) => (
+                                <button
+                                  key={lbl}
+                                  onClick={() => setFlagAnswer(name, v)}
+                                  className={`rounded px-2 py-1 text-[11px] font-medium ring-1 ring-inset ${
+                                    overridden && flagAnswers[name] === v ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-slate-500 ring-slate-200 hover:bg-slate-50'
+                                  }`}
+                                >
+                                  {lbl}
+                                </button>
+                              ))}
+                              {overridden && (
+                                <button onClick={() => setFlagAnswer(name, undefined)} className="rounded px-2 py-1 text-[11px] font-medium text-slate-400 hover:text-slate-600">
+                                  Auto
+                                </button>
+                              )}
+                            </div>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </details>
+                )}
+
+                {/* Either/or legal choices — pick exactly one */}
+                {grouped?.pickOne?.length > 0 && (
                   <div className="rounded-lg border border-slate-200">
                     <p className="border-b border-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-700">
-                      Decisions ({preview.unresolved.unresolvedFlags.length}) — include or exclude each conditional section
+                      Pick one ({grouped.pickOne.length}) — mutually-exclusive legal options
                     </p>
-                    <ul className="max-h-72 divide-y divide-slate-100 overflow-y-auto">
-                      {preview.unresolved.unresolvedFlags.map((name) => (
-                        <li key={name} className="flex items-center justify-between gap-4 px-4 py-2.5">
-                          <span className="text-xs text-slate-600">{labelForFlag(name)}</span>
-                          <div className="flex shrink-0 gap-1">
-                            {[['Include', true], ['Exclude', false], ['—', undefined]].map(([lbl, val]) => (
-                              <button
-                                key={lbl}
-                                onClick={() => setFlagAnswer(name, val)}
-                                className={`rounded px-2 py-1 text-[11px] font-medium ring-1 ring-inset ${
-                                  flagAnswers[name] === val || (val === undefined && !(name in flagAnswers))
-                                    ? 'bg-brand-600 text-white ring-brand-600'
-                                    : 'bg-white text-slate-500 ring-slate-200 hover:bg-slate-50'
-                                }`}
-                              >
-                                {lbl}
-                              </button>
-                            ))}
-                          </div>
-                        </li>
-                      ))}
+                    <ul className="divide-y divide-slate-100">
+                      {grouped.pickOne.map((g) => {
+                        const chosen = g.options.find((o) => flagAnswers[o.name] === true)?.name
+                        return (
+                          <li key={g.id} className="px-4 py-2.5">
+                            <p className="text-xs font-medium text-slate-700">{g.label}</p>
+                            <div className="mt-1.5 flex flex-wrap gap-1.5">
+                              {g.options.map((o) => (
+                                <button
+                                  key={o.name}
+                                  onClick={() => setPickOne(g.options, o.name)}
+                                  className={`rounded px-2.5 py-1 text-[11px] font-medium ring-1 ring-inset ${
+                                    chosen === o.name ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-slate-600 ring-slate-200 hover:bg-slate-50'
+                                  }`}
+                                >
+                                  {o.label}
+                                </button>
+                              ))}
+                            </div>
+                          </li>
+                        )
+                      })}
                     </ul>
                   </div>
                 )}
 
-                {preview.unresolved?.missingRequired?.length > 0 && (
+                {/* Themed review flags — bulk apply per bucket, expand for detail */}
+                {grouped?.flagBuckets?.length > 0 && (
                   <div className="rounded-lg border border-slate-200">
                     <p className="border-b border-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-700">
-                      Required fill-ins ({preview.unresolved.missingRequired.length})
+                      Include or exclude ({grouped.flagBuckets.length} group{grouped.flagBuckets.length === 1 ? '' : 's'})
                     </p>
-                    <ul className="max-h-72 divide-y divide-slate-100 overflow-y-auto">
-                      {preview.unresolved.missingRequired.map((name) => (
-                        <li key={name} className="px-4 py-2.5">
-                          <label className="block text-xs text-slate-600">{labelForVar(name)}</label>
-                          <input
-                            value={variableOverrides[name] || ''}
-                            onChange={(e) => setVariableOverride(name, e.target.value)}
-                            className="mt-1 w-full rounded border border-slate-200 px-2 py-1 text-xs"
-                            placeholder={name}
-                          />
-                        </li>
-                      ))}
+                    <ul className="divide-y divide-slate-100">
+                      {grouped.flagBuckets.map((b) => {
+                        const names = b.flags.map((f) => f.name)
+                        const allIn = names.every((n) => flagAnswers[n] === true)
+                        const allOut = names.every((n) => flagAnswers[n] === false)
+                        return (
+                          <li key={b.id} className="px-4 py-2.5">
+                            <div className="flex items-center justify-between gap-4">
+                              <div className="min-w-0">
+                                <p className="text-xs font-medium text-slate-700">{b.label} <span className="text-slate-400">({b.flags.length})</span></p>
+                                {b.hint && <p className="text-[11px] text-slate-400">{b.hint}</p>}
+                              </div>
+                              <div className="flex shrink-0 gap-1">
+                                <button onClick={() => setFlagsBulk(names, true)} className={`rounded px-2 py-1 text-[11px] font-medium ring-1 ring-inset ${allIn ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-slate-500 ring-slate-200 hover:bg-slate-50'}`}>Include all</button>
+                                <button onClick={() => setFlagsBulk(names, false)} className={`rounded px-2 py-1 text-[11px] font-medium ring-1 ring-inset ${allOut ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-slate-500 ring-slate-200 hover:bg-slate-50'}`}>Exclude all</button>
+                              </div>
+                            </div>
+                            <details className="mt-1.5">
+                              <summary className="cursor-pointer list-none text-[11px] font-medium text-brand-600">Review individually</summary>
+                              <ul className="mt-1 divide-y divide-slate-50 rounded border border-slate-100">
+                                {b.flags.map((f) => (
+                                  <li key={f.name} className="flex items-center justify-between gap-3 px-3 py-1.5">
+                                    <span className="min-w-0 truncate text-[11px] text-slate-500">{f.label}</span>
+                                    <div className="flex shrink-0 gap-1">
+                                      {[['Include', true], ['Exclude', false], ['—', undefined]].map(([lbl, v]) => (
+                                        <button
+                                          key={lbl}
+                                          onClick={() => setFlagAnswer(f.name, v)}
+                                          className={`rounded px-1.5 py-0.5 text-[10px] font-medium ring-1 ring-inset ${
+                                            flagAnswers[f.name] === v || (v === undefined && !(f.name in flagAnswers)) ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-slate-500 ring-slate-200 hover:bg-slate-50'
+                                          }`}
+                                        >
+                                          {lbl}
+                                        </button>
+                                      ))}
+                                    </div>
+                                  </li>
+                                ))}
+                              </ul>
+                            </details>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Fill-in variables grouped by shared answer */}
+                {grouped?.varBuckets?.length > 0 && (
+                  <div className="rounded-lg border border-slate-200">
+                    <p className="border-b border-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-700">
+                      Fill-ins ({grouped.varBuckets.length} group{grouped.varBuckets.length === 1 ? '' : 's'}) — one answer fills every matching spot
+                    </p>
+                    <ul className="divide-y divide-slate-100">
+                      {grouped.varBuckets.map((b) => {
+                        const names = b.vars.map((v) => v.name)
+                        const vals = names.map((n) => variableOverrides[n])
+                        const common = vals.every((x) => x === vals[0]) ? (vals[0] || '') : ''
+                        return (
+                          <li key={b.id} className="px-4 py-2.5">
+                            <label className="block text-xs font-medium text-slate-700">{b.label} <span className="text-slate-400">({b.vars.length})</span></label>
+                            <input
+                              value={common}
+                              onChange={(e) => setVarsBulk(names, e.target.value)}
+                              className="mt-1 w-full rounded border border-slate-200 px-2 py-1 text-xs"
+                              placeholder={b.hint || 'Applies to all in this group'}
+                            />
+                            {b.vars.length > 1 && (
+                              <details className="mt-1.5">
+                                <summary className="cursor-pointer list-none text-[11px] font-medium text-brand-600">Override individually</summary>
+                                <ul className="mt-1 space-y-1 rounded border border-slate-100 p-2">
+                                  {b.vars.map((v) => (
+                                    <li key={v.name}>
+                                      <label className="block text-[10px] text-slate-400">{v.label}</label>
+                                      <input
+                                        value={variableOverrides[v.name] || ''}
+                                        onChange={(e) => setVariableOverride(v.name, e.target.value)}
+                                        className="mt-0.5 w-full rounded border border-slate-200 px-2 py-1 text-[11px]"
+                                        placeholder={v.name}
+                                      />
+                                    </li>
+                                  ))}
+                                </ul>
+                              </details>
+                            )}
+                          </li>
+                        )
+                      })}
                     </ul>
                   </div>
                 )}
