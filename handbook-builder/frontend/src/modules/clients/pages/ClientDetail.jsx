@@ -2,12 +2,13 @@ import Icon from '../../../components/Icons'
 import { Badge, Card, SectionHeader, Avatar, Button, StateChip, Progress } from '../../../components/ui'
 import { clients, consultants, clientDocuments } from '../repo/clientsRepo'
 import { handbooks } from '../../handbook/repo/handbookRepo'
-import { leaveCases } from '../../leave/repo/leaveRepo'
+import { leaveCases, leaveRollupForClient } from '../../leave/repo/leaveRepo'
 
 export default function ClientDetail({ clientId, onBack, onNewHandbook }) {
   const client = clients.find((c) => String(c.id) === String(clientId)) || clients[0]
   const clientHandbooks = handbooks.filter((h) => h.client === client.name)
   const clientCases = leaveCases.filter((c) => c.client === client.name)
+  const caseRollup = leaveRollupForClient(client.name)
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -80,7 +81,22 @@ export default function ClientDetail({ clientId, onBack, onNewHandbook }) {
             <SectionHeader title="Leave Cases" subtitle="Active and recent cases for this client" />
             <Card>
               {clientCases.length > 0 ? (
-                <ul className="divide-y divide-slate-100">
+                <>
+                  <div className="grid grid-cols-3 divide-x divide-slate-100 border-b border-slate-100">
+                    <div className="px-5 py-3">
+                      <p className="text-lg font-bold text-slate-900">{caseRollup.open}</p>
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Open</p>
+                    </div>
+                    <div className="px-5 py-3">
+                      <p className={`text-lg font-bold ${caseRollup.urgent > 0 ? 'text-rose-600' : 'text-slate-900'}`}>{caseRollup.urgent}</p>
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Urgent</p>
+                    </div>
+                    <div className="px-5 py-3">
+                      <p className="text-lg font-bold text-slate-900">{caseRollup.closed}</p>
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">Closed</p>
+                    </div>
+                  </div>
+                  <ul className="divide-y divide-slate-100">
                   {clientCases.map((c) => (
                     <li key={c.id} className="flex items-center gap-4 px-5 py-4">
                       <Avatar name={c.employee} color="bg-slate-400" />
@@ -95,7 +111,8 @@ export default function ClientDetail({ clientId, onBack, onNewHandbook }) {
                       <span className="text-xs text-slate-400">{c.id}</span>
                     </li>
                   ))}
-                </ul>
+                  </ul>
+                </>
               ) : (
                 <div className="px-5 py-8 text-center text-sm text-slate-500">No leave cases on file.</div>
               )}

@@ -33,6 +33,74 @@ const toNum = (v) => {
   return Number.isFinite(n) ? n : null
 }
 
+// Turn a run of raw template text into a short, readable plain-language snippet:
+// drop mustache tags, markdown emphasis/brackets/headings, collapse whitespace,
+// and trim to a sentence-ish length. Used to describe what a flag/fill-in means.
+function cleanSnippet(s, max = 150) {
+  let t = String(s || '')
+    .replace(/\{\{[^}]*\}\}/g, ' ') // drop complete tags
+    .replace(/\{\{[^}]*$/g, ' ')    // drop a dangling open tag at the end
+    .replace(/^[^{]*?\}\}/g, ' ')   // drop a dangling tag fragment at the start
+    .replace(/\*+/g, '')            // markdown bold/italic
+    .replace(/[\[\]]/g, '')         // stray brackets
+    .replace(/^#+\s*/gm, '')        // heading hashes
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (t.length > max) {
+    t = t.slice(0, max)
+    const cut = t.lastIndexOf(' ')
+    if (cut > max * 0.6) t = t.slice(0, cut)
+    t += '…'
+  }
+  return t
+}
+
+// Scan a raw template body and extract human-readable descriptions:
+//   flagHints[FLAG] = the prose that the flag's {{#IF_FLAG}}… section inserts
+//                     (so mutually-exclusive options can be told apart).
+//   varHints[VAR]   = the sentence context a {{VAR}} fill-in appears in (so the
+//                     consultant knows what to type).
+// First occurrence wins. Pure + side-effect free; safe to memoize by raw text.
+export function buildTemplateHints(text) {
+  const src = String(text || '')
+  const flagHints = {}
+  const varHints = {}
+
+  // Grab the prose right after each opening section tag. We take a fixed window
+  // (not the whole section) so long or deeply-nested sections still yield a
+  // snippet; cleanSnippet strips any nested/closing tags that fall inside it.
+  const openRe = /\{\{#\s*(IF_[A-Z0-9_]+)\s*\}\}/g
+  let m
+  while ((m = openRe.exec(src))) {
+    const name = m[1]
+    if (flagHints[name]) continue
+    const snip = cleanSnippet(src.slice(m.index + m[0].length, m.index + m[0].length + 260))
+    if (snip) flagHints[name] = snip
+  }
+
+  const varRe = /\{\{\s*([A-Z][A-Z0-9_]+)\s*\}\}/g
+  while ((m = varRe.exec(src))) {
+    const name = m[1]
+    if (name.startsWith('IF_') || varHints[name]) continue
+    const before = cleanSnippet(src.slice(Math.max(0, m.index - 90), m.index), 90)
+    const after = cleanSnippet(src.slice(m.index + m[0].length, m.index + m[0].length + 90), 90)
+    const ctx = `${before} ___ ${after}`.replace(/\s+/g, ' ').trim()
+    if (ctx && ctx !== '___') varHints[name] = ctx
+  }
+
+  return { flagHints, varHints }
+}
+
+// A short label for a pick-one option. OPTION_N flags carry no meaning in their
+// name (both branches share a suffix) — the distinguishing text is the snippet —
+// so label them "Option N" and lean on the description. Other flags keep their
+// humanized label.
+function optionLabel(name, labelFlag) {
+  const m = String(name).match(/_OPTION_(\d+)_/)
+  if (m) return `Option ${m[1]}`
+  return labelFlag(name)
+}
+
 // CA local ordinances currently represented as flags in the CA supplement.
 const CA_CITY_FLAGS = [
   ['IF_CA_LOS_ANGELES', 'Los Angeles'],
@@ -134,10 +202,11 @@ const VAR_BUCKETS = [
 ]
 
 // Collapse the flat unresolved lists into grouped controls.
-export function groupResolve({ flags = [], vars = [], registry = {}, manifest = {}, labelFlag = humanize, labelVar = humanize }) {
+export function groupResolve({ flags = [], vars = [], registry = {}, manifest = {}, labelFlag = humanize, labelVar = humanize, flagHints = {}, varHints = {} }) {
   const flagSet = new Set(flags)
   const used = new Set()
   const pickOne = []
+  const optDesc = (f) => flagHints[f] || ''
 
   // 1. Reliable exactly-one groups from the registry + manifest.
   const eog = { ...(registry.exactly_one_groups || {}), ...(manifest.exactly_one_groups || {}) }
@@ -148,7 +217,7 @@ export function groupResolve({ flags = [], vars = [], registry = {}, manifest = 
       pickOne.push({
         id: gid,
         label: pickOneLabel(gid, g, labelFlag),
-        options: members.map((f) => ({ name: f, label: labelFlag(f) })),
+        options: members.map((f) => ({ name: f, label: optionLabel(f, labelFlag), desc: optDesc(f) })),
       })
     }
   }
@@ -169,7 +238,7 @@ export function groupResolve({ flags = [], vars = [], registry = {}, manifest = 
       pickOne.push({
         id: `opt::${key}`,
         label: `Choose one — ${humanize(key.split('::')[1])}`,
-        options: members.map((f) => ({ name: f, label: labelFlag(f) })),
+        options: members.map((f) => ({ name: f, label: optionLabel(f, labelFlag), desc: optDesc(f) })),
       })
     }
   }
@@ -183,10 +252,10 @@ export function groupResolve({ flags = [], vars = [], registry = {}, manifest = 
     if (!b) { otherFlags.push(f); continue }
     let bucket = flagBuckets.find((x) => x.id === b.id)
     if (!bucket) { bucket = { id: b.id, label: b.label, hint: b.hint, flags: [] }; flagBuckets.push(bucket) }
-    bucket.flags.push({ name: f, label: labelFlag(f) })
+    bucket.flags.push({ name: f, label: labelFlag(f), desc: optDesc(f) })
   }
   if (otherFlags.length) {
-    flagBuckets.push({ id: 'other', label: 'Other state-specific provisions', flags: otherFlags.map((f) => ({ name: f, label: labelFlag(f) })) })
+    flagBuckets.push({ id: 'other', label: 'Other state-specific provisions', flags: otherFlags.map((f) => ({ name: f, label: labelFlag(f), desc: optDesc(f) })) })
   }
 
   // 4. Fill-in variables → semantic buckets sharing one answer.
@@ -197,10 +266,10 @@ export function groupResolve({ flags = [], vars = [], registry = {}, manifest = 
     if (!b) { otherVars.push(v); continue }
     let bucket = varBuckets.find((x) => x.id === b.id)
     if (!bucket) { bucket = { id: b.id, label: b.label, hint: b.hint, vars: [] }; varBuckets.push(bucket) }
-    bucket.vars.push({ name: v, label: labelVar(v) })
+    bucket.vars.push({ name: v, label: labelVar(v), desc: varHints[v] || '' })
   }
   if (otherVars.length) {
-    varBuckets.push({ id: 'other', label: 'Other fill-ins', hint: '', vars: otherVars.map((v) => ({ name: v, label: labelVar(v) })) })
+    varBuckets.push({ id: 'other', label: 'Other fill-ins', hint: '', vars: otherVars.map((v) => ({ name: v, label: labelVar(v), desc: varHints[v] || '' })) })
   }
 
   const decisionCount = pickOne.length + flagBuckets.length + varBuckets.length

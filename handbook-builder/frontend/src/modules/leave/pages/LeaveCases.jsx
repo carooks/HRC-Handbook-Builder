@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Icon from '../../../components/Icons'
 import { Badge, Card, Avatar, Button, Progress, EmptyState } from '../../../components/ui'
 import { leaveCases } from '../repo/leaveRepo'
 import { leaveTypeStyles } from '../../../components/badgeStyles'
-import { consultants } from '../../clients/repo/clientsRepo'
+import { consultants, clients } from '../../clients/repo/clientsRepo'
 
 const statusFilters = ['All', 'Open', 'Pending Docs', 'Interactive Process', 'Approved', 'Closed']
 
 export default function LeaveCases() {
+  const navigate = useNavigate()
   const [filter, setFilter] = useState('All')
   const [clientFilter, setClientFilter] = useState('All')
   const [selected, setSelected] = useState(null)
@@ -101,16 +103,25 @@ export default function LeaveCases() {
               <th className="px-4 py-3" />
             </tr>
           </thead>
-          {grouped.map(([clientName, cases]) => (
+          {grouped.map(([clientName, cases]) => {
+            const clientId = clients.find((cl) => cl.name === clientName)?.id
+            return (
             <tbody key={clientName} className="divide-y divide-slate-100">
-              <tr className="border-y border-slate-100 bg-slate-50/40">
+              <tr
+                className={`group border-y border-slate-100 bg-slate-50/40 ${clientId ? 'cursor-pointer hover:bg-slate-100/70' : ''}`}
+                onClick={clientId ? () => navigate(`/clients/${clientId}`) : undefined}
+                title={clientId ? `Open ${clientName}` : undefined}
+              >
                 <td colSpan={6} className="px-5 py-2.5">
                   <div className="flex items-center gap-2">
                     <Icon name="building" className="h-3.5 w-3.5 text-slate-400" />
-                    <span className="text-xs font-semibold text-slate-700">{clientName}</span>
+                    <span className="text-xs font-semibold text-slate-700 group-hover:text-brand-700">{clientName}</span>
                     <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-slate-200 px-1.5 text-[10px] font-semibold text-slate-600">
                       {cases.length}
                     </span>
+                    {clientId && (
+                      <Icon name="chevronRight" className="h-3.5 w-3.5 text-slate-300 group-hover:text-brand-500" />
+                    )}
                   </div>
                 </td>
               </tr>
@@ -153,7 +164,8 @@ export default function LeaveCases() {
                 </tr>
               ))}
             </tbody>
-          ))}
+            )
+          })}
         </table>
         {filtered.length === 0 && (
           <EmptyState

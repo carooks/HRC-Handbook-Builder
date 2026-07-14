@@ -17,7 +17,8 @@ const navItems = [
   { key: 'dashboard', label: 'Home', icon: 'stroke_home', to: '/' },
   { key: 'clients', label: 'Clients', icon: 'users', to: '/clients' },
   { key: 'handbooks', label: 'Handbooks', icon: 'book', to: '/handbooks' },
-  { key: 'leave', label: 'Leave Cases', icon: 'heart', to: '/leave' },
+  // Leave Cases removed from top nav — now surfaced via the per-client rollup
+  // on the Clients list and Client detail pages. The /leave route still works.
   { key: 'compliance', label: 'Alerts', icon: 'shield', disabled: true },
   { key: 'templates', label: 'Templates', icon: 'layers', disabled: true },
 ]

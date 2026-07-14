@@ -11,6 +11,8 @@ import { BASE_TEMPLATES, baseTemplateTitle } from '../lib/baseTemplates'
 import { assembleHandbook } from '../lib/handbookAssembly'
 import { manifest as RENDER_MANIFEST, registry as SUPP_REGISTRY } from '../lib/renderer'
 import { deriveFactFlags, groupResolve } from '../lib/resolveGrouping'
+import { buildReviewContext } from '../lib/reviewContext'
+import ReviewAssistant from '../components/ReviewAssistant'
 
 // Human-readable label for an unresolved flag/variable, from the registry/manifest.
 function labelForFlag(name) {
@@ -313,9 +315,15 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
   // reflects the real resolved state.
   const [resolveUniverse, setResolveUniverse] = useState({ flags: [], vars: [] })
 
+  // Plain-language descriptions (flag prose + fill-in context) pulled from the
+  // raw templates by assembleHandbook. Accumulated like the universe so a
+  // description learned once stays available even after the item is resolved.
+  const [resolveHints, setResolveHints] = useState({ flagHints: {}, varHints: {} })
+
   // Reset the universe whenever the scope that determines relevant items changes.
   useEffect(() => {
     setResolveUniverse({ flags: [], vars: [] })
+    setResolveHints({ flagHints: {}, varHints: {} })
   }, [handbookType, selectedStates, intake])
 
   // Grow the universe with any newly-seen unresolved items from the live preview.
@@ -329,6 +337,20 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
       if (f.size === prev.flags.length && v.size === prev.vars.length) return prev
       return { flags: [...f], vars: [...v] }
     })
+    if (preview.hints) {
+      setResolveHints((prev) => {
+        let changed = false
+        const flagHints = { ...prev.flagHints }
+        const varHints = { ...prev.varHints }
+        for (const [k, val] of Object.entries(preview.hints.flagHints || {})) {
+          if (!flagHints[k]) { flagHints[k] = val; changed = true }
+        }
+        for (const [k, val] of Object.entries(preview.hints.varHints || {})) {
+          if (!varHints[k]) { varHints[k] = val; changed = true }
+        }
+        return changed ? { flagHints, varHints } : prev
+      })
+    }
   }, [preview])
 
   const grouped = useMemo(() => {
@@ -340,8 +362,10 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
       manifest: RENDER_MANIFEST,
       labelFlag: labelForFlag,
       labelVar: labelForVar,
+      flagHints: resolveHints.flagHints,
+      varHints: resolveHints.varHints,
     })
-  }, [resolveUniverse])
+  }, [resolveUniverse, resolveHints])
 
   // Auto-decided facts relevant to the current draft (for the review list).
   const autoDecided = useMemo(
@@ -370,6 +394,22 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
       grouped.flagBuckets.filter((b) => !groupDone.flags(b)).length +
       grouped.varBuckets.filter((b) => !groupDone.vars(b)).length
     : 0
+
+  // Read-only context snapshot for the Review Assistant. Built on demand so it
+  // always reflects the consultant's latest selections. Never includes raw
+  // template sources — only distilled decisions, answers, and gate status.
+  const buildContext = () =>
+    buildReviewContext({
+      clientName: client?.name,
+      baseTemplateTitle: baseTemplateTitle(handbookType),
+      selectedStates,
+      headcount: { total: client?.headcount ?? roster?.total ?? null, industry: client?.industry ?? null },
+      preview,
+      grouped,
+      factFlags,
+      flagAnswers,
+      variableOverrides,
+    })
 
   const generate = async () => {
     setGenerating(true)
@@ -775,18 +815,27 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
                               {done && <Icon name="check" className="h-3.5 w-3.5 shrink-0 text-emerald-600" />}
                               {g.label}
                             </p>
-                            <div className="mt-1.5 flex flex-wrap gap-1.5">
-                              {g.options.map((o) => (
-                                <button
-                                  key={o.name}
-                                  onClick={() => setPickOne(g.options, o.name)}
-                                  className={`rounded px-2.5 py-1 text-[11px] font-medium ring-1 ring-inset ${
-                                    chosen === o.name ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-slate-600 ring-slate-200 hover:bg-slate-50'
-                                  }`}
-                                >
-                                  {o.label}
-                                </button>
-                              ))}
+                            <div className="mt-1.5 space-y-1">
+                              {g.options.map((o) => {
+                                const active = chosen === o.name
+                                return (
+                                  <button
+                                    key={o.name}
+                                    onClick={() => setPickOne(g.options, o.name)}
+                                    className={`flex w-full items-start gap-2 rounded px-2.5 py-1.5 text-left ring-1 ring-inset ${
+                                      active ? 'bg-brand-50 ring-brand-300' : 'bg-white ring-slate-200 hover:bg-slate-50'
+                                    }`}
+                                  >
+                                    <span className={`mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border ${active ? 'border-brand-600 bg-brand-600' : 'border-slate-300'}`}>
+                                      {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                                    </span>
+                                    <span className="min-w-0">
+                                      <span className={`block text-[11px] font-semibold ${active ? 'text-brand-700' : 'text-slate-600'}`}>{o.label}</span>
+                                      {o.desc && <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{o.desc}</span>}
+                                    </span>
+                                  </button>
+                                )
+                              })}
                             </div>
                           </li>
                         )
@@ -823,8 +872,11 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
                               <summary className="cursor-pointer list-none text-[11px] font-medium text-brand-600">Review individually</summary>
                               <ul className="mt-1 divide-y divide-slate-50 rounded border border-slate-100">
                                 {b.flags.map((f) => (
-                                  <li key={f.name} className="flex items-center justify-between gap-3 px-3 py-1.5">
-                                    <span className="min-w-0 truncate text-[11px] text-slate-500">{f.label}</span>
+                                  <li key={f.name} className="flex items-start justify-between gap-3 px-3 py-1.5">
+                                    <span className="min-w-0">
+                                      <span className="block truncate text-[11px] text-slate-600">{f.label}</span>
+                                      {f.desc && <span className="block text-[11px] leading-snug text-slate-400">{f.desc}</span>}
+                                    </span>
                                     <div className="flex shrink-0 gap-1">
                                       {[['Include', true], ['Exclude', false], ['—', undefined]].map(([lbl, v]) => (
                                         <button
@@ -864,6 +916,12 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
                         return (
                           <li key={b.id} className="px-4 py-2.5">
                             <label className="flex items-center gap-1.5 text-xs font-medium text-slate-700">{done && <Icon name="check" className="h-3.5 w-3.5 shrink-0 text-emerald-600" />}{b.label} <span className="text-slate-400">({b.vars.length})</span></label>
+                            {b.vars.length === 1 && b.vars[0].desc && (
+                              <p className="mt-0.5 text-[11px] leading-snug text-slate-500">{b.vars[0].desc}</p>
+                            )}
+                            {b.vars.length > 1 && (
+                              <p className="mt-0.5 text-[11px] leading-snug text-slate-400">One answer fills all {b.vars.length} spots below — expand to see each in context or set them separately.</p>
+                            )}
                             <input
                               value={common}
                               onChange={(e) => setVarsBulk(names, e.target.value)}
@@ -873,10 +931,11 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
                             {b.vars.length > 1 && (
                               <details className="mt-1.5">
                                 <summary className="cursor-pointer list-none text-[11px] font-medium text-brand-600">Override individually</summary>
-                                <ul className="mt-1 space-y-1 rounded border border-slate-100 p-2">
+                                <ul className="mt-1 space-y-1.5 rounded border border-slate-100 p-2">
                                   {b.vars.map((v) => (
                                     <li key={v.name}>
-                                      <label className="block text-[10px] text-slate-400">{v.label}</label>
+                                      <label className="block text-[11px] font-medium text-slate-600">{v.label}</label>
+                                      {v.desc && <span className="block text-[11px] leading-snug text-slate-400">{v.desc}</span>}
                                       <input
                                         value={variableOverrides[v.name] || ''}
                                         onChange={(e) => setVariableOverride(v.name, e.target.value)}
@@ -903,6 +962,8 @@ export default function HandbookWizard({ draftId, onCancel, onComplete }) {
                 )}
               </div>
             )}
+
+            <ReviewAssistant buildContext={buildContext} />
           </div>
         )}
 

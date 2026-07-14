@@ -29,6 +29,9 @@ import {
   WidthType,
   BorderStyle,
   LevelFormat,
+  Header,
+  Footer,
+  PageNumber,
 } from 'docx'
 
 const ORDERED_REF = 'hb-ordered'
@@ -111,19 +114,40 @@ function splitRow(line) {
 
 // ---- inline (bold / italic) -------------------------------------------------
 
+// Convert markdown backslash escapes (\_, \[, \], \*, ...) back to literal
+// characters. Without this, escaped signature blanks render as literal
+// "\_\_\_\_" and "\[TO BE PLACED ...\]" leaks its backslashes into the docx.
+const MD_ESCAPE_RE = /\\([\\`*_{}[\]()#+\-.!~|<>])/g
+function unescapeMd(s) {
+  return String(s ?? '').replace(MD_ESCAPE_RE, '$1')
+}
+
+// Plain (non-emphasis) text: unescape, then strip any UNMATCHED bold markers.
+// Optional inline tokens that resolve to nothing leave "****" / "** **" behind,
+// and an unbalanced "**" would otherwise print literally (the "86 stray **").
+// Underscores are left untouched so signature blanks (____) survive.
+function plainText(s) {
+  return unescapeMd(s).replace(/\*\*/g, '')
+}
+
 function inlineRuns(text, base = {}) {
+  // Collapse emphasis markers left empty when an optional token resolved to
+  // nothing, so they can never form a stray/unbalanced "**".
+  let t = String(text ?? '').replace(/\*\*\s*\*\*/g, '')
   const runs = []
-  const re = /\*\*([^*]+)\*\*|\*([^*]+)\*|__([^_]+)__/g
+  // Bold (**...**), italic (*...*), inline code (`...`). Underscores are NOT
+  // treated as emphasis in this corpus — they are used for signature blanks.
+  const re = /\*\*([^*]+?)\*\*|\*([^*]+?)\*|`([^`]+?)`/g
   let last = 0
   let m
-  while ((m = re.exec(text))) {
-    if (m.index > last) runs.push(new TextRun({ text: text.slice(last, m.index), ...base }))
-    if (m[1] != null) runs.push(new TextRun({ text: m[1], bold: true, ...base }))
-    else if (m[2] != null) runs.push(new TextRun({ text: m[2], italics: true, ...base }))
-    else runs.push(new TextRun({ text: m[3], bold: true, ...base }))
+  while ((m = re.exec(t))) {
+    if (m.index > last) runs.push(new TextRun({ text: plainText(t.slice(last, m.index)), ...base }))
+    if (m[1] != null) runs.push(new TextRun({ text: unescapeMd(m[1]), bold: true, ...base }))
+    else if (m[2] != null) runs.push(new TextRun({ text: unescapeMd(m[2]), italics: true, ...base }))
+    else runs.push(new TextRun({ text: unescapeMd(m[3]), font: 'Consolas', ...base }))
     last = re.lastIndex
   }
-  if (last < text.length) runs.push(new TextRun({ text: text.slice(last), ...base }))
+  if (last < t.length) runs.push(new TextRun({ text: plainText(t.slice(last)), ...base }))
   if (!runs.length) runs.push(new TextRun({ text: '', ...base }))
   return runs
 }
@@ -141,18 +165,24 @@ const HEADING_LEVELS = {
 
 function blocksToChildren(blocks) {
   const children = []
+  let seenH1 = false
   for (let b = 0; b < blocks.length; b++) {
     const block = blocks[b]
     const next = blocks[b + 1]
 
     if (block.type === 'heading') {
+      const isH1 = block.level === 1
       children.push(new Paragraph({
         heading: HEADING_LEVELS[block.level] || HeadingLevel.HEADING_6,
         children: inlineRuns(block.text),
         keepNext: true, // keep a heading with the content beneath it
         keepLines: true,
+        // Start every major Part / state supplement on a fresh page (skip the
+        // very first one so it doesn't leave a blank page after the ToC).
+        pageBreakBefore: isH1 && seenH1,
         spacing: { before: block.level <= 2 ? 240 : 160, after: 80 },
       }))
+      if (isH1) seenH1 = true
       continue
     }
 
@@ -259,6 +289,31 @@ function tocPage() {
   ]
 }
 
+// Running header (client name) — omitted on the title page via `first`.
+function runningHeader(clientName) {
+  return new Header({
+    children: [new Paragraph({
+      alignment: AlignmentType.RIGHT,
+      children: [new TextRun({ text: `${clientName || 'Company'} — Employee Handbook`, size: 16, color: '94A3B8' })],
+    })],
+  })
+}
+
+// Footer with page numbers ("Page X of Y") — the 244-page doc had none.
+function pageFooter() {
+  return new Footer({
+    children: [new Paragraph({
+      alignment: AlignmentType.CENTER,
+      children: [
+        new TextRun({ text: 'Page ', size: 16, color: '64748B' }),
+        new TextRun({ children: [PageNumber.CURRENT], size: 16, color: '64748B' }),
+        new TextRun({ text: ' of ', size: 16, color: '64748B' }),
+        new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 16, color: '64748B' }),
+      ],
+    })],
+  })
+}
+
 function signatureLine(label) {
   return [
     new Paragraph({
@@ -342,11 +397,33 @@ export async function buildHandbookDocxBlob({ md, clientName, effectiveDate, sta
       default: {
         document: { run: { font: 'Calibri', size: 22 } },
       },
+      // Brand-navy headings (instead of Word's default blue). These still carry
+      // the Heading 1-3 outline levels the Table of Contents collects.
+      paragraphStyles: [
+        { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true,
+          run: { font: 'Calibri', size: 32, bold: true, color: '1F3B57' },
+          paragraph: { spacing: { before: 240, after: 80 }, keepNext: true } },
+        { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true,
+          run: { font: 'Calibri', size: 26, bold: true, color: '1F3B57' },
+          paragraph: { spacing: { before: 200, after: 80 }, keepNext: true } },
+        { id: 'Heading3', name: 'Heading 3', basedOn: 'Normal', next: 'Normal', quickFormat: true,
+          run: { font: 'Calibri', size: 23, bold: true, color: '334155' },
+          paragraph: { spacing: { before: 160, after: 60 }, keepNext: true } },
+      ],
     },
     sections: [
       {
         properties: {
+          titlePage: true, // cover uses the empty `first` header/footer
           page: { margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } },
+        },
+        headers: {
+          default: runningHeader(clientName),
+          first: new Header({ children: [new Paragraph({ text: '' })] }),
+        },
+        footers: {
+          default: pageFooter(),
+          first: new Footer({ children: [new Paragraph({ text: '' })] }),
         },
         children: [
           ...titlePage({ clientName, effectiveDate, states }),

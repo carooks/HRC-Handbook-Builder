@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Icon from '../../../components/Icons'
 import { Badge, Card, Avatar, Button, StateChip, EmptyState } from '../../../components/ui'
 import { clients, consultants } from '../repo/clientsRepo'
+import { leaveRollupForClient } from '../../leave/repo/leaveRepo'
 
 const filters = ['All', 'Active', 'Onboarding', 'Renewal']
 
@@ -63,13 +64,16 @@ export default function ClientsList({ onSelectClient, onNewHandbook }) {
               <th className="px-4 py-3">Status</th>
               <th className="hidden px-4 py-3 lg:table-cell">States</th>
               <th className="hidden px-4 py-3 md:table-cell">Headcount</th>
+              <th className="hidden px-4 py-3 lg:table-cell">Leave Cases</th>
               <th className="hidden px-4 py-3 xl:table-cell">Handbook</th>
               <th className="px-4 py-3">Consultant</th>
               <th className="px-4 py-3" />
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {filtered.map((c) => (
+            {filtered.map((c) => {
+              const cases = leaveRollupForClient(c.name)
+              return (
               <tr
                 key={c.id}
                 onClick={() => onSelectClient(c.id)}
@@ -93,6 +97,21 @@ export default function ClientsList({ onSelectClient, onNewHandbook }) {
                   </div>
                 </td>
                 <td className="hidden px-4 py-4 text-sm text-slate-600 md:table-cell">{c.headcount}</td>
+                <td className="hidden px-4 py-4 lg:table-cell">
+                  {cases.open > 0 ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-slate-100 px-1.5 text-xs font-semibold text-slate-700">{cases.open}</span>
+                      <span className="text-xs text-slate-500">open</span>
+                      {cases.urgent > 0 && (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-rose-600">
+                          <Icon name="alert" className="h-3.5 w-3.5" />{cases.urgent}
+                        </span>
+                      )}
+                    </span>
+                  ) : (
+                    <span className="text-xs text-slate-300">—</span>
+                  )}
+                </td>
                 <td className="hidden px-4 py-4 xl:table-cell"><Badge>{c.handbookStatus}</Badge></td>
                 <td className="px-4 py-4">
                   <div className="flex items-center gap-2">
@@ -104,7 +123,8 @@ export default function ClientsList({ onSelectClient, onNewHandbook }) {
                   <Icon name="chevronRight" className="ml-auto h-4 w-4 text-slate-300 group-hover:text-brand-500" />
                 </td>
               </tr>
-            ))}
+              )
+            })}
           </tbody>
         </table>
         {filtered.length === 0 && (

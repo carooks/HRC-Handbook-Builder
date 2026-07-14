@@ -9,6 +9,86 @@ import core, review, intake, db, uploads, handbook_generator
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 app = FastAPI(title="Handbook Builder Console")
+
+# --- Read-only review assistant (Anthropic) ---------------------------------
+# Advisory layer only. The model receives DISTILLED, read-only draft state
+# (grouped decisions, current answers, gate status) — never the approved
+# template sources — and can only return text. It has no tools and cannot
+# mutate the handbook, resolve items, or alter templates.
+REVIEW_SYSTEM_PROMPT = (
+    "You are the Review Assistant for an HR employee-handbook builder used by "
+    "compliance consultants. You are STRICTLY ADVISORY and READ-ONLY.\n\n"
+    "HARD RULES (never violate):\n"
+    "- You cannot edit, generate, resolve, or change anything. You only give advice.\n"
+    "- Never claim to have made a change, saved anything, or resolved a decision. "
+    "The consultant makes every selection through the app's own controls.\n"
+    "- You do not see the approved template text; you only see distilled draft state. "
+    "Do not invent template wording, statutes, or legal citations. If you are unsure, say so.\n"
+    "- Frame every recommendation as a suggestion for the consultant to verify. "
+    "The app's renderer and gate remain the source of truth.\n\n"
+    "WHAT YOU HELP WITH:\n"
+    "1. Explain an item — in plain English, describe the practical difference between "
+    "the options for a decision or what a fill-in is asking for, using the provided descriptions.\n"
+    "2. Prioritize the checklist — rank the outstanding decisions by which ones this client "
+    "profile most commonly gets wrong or which carry the most compliance risk, and say why.\n"
+    "3. Consistency flags — scan the current selections for combinations that look "
+    "contradictory (e.g. a national accrual method that conflicts with a state section), "
+    "and flag them for the consultant to double-check.\n\n"
+    "STYLE: concise, practical, no filler. Use short headers or bullets. "
+    "Ground every point in the provided context. This is legal-adjacent work — always "
+    "defer to the consultant's judgment and the app's output."
+)
+
+
+@app.post("/review-assistant")
+async def review_assistant(request: Request):
+    """Read-only advisory chat backed by Anthropic. Holds the API key server-side."""
+    import httpx
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        raise HTTPException(503, "Review assistant is not configured: set ANTHROPIC_API_KEY on the server and restart.")
+    try:
+        payload = await request.json()
+    except Exception:
+        raise HTTPException(400, "Invalid JSON")
+
+    context = payload.get("context") or {}
+    raw_msgs = payload.get("messages") or []
+    safe_msgs = []
+    for m in raw_msgs:
+        role = m.get("role")
+        content = m.get("content")
+        if role in ("user", "assistant") and isinstance(content, str) and content.strip():
+            safe_msgs.append({"role": role, "content": content[:8000]})
+    if not safe_msgs:
+        raise HTTPException(400, "No messages provided.")
+
+    system = REVIEW_SYSTEM_PROMPT + "\n\nCONTEXT (read-only draft state as JSON):\n" + json.dumps(context)[:24000]
+    model = os.environ.get("ANTHROPIC_MODEL", "claude-3-5-sonnet-latest")
+    body = {"model": model, "max_tokens": 1024, "system": system, "messages": safe_msgs}
+    headers = {
+        "x-api-key": api_key,
+        "anthropic-version": "2023-06-01",
+        "content-type": "application/json",
+    }
+    try:
+        async with httpx.AsyncClient(timeout=60) as http:
+            resp = await http.post("https://api.anthropic.com/v1/messages", headers=headers, json=body)
+    except httpx.HTTPError:
+        raise HTTPException(502, "Could not reach the model service.")
+    if resp.status_code != 200:
+        detail = "Model service error."
+        try:
+            err = resp.json().get("error", {})
+            if err.get("message"):
+                detail = f"Model service error: {err['message']}"
+        except Exception:
+            pass
+        raise HTTPException(502, detail)
+    data = resp.json()
+    text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+    return JSONResponse({"reply": text.strip()})
+
 app.mount("/static", StaticFiles(directory=os.path.join(APP_DIR, "static")), name="static")
 tpl = Jinja2Templates(directory=os.path.join(APP_DIR, "templates"))
 

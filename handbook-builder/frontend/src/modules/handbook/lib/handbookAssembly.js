@@ -26,6 +26,8 @@ import {
 } from './baseTemplatePlaceholders'
 import { summarizeTokens } from './tokenTemplate'
 import { buildContract, buildFlagMap, renderText, runGates } from './renderer'
+import { buildTemplateHints } from './resolveGrouping'
+import { stateName } from '../../../lib/usStates'
 
 // Lazy raw-string bundles (eager:false -> () => Promise<string>).
 const BODY_MODULES = import.meta.glob('../data/baseBodies/*.md', { query: '?raw', import: 'default' })
@@ -40,6 +42,14 @@ const SUPP_LOADERS = Object.fromEntries(
 
 // The single mustache base body used by the national + california base keys.
 const MUSTACHE_BODY = 'national'
+
+// Descriptions extracted from a raw template are independent of the consultant's
+// answers, so memoize them by loader key to avoid re-scanning ~200KB per preview.
+const HINTS_CACHE = new Map()
+function hintsFor(key, raw) {
+  if (!HINTS_CACHE.has(key)) HINTS_CACHE.set(key, buildTemplateHints(raw))
+  return HINTS_CACHE.get(key)
+}
 
 // Bridge the heuristic sheet parser's lowercase canonical fields to the
 // UPPERCASE token names the templates use. The .docx intake already emits
@@ -164,6 +174,14 @@ export async function assembleHandbook({
     for (const x of r.unknownTokens) unresolved.unknownTokens.add(x)
   }
 
+  // Consultant-facing descriptions (flag prose + fill-in context) from the raw
+  // templates that actually contribute to this draft. First value wins.
+  const hints = { flagHints: {}, varHints: {} }
+  const mergeHints = (h) => {
+    for (const [k, v] of Object.entries(h.flagHints)) if (!hints.flagHints[k]) hints.flagHints[k] = v
+    for (const [k, v] of Object.entries(h.varHints)) if (!hints.varHints[k]) hints.varHints[k] = v
+  }
+
   // ---- Base body -----------------------------------------------------------
   let bodyMd = ''
   let bodyFill = null
@@ -179,6 +197,7 @@ export async function assembleHandbook({
     const raw = await loadMustacheBody(MUSTACHE_BODY)
     const r = renderText(raw || '', contract, flagMap)
     collect(r)
+    mergeHints(hintsFor(`body:${MUSTACHE_BODY}`, raw || ''))
     bodyMd = r.text
     usedStrict = true
   }
@@ -190,7 +209,15 @@ export async function assembleHandbook({
     if (!raw) continue
     const r = renderText(raw, contract, flagMap)
     collect(r)
-    md += `\n\n\n---\n\n<!-- supplement:${st} -->\n\n${r.text.trim()}\n`
+    mergeHints(hintsFor(`supp:${st}`, raw))
+    // Promote the supplement to a real, uniquely-named Heading 1 so it lands in
+    // the Table of Contents / nav pane and each state is distinguishable (the
+    // supplements otherwise reuse identical H1s like "General Information").
+    // Drop the supplement's own plain-text title line (e.g. "Washington
+    // Supplement") that would otherwise render as body text and duplicate this.
+    const titleRe = new RegExp(`^\\s*${stateName(st)}\\s+Supplement\\s*`, 'i')
+    const suppBody = r.text.trim().replace(titleRe, '').trim()
+    md += `\n\n\n---\n\n# ${stateName(st)} Supplement\n\n<!-- supplement:${st} -->\n\n${suppBody}\n`
   }
 
   const summary = mergeSummary({ bodyFill, tokenResults })
@@ -215,6 +242,7 @@ export async function assembleHandbook({
       missingRequired: [...unresolved.missingRequired],
       unknownTokens: [...unresolved.unknownTokens],
     },
+    hints,
     supplementStates: suppStates,
     uncoveredStates,
     exclusionState,
